@@ -1,5 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.12.5@sha256:db2d5999728c5837e1bf9ba278ee6b05cef1e95e82a20e27b0c915cb4478b9d7 AS uv
-FROM python:3.11.16-slim@sha256:ff05d1a05204fb9f7444c435db8e8ec104e587a413280dc9ffc27a4797554182
+FROM mcr.microsoft.com/playwright/python:v1.62.0-noble@sha256:51d31fdfacb0cff99a1a724152e34ae408d2bd4e7da310ff157450f49261cc59
 
 COPY --from=uv /uv /uvx /bin/
 
@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     TIMEZONE=Asia/Seoul \
     OUTPUT_DIR=/workspace/outputs \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
-    INSTAGRAM_RENDERER_ENVIRONMENT_ID=publisher-py311-playwright-1.62.0-chromium-1234-fonts-with-deps-v1 \
+    INSTAGRAM_RENDERER_ENVIRONMENT_ID=publisher-playwright-1.62.0-noble-amd64-pinned-v1 \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_PYTHON_DOWNLOADS=never \
     PATH="/opt/venv/bin:$PATH"
@@ -25,10 +25,6 @@ COPY docs ./docs
 COPY fixtures ./fixtures
 COPY samples ./samples
 COPY schemas ./schemas
-
-# Residual: Playwright 1.62.0 fixes the Chromium revision, but its browser archive
-# and Debian packages installed by --with-deps are not content-hash pinned here.
-RUN python -m playwright install --with-deps chromium
 
 RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /workspace/outputs \

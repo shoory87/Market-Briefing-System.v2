@@ -18,6 +18,10 @@ UV_FROM = (
     "FROM ghcr.io/astral-sh/uv:0.12.5@"
     "sha256:db2d5999728c5837e1bf9ba278ee6b05cef1e95e82a20e27b0c915cb4478b9d7 AS uv"
 )
+PLAYWRIGHT_FROM = (
+    "FROM mcr.microsoft.com/playwright/python:v1.62.0-noble@"
+    "sha256:51d31fdfacb0cff99a1a724152e34ae408d2bd4e7da310ff157450f49261cc59"
+)
 
 
 class DockerSupplyChainTests(unittest.TestCase):
@@ -28,7 +32,12 @@ class DockerSupplyChainTests(unittest.TestCase):
                     line for line in dockerfile.read_text(encoding="utf-8").splitlines()
                     if line.startswith("FROM ")
                 ]
-                self.assertEqual(from_lines, [UV_FROM, PYTHON_FROM])
+                runtime_from = (
+                    PLAYWRIGHT_FROM
+                    if dockerfile.name == "Dockerfile.publisher"
+                    else PYTHON_FROM
+                )
+                self.assertEqual(from_lines, [UV_FROM, runtime_from])
                 for from_line in from_lines:
                     self.assertRegex(from_line, PINNED_FROM)
 
@@ -51,14 +60,15 @@ class DockerSupplyChainTests(unittest.TestCase):
                 self.assertIn(UV_FROM, content)
                 self.assertNotIn("pip install --upgrade pip", content)
 
-    def test_publisher_syncs_publication_pdf_extra_and_installs_chromium(self) -> None:
+    def test_publisher_uses_pinned_browser_image_without_mutable_install(self) -> None:
         content = (ROOT / "Dockerfile.publisher").read_text(encoding="utf-8")
 
+        self.assertIn(PLAYWRIGHT_FROM, content)
         self.assertIn(
             "uv sync --frozen --no-editable --no-dev --extra publication-pdf",
             content,
         )
-        self.assertIn("playwright install --with-deps chromium", content)
+        self.assertNotIn("playwright install", content)
 
 
 if __name__ == "__main__":
