@@ -25,8 +25,14 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
 
+      - name: Install test command dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ripgrep
+          sudo ln --symbolic --force "$(command -v pwsh)" /usr/local/bin/powershell
+
       - name: Install project
-        run: uv pip install --system -e .
+        run: uv sync --frozen
 
       - name: Prepare secret-free collector configuration
         shell: pwsh
@@ -45,11 +51,11 @@ jobs:
           "@ | Add-Content .env
 
       - name: Run canonical full verification
-        run: python -m market_briefing final-regression-closeout
+        run: uv run --frozen python -m market_briefing final-regression-closeout
 
       - name: Diagnose unittest failure
         if: failure()
-        run: python -m unittest -q
+        run: uv run --frozen python -m unittest -q
 
       - name: Upload verification report
         if: always()
