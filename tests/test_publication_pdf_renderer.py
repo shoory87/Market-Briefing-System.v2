@@ -100,14 +100,24 @@ class PublicationPdfRendererTests(unittest.TestCase):
 
     def test_publisher_container_uses_shared_browser_path_for_appuser(self) -> None:
         dockerfile = Path("Dockerfile.publisher").read_text(encoding="utf-8")
+        pinned_browser_image = (
+            "FROM mcr.microsoft.com/playwright/python:v1.62.0-noble@"
+            "sha256:51d31fdfacb0cff99a1a724152e34ae408d2bd4e7da310ff157450f49261cc59"
+        )
 
+        self.assertIn(pinned_browser_image, dockerfile)
         self.assertIn(
             "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
             dockerfile,
         )
         self.assertLess(
+            dockerfile.index(pinned_browser_image),
             dockerfile.index("PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"),
-            dockerfile.index("python -m playwright install"),
+        )
+        self.assertNotIn("playwright install", dockerfile)
+        self.assertLess(
+            dockerfile.index("chmod -R a+rX /ms-playwright"),
+            dockerfile.index("USER appuser"),
         )
         self.assertIn("USER appuser", dockerfile)
 
