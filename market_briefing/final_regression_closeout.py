@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
+import os
 from pathlib import Path
 import re
 from typing import Final
@@ -8,6 +9,7 @@ from typing import Final
 from .current_documentation_sync import current_documentation_sync
 from .errors import MarketBriefingError
 from .final_regression_models import (
+    CollectorScope,
     FinalRegressionCloseoutReport,
     FinalRegressionCloseoutRequest,
     RegressionCheck,
@@ -19,7 +21,9 @@ from .jsonio import write_json_file
 
 
 DEFAULT_OUTPUT_DIR: Final = Path("outputs") / "final_regression_closeout"
-SCHEMA_VERSION: Final = "final_regression_report.v1"
+SCHEMA_VERSION: Final = "final_regression_report.v2"
+COLLECTOR_SCOPE_ENV: Final = "FINAL_REGRESSION_COLLECTOR_SCOPE"
+MINIMUM_UNITTEST_COUNT: Final = 1246
 _UNITTEST_COUNT: Final = re.compile(r"Ran\s+(\d+)\s+tests?")
 _EVAL_COUNT: Final = re.compile(r"passed:\s*(\d+)/(\d+)")
 _READY_COUNT: Final = re.compile(r"ready_count:\s*(\d+)")
@@ -47,7 +51,7 @@ def run_final_regression_closeout(
     unittest_count = _unittest_count(results[RegressionCheck.UNITTEST])
     unittest_passed = (
         results[RegressionCheck.UNITTEST].return_code == 0
-        and unittest_count > 0
+        and unittest_count >= MINIMUM_UNITTEST_COUNT
     )
     sample_passed = (
         results[RegressionCheck.SAMPLE_VALIDATION].return_code == 0
@@ -57,6 +61,10 @@ def run_final_regression_closeout(
     )
     collector_passed, collector_count = _collector_result(
         results[RegressionCheck.COLLECTOR_READINESS]
+    )
+    collector_scope = _collector_scope()
+    operational_credentials_verified = (
+        collector_scope == "operational_credentials" and collector_passed
     )
     documentation_passed = current_documentation_sync(request.project_root)
     issues = _issues(
@@ -76,7 +84,11 @@ def run_final_regression_closeout(
         "sample_validation_passed": sample_passed,
         "eval_passed": eval_passed,
         "eval_case_count": eval_count,
-        "collector_readiness_passed": collector_passed,
+        "collector_scope": collector_scope,
+        "collector_scope_passed": collector_passed,
+        "collector_operational_credentials_verified": (
+            operational_credentials_verified
+        ),
         "collector_ready_count": collector_count,
         "documentation_sync_passed": documentation_passed,
         "issues": issues,
@@ -86,7 +98,7 @@ def run_final_regression_closeout(
         "telegram_api_call_performed": False,
     }
     report_dir = (request.output_dir / request.date_kst).resolve()
-    write_json_file(report_dir / "final_regression_report.json", report)
+    write_json_file(report_dir / "final_regression_report.json", dict(report))
     (report_dir / "final_regression_report.md").write_text(
         _markdown(report),
         encoding="utf-8",
@@ -106,6 +118,18 @@ def _eval_result(result: RegressionCommandResult) -> tuple[bool, int]:
     passed = int(match.group(1))
     total = int(match.group(2))
     return result.return_code == 0 and passed == total and total >= 70, total
+
+
+def _collector_scope() -> CollectorScope:
+    value = os.environ.get(COLLECTOR_SCOPE_ENV, "operational_credentials")
+    if value == "operational_credentials":
+        return "operational_credentials"
+    if value == "secret_free_contract":
+        return "secret_free_contract"
+    raise FinalRegressionCloseoutError(
+        f"{COLLECTOR_SCOPE_ENV} must be operational_credentials or "
+        "secret_free_contract."
+    )
 
 
 def _collector_result(
@@ -132,7 +156,7 @@ def _issues(
         ("unittest_failed", unittest_passed),
         ("sample_validation_failed", sample_passed),
         ("eval_report_failed", eval_passed),
-        ("collector_readiness_failed", collector_passed),
+        ("collector_scope_failed", collector_passed),
         ("documentation_sync_failed", documentation_passed),
     )
     return [name for name, passed in checks if not passed]
@@ -159,7 +183,11 @@ def _markdown(report: FinalRegressionCloseoutReport) -> str:
             f"- unittest: `{report['unittest_count']}`",
             f"- sample validation: `{report['sample_validation_passed']}`",
             f"- evaluation cases: `{report['eval_case_count']}`",
-            f"- collectors ready: `{report['collector_ready_count']}`",
+            f"- collector scope: `{report['collector_scope']}`",
+            f"- collector scope passed: `{report['collector_scope_passed']}`",
+            "- operational credentials verified: "
+            f"`{report['collector_operational_credentials_verified']}`",
+            f"- collector scope count: `{report['collector_ready_count']}`",
             f"- documentation sync: `{report['documentation_sync_passed']}`",
             f"- issues: `{issues}`",
             "- command output persisted: `false`",

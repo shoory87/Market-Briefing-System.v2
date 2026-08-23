@@ -2,9 +2,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import TypeAlias
+from typing import Literal, TypeAlias, assert_never
 
-from market_briefing.final_completion_models import CompletionEvidencePaths
+from market_briefing.final_completion_models import (
+    CompletionEvidencePaths,
+    FinalCompletionReportPayload,
+)
+from market_briefing.final_completion_report import generate_final_completion_report
 from tests.final_completion_v3_test_data import write_v3_evidence
 
 JsonValue: TypeAlias = (
@@ -22,10 +26,6 @@ def write_complete_evidence(root: Path) -> CompletionEvidencePaths:
         dashboard_build=base.dashboard_build,
         dashboard_readiness=base.dashboard_readiness,
         phase17_observability_plan=base.phase17_observability_plan,
-        phase15bd_rollout_report=write_json(
-            root / "rollout.json",
-            _rollout_payload(),
-        ),
         dashboard_deployment_report=write_json(
             root / "dashboard.json",
             _dashboard_payload(),
@@ -117,17 +117,6 @@ def read_json(path: Path) -> dict[str, JsonValue]:
     return payload
 
 
-def _rollout_payload() -> dict[str, JsonValue]:
-    return {
-        "status": "PASS",
-        "business_day_count": 3,
-        "target_live_send_count": 9,
-        "issue_codes": [],
-        "gcp_mutation_performed": False,
-        "telegram_api_execution": False,
-    }
-
-
 def _dashboard_payload() -> dict[str, JsonValue]:
     return {
         "status": "PASS",
@@ -186,11 +175,58 @@ def _regression_payload() -> dict[str, JsonValue]:
     return {
         "status": "PASS",
         "unittest_passed": True,
-        "unittest_count": 729,
+        "unittest_count": 1246,
         "sample_validation_passed": True,
         "eval_passed": True,
         "eval_case_count": 70,
-        "collector_readiness_passed": True,
+        "collector_scope": "operational_credentials",
+        "collector_scope_passed": True,
+        "collector_operational_credentials_verified": True,
         "collector_ready_count": 21,
         "documentation_sync_passed": True,
+    }
+
+
+def report_with_channel_mismatch(
+    root: Path,
+    identity: Literal["project", "region", "revision", "traffic", "iap"],
+) -> FinalCompletionReportPayload:
+    evidence = write_complete_evidence(root)
+    acceptance_path = evidence.channel_release_acceptance
+    assert acceptance_path is not None
+    acceptance = read_json(acceptance_path)
+    match identity:
+        case "project":
+            acceptance["project"] = "different-project"
+        case "region":
+            acceptance["region"] = "us-central1"
+        case "revision":
+            acceptance["cloud_run"] = _acceptance_cloud_run("other-revision", 100, True)
+        case "traffic":
+            acceptance["cloud_run"] = _acceptance_cloud_run(
+                "market-briefing-dashboard-00012-xcp", 50, True
+            )
+        case "iap":
+            acceptance["cloud_run"] = _acceptance_cloud_run(
+                "market-briefing-dashboard-00012-xcp", 100, False
+            )
+        case unreachable:
+            assert_never(unreachable)
+    write_json(acceptance_path, acceptance)
+    return generate_final_completion_report(
+        evidence=evidence,
+        date_kst="2026-08-23",
+        output_dir=root / "reports",
+    )
+
+
+def _acceptance_cloud_run(
+    revision: str,
+    traffic_percent: int,
+    iap_only_invoker: bool,
+) -> dict[str, JsonValue]:
+    return {
+        "revision": revision,
+        "traffic_percent": traffic_percent,
+        "iap_only_invoker": iap_only_invoker,
     }

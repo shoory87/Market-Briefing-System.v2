@@ -15,12 +15,10 @@ def approval_candidates(pending_gates: list[str]) -> list[str]:
         candidates.append("Approve Phase 17A private admin Telegram Secret and IAM")
     if "phase18_dashboard_operations_closeout" in pending_gates:
         candidates.append("Approve Phase 18 minimal operation IAM and enablement")
-    if "phase15bd_controlled_production_rollout" in pending_gates:
-        candidates.append("Complete the core-3 three-business-day rollout")
     if "final_regression_validation" in pending_gates:
         candidates.append("Run final regression and documentation sync audit")
-    if "phase19_core3_operational_closeout" in pending_gates:
-        candidates.append("Provide Phase 19 strict 3/3 and security evidence")
+    if "phase19_core3_scheduled_dry_run_closeout" in pending_gates:
+        candidates.append("Provide Phase 19 scheduled dry-run 3/3 and security evidence")
     if "phase20_publication_package" in pending_gates:
         candidates.append("Verify the Phase 20 publication package")
     if "phase21_instagram_package" in pending_gates:

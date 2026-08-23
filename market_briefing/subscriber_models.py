@@ -32,6 +32,14 @@ def _validate_timezone_aware(value: datetime) -> datetime:
     return value
 
 
+class InviteExchangeForm(BaseModel):
+    model_config = _MODEL_CONFIG
+
+    token: str = Field(min_length=3, max_length=1024)
+    consent_version: str = Field(min_length=1, max_length=120)
+    csrf_token: str = Field(default="", max_length=128)
+
+
 class SubscriberRecord(BaseModel):
     model_config = _MODEL_CONFIG
 

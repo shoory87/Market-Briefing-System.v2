@@ -1,0 +1,26 @@
+# Keep repository text deterministic across Linux and Windows checkouts.
+* text=auto eol=lf
+
+# Checksum-bound artifacts and executable source must never be converted to CRLF.
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.svg text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.lock text eol=lf
+Dockerfile text eol=lf
+Dockerfile.* text eol=lf
+.env.example text eol=lf
+*.example text eol=lf
+
+# Preserve binary and PowerShell-generated UTF-16 evidence byte-for-byte.
+*.png binary
+*.pdf binary
+*.zip binary
+output/subscriber-web/*.txt binary

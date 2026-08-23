@@ -1,24 +1,14 @@
 from __future__ import annotations
 
+from typing import assert_never
+
 from .final_completion_models import (
     DashboardDeploymentCloseout,
     DashboardOperationsCloseout,
     FinalRegressionCloseout,
-    Phase15BDCloseout,
     Phase17AdminAlertCloseout,
     Phase17Closeout,
 )
-
-
-def phase15bd_complete(evidence: Phase15BDCloseout) -> bool:
-    return (
-        evidence.status == "PASS"
-        and evidence.business_day_count == 3
-        and evidence.target_live_send_count == 9
-        and not evidence.issue_codes
-        and not evidence.gcp_mutation_performed
-        and not evidence.telegram_api_execution
-    )
 
 
 def dashboard_deployment_complete(
@@ -82,14 +72,27 @@ def dashboard_operations_complete(
 
 
 def final_regression_complete(evidence: FinalRegressionCloseout) -> bool:
+    match evidence.collector_scope:
+        case "operational_credentials":
+            collector_complete = (
+                evidence.collector_scope_passed
+                and evidence.collector_operational_credentials_verified
+            )
+        case "secret_free_contract":
+            collector_complete = (
+                evidence.collector_scope_passed
+                and not evidence.collector_operational_credentials_verified
+            )
+        case unreachable:
+            assert_never(unreachable)
     return (
         evidence.status == "PASS"
         and evidence.unittest_passed
-        and evidence.unittest_count > 0
+        and evidence.unittest_count >= 1246
         and evidence.sample_validation_passed
         and evidence.eval_passed
         and evidence.eval_case_count >= 70
-        and evidence.collector_readiness_passed
+        and collector_complete
         and evidence.collector_ready_count >= 21
         and evidence.documentation_sync_passed
     )

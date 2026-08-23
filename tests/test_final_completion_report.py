@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from market_briefing.final_completion_report import (
     CompletionEvidencePaths,
@@ -19,6 +20,7 @@ from market_briefing.final_completion_cli import (
 )
 from tests.final_completion_test_data import (
     read_json,
+    report_with_channel_mismatch,
     write_complete_evidence,
     write_json,
     write_required_evidence,
@@ -26,6 +28,42 @@ from tests.final_completion_test_data import (
 
 
 class FinalCompletionReportTests(unittest.TestCase):
+    def test_cli_in_progress_returns_exit_two(self) -> None:
+        with (
+            patch(
+                "market_briefing.final_completion_cli.generate_final_completion_report",
+                return_value={
+                    "status": "IN_PROGRESS",
+                    "completed_gate_count": 15,
+                    "pending_gate_count": 1,
+                },
+            ),
+            redirect_stdout(StringIO()),
+        ):
+            code = completion_main(
+                ["--date-kst", "2026-08-23", "--project-root", "."]
+            )
+
+        self.assertEqual(code, 2)
+
+    def test_cli_pass_returns_exit_zero(self) -> None:
+        with (
+            patch(
+                "market_briefing.final_completion_cli.generate_final_completion_report",
+                return_value={
+                    "status": "PASS",
+                    "completed_gate_count": 16,
+                    "pending_gate_count": 0,
+                },
+            ),
+            redirect_stdout(StringIO()),
+        ):
+            code = completion_main(
+                ["--date-kst", "2026-08-23", "--project-root", "."]
+            )
+
+        self.assertEqual(code, 0)
+
     def test_cli_invalid_date_returns_concise_error(self) -> None:
         with redirect_stderr(StringIO()) as stderr:
             code = completion_main(
@@ -66,6 +104,10 @@ class FinalCompletionReportTests(unittest.TestCase):
             Path("outputs/final_regression_closeout/2026-08-23")
             / "final_regression_report.json",
         )
+        self.assertNotIn(
+            "phase15bd_rollout_report",
+            CompletionEvidencePaths.__dataclass_fields__,
+        )
 
     def test_report_rejects_legacy_false_pass_without_new_operational_gates(
         self,
@@ -80,10 +122,6 @@ class FinalCompletionReportTests(unittest.TestCase):
                 dashboard_build=evidence.dashboard_build,
                 dashboard_readiness=evidence.dashboard_readiness,
                 phase17_observability_plan=evidence.phase17_observability_plan,
-                phase15bd_rollout_report=write_json(
-                    root / "rollout.json",
-                    {"status": "PASS"},
-                ),
                 dashboard_deployment_report=write_json(
                     root / "dashboard.json",
                     {"status": "PASS"},
@@ -138,7 +176,11 @@ class FinalCompletionReportTests(unittest.TestCase):
             markdown,
         )
         self.assertEqual(
-            saved["next_approval_candidates"][0],
+            saved["next_approval_candidates"],
+            report["next_approval_candidates"],
+        )
+        self.assertEqual(
+            report["next_approval_candidates"][0],
             "Complete the Phase 16 private Dashboard deployment",
         )
 
@@ -168,7 +210,7 @@ class FinalCompletionReportTests(unittest.TestCase):
         self.assertEqual(report["schema_version"], "final_completion_report.v3")
         self.assertEqual(report["status"], "IN_PROGRESS")
         self.assertIn(
-            "phase19_core3_operational_closeout",
+            "phase19_core3_scheduled_dry_run_closeout",
             report["pending_gates"],
         )
         self.assertIn(
@@ -185,17 +227,139 @@ class FinalCompletionReportTests(unittest.TestCase):
             root = Path(temp_dir)
             report = generate_final_completion_report(
                 evidence=write_complete_evidence(root),
-                date_kst="2026-07-25",
+                date_kst="2026-08-23",
                 output_dir=root / "reports",
             )
             markdown = (
-                root / "reports" / "2026-07-25" / "final_completion_report.md"
+                root / "reports" / "2026-08-23" / "final_completion_report.md"
             ).read_text(encoding="utf-8")
 
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["pending_gate_count"], 0)
         self.assertEqual(report["completed_gate_count"], 16)
+        self.assertEqual(
+            report["supersessions"],
+            [
+                {
+                    "superseded_gate": "phase15bd_controlled_production_rollout",
+                    "superseding_gate": "phase19_core3_scheduled_dry_run_closeout",
+                }
+            ],
+        )
         self.assertIn("프로젝트 완료: PASS", markdown)
+
+    def test_report_rejects_regression_count_1245(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            evidence = write_complete_evidence(root)
+            regression_path = evidence.final_regression_report
+            self.assertIsNotNone(regression_path)
+            regression = read_json(regression_path or root / "missing.json")
+            regression["unittest_count"] = 1245
+            write_json(regression_path or root / "missing.json", regression)
+
+            report = generate_final_completion_report(
+                evidence=evidence,
+                date_kst="2026-08-23",
+                output_dir=root / "reports",
+            )
+
+        self.assertIn("final_regression_validation", report["pending_gates"])
+
+    def test_report_accepts_regression_count_1246(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            report = generate_final_completion_report(
+                evidence=write_complete_evidence(root),
+                date_kst="2026-08-23",
+                output_dir=root / "reports",
+            )
+
+        self.assertNotIn("final_regression_validation", report["pending_gates"])
+
+    def test_report_rejects_channel_deployment_date_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            evidence = write_complete_evidence(root)
+            deployment_path = evidence.channel_release_deployment
+            self.assertIsNotNone(deployment_path)
+            deployment = read_json(deployment_path or root / "missing.json")
+            deployment["date_kst"] = "2026-08-22"
+            write_json(deployment_path or root / "missing.json", deployment)
+
+            report = generate_final_completion_report(
+                evidence=evidence,
+                date_kst="2026-08-23",
+                output_dir=root / "reports",
+            )
+
+        self.assertIn("channel_release_queue_deployment", report["pending_gates"])
+
+    def test_report_rejects_channel_acceptance_date_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            evidence = write_complete_evidence(root)
+            acceptance_path = evidence.channel_release_acceptance
+            self.assertIsNotNone(acceptance_path)
+            acceptance = read_json(acceptance_path or root / "missing.json")
+            acceptance["date_kst"] = "2026-08-22"
+            write_json(acceptance_path or root / "missing.json", acceptance)
+
+            report = generate_final_completion_report(
+                evidence=evidence,
+                date_kst="2026-08-23",
+                output_dir=root / "reports",
+            )
+
+        self.assertIn(
+            "channel_release_queue_production_acceptance",
+            report["pending_gates"],
+        )
+
+    def test_report_rejects_channel_project_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            report = report_with_channel_mismatch(Path(temp_dir), "project")
+
+        self.assertIn(
+            "channel_release_queue_production_acceptance",
+            report["pending_gates"],
+        )
+
+    def test_report_rejects_channel_region_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            report = report_with_channel_mismatch(Path(temp_dir), "region")
+
+        self.assertIn(
+            "channel_release_queue_production_acceptance",
+            report["pending_gates"],
+        )
+
+    def test_report_rejects_channel_revision_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            report = report_with_channel_mismatch(Path(temp_dir), "revision")
+
+        self.assertIn(
+            "channel_release_queue_production_acceptance",
+            report["pending_gates"],
+        )
+
+    def test_report_rejects_channel_traffic_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            report = report_with_channel_mismatch(Path(temp_dir), "traffic")
+
+        self.assertIn(
+            "channel_release_queue_production_acceptance",
+            report["pending_gates"],
+        )
+
+    def test_report_rejects_channel_iap_mismatch(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            report = report_with_channel_mismatch(Path(temp_dir), "iap")
+
+        self.assertIn(
+            "channel_release_queue_production_acceptance",
+            report["pending_gates"],
+        )
 
     def test_report_rejects_operations_without_sample_and_restore_evidence(
         self,
@@ -215,7 +379,7 @@ class FinalCompletionReportTests(unittest.TestCase):
 
             report = generate_final_completion_report(
                 evidence=evidence,
-                date_kst="2026-07-25",
+                date_kst="2026-08-23",
                 output_dir=root / "reports",
             )
 
@@ -249,7 +413,7 @@ class FinalCompletionReportTests(unittest.TestCase):
 
             report = generate_final_completion_report(
                 evidence=evidence,
-                date_kst="2026-07-25",
+                date_kst="2026-08-23",
                 output_dir=root / "reports",
             )
 

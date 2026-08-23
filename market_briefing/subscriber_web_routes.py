@@ -2,22 +2,27 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
-import hashlib
 import hmac
 import re
 from secrets import token_urlsafe
-from typing import Any, Literal, NamedTuple, Protocol
+from typing import Annotated, Any, Literal, NamedTuple, Protocol
 
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from .subscriber_core_client import CoreClientError, PdfPayload
-from .subscriber_asset_contract import SubscriberAssetMetadata
+from .subscriber_asset_contract import (
+    SubscriberAssetHandoff,
+    SubscriberAssetMetadata,
+    valid_subscriber_asset_handoff,
+)
+from .subscriber_models import InviteExchangeForm
 from .subscriber_html import sanitize_reader_html
 
 _COOKIE = "__Host-msn_subscriber_session"
 _CSRF_COOKIE = "__Host-msn_subscriber_csrf"
+_INVITE_CSRF_COOKIE = "__Host-msn_subscriber_invite_csrf"
 _SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,255}")
 
 
@@ -76,6 +81,7 @@ class SubscriberCoreClient(Protocol):
     def read_pdf(self, *, session_cookie: str, public_version_id: str) -> PdfPayload: ...
     def load_sessions(self, *, session_cookie: str) -> tuple[dict[str, Any], ...]: ...
     def revoke_session(self, *, session_cookie: str, session_id: str) -> None: ...
+    def revoke_current_session(self, *, session_cookie: str) -> None: ...
     def load_activity(self, *, session_cookie: str) -> tuple[dict[str, Any], ...]: ...
 
 
@@ -88,10 +94,6 @@ def _generic_error(status: int = 404, request: Request | None = None) -> Respons
 
 def _session(request: Request) -> str | None:
     return request.cookies.get(_COOKIE)
-
-
-def _safe_filename(version: str) -> str:
-    return f"{version}.pdf" if _SAFE_ID.fullmatch(version) else "briefing.pdf"
 
 
 def _render(request: Request, name: str, **context: Any) -> Response:
@@ -107,16 +109,19 @@ def _core_failure(exc: Exception, request: Request) -> Response:
 
 
 def install_subscriber_web_routes(app: FastAPI, services: Any) -> None:
-    def valid_csrf(request: Request, supplied: str) -> bool:
-        cookie = request.cookies.get(_CSRF_COOKIE, "")
+    def valid_csrf(request: Request, supplied: str, cookie_name: str) -> bool:
+        cookie = request.cookies.get(cookie_name, "")
         origin = request.headers.get("origin", "")
         expected_origin = f"{'https' if services.https_enabled else 'http'}://{services.app_host}"
-        return bool(
+        return (
             32 <= len(cookie) <= 128
             and 32 <= len(supplied) <= 128
             and hmac.compare_digest(cookie, supplied)
             and hmac.compare_digest(origin, expected_origin)
         )
+
+    def clear_invite_csrf(response: Response) -> None:
+        response.delete_cookie(_INVITE_CSRF_COOKIE, secure=True, httponly=True, samesite="strict", path="/")
 
     def public_teaser(request: Request, issue_id: str) -> Response:
         if not _SAFE_ID.fullmatch(issue_id): return _generic_error(request=request)
@@ -142,16 +147,40 @@ def install_subscriber_web_routes(app: FastAPI, services: Any) -> None:
     @app.get("/auth/invite")
     def invite(request: Request) -> Response:
         # Token remains in the URL fragment and is submitted by first-party script only.
-        return _render(request, "auth_invite.html")
+        csrf_token = token_urlsafe(32)
+        response = _render(request, "auth_invite.html", csrf_token=csrf_token)
+        response.set_cookie(
+            _INVITE_CSRF_COOKIE,
+            csrf_token,
+            max_age=600,
+            secure=True,
+            httponly=True,
+            samesite="strict",
+            path="/",
+        )
+        return response
 
     @app.post("/auth/exchange")
-    def exchange(request: Request, token: str = Form(min_length=3, max_length=1024), consent_version: str = Form(min_length=1, max_length=120)) -> Response:
-        try: session = services.core.exchange_invite(token=token, consent_version=consent_version)
-        except Exception: return _generic_error(request=request)
+    def exchange(
+        request: Request,
+        form: Annotated[InviteExchangeForm, Form()],
+    ) -> Response:
+        if not valid_csrf(request, form.csrf_token, _INVITE_CSRF_COOKIE):
+            return _generic_error(403, request=request)
+        try:
+            session = services.core.exchange_invite(
+                token=form.token,
+                consent_version=form.consent_version,
+            )
+        except (OSError, RuntimeError, ValueError):
+            response = _generic_error(request=request)
+            clear_invite_csrf(response)
+            return response
         expires = session.expires_at if session.expires_at.tzinfo else session.expires_at.replace(tzinfo=timezone.utc)
         max_age = max(0, int((expires - datetime.now(timezone.utc)).total_seconds()))
         response = RedirectResponse("/app", status_code=303)
         response.set_cookie(_COOKIE, session.value, max_age=max_age, expires=expires, secure=True, httponly=True, samesite="strict", path="/")
+        clear_invite_csrf(response)
         response.headers["Cache-Control"] = "private, no-store"
         return response
 
@@ -173,11 +202,13 @@ def install_subscriber_web_routes(app: FastAPI, services: Any) -> None:
         except Exception as exc: return _core_failure(exc, request)
         if payload.public_version_id != public_version_id: return _generic_error(request=request)
         if payload.withdrawn: return _generic_error(410, request=request)
-        if not _valid_asset_handoff(
+        if not valid_subscriber_asset_handoff(
             getattr(payload, "identity", None),
-            public_version_id=public_version_id,
-            asset_id="html",
-            payload=payload.html.encode("utf-8"),
+            SubscriberAssetHandoff(
+                public_version_id,
+                "html",
+                payload.html.encode("utf-8"),
+            ),
         ):
             return _generic_error(request=request)
         return _render(request, "reader.html", payload=payload, safe_html=sanitize_reader_html(payload.html))
@@ -189,19 +220,24 @@ def install_subscriber_web_routes(app: FastAPI, services: Any) -> None:
         try: payload = services.core.read_pdf(session_cookie=session, public_version_id=public_version_id)
         except Exception as exc: return _core_failure(exc, request)
         if payload.withdrawn: return _generic_error(410, request=request)
-        if not _valid_asset_handoff(
+        if not valid_subscriber_asset_handoff(
             getattr(payload, "identity", None),
-            public_version_id=public_version_id,
-            asset_id="pdf",
-            payload=payload.payload,
+            SubscriberAssetHandoff(public_version_id, "pdf", payload.payload),
         ):
             return _generic_error(request=request)
         return Response(payload.payload, media_type=payload.identity.mime_type, headers={"Content-Disposition": f'attachment; filename="{payload.identity.filename}"'})
 
     @app.post("/logout")
     def logout(request: Request, csrf_token: str = Form(default="", max_length=128)) -> Response:
-        if not valid_csrf(request, csrf_token):
+        if not valid_csrf(request, csrf_token, _CSRF_COOKIE):
             return _generic_error(403, request=request)
+        session = _session(request)
+        if not session:
+            return _generic_error(request=request)
+        try:
+            services.core.revoke_current_session(session_cookie=session)
+        except (OSError, RuntimeError, ValueError) as exc:
+            return _core_failure(exc, request)
         response = Response(status_code=204)
         response.delete_cookie(_COOKIE, secure=True, httponly=True, samesite="strict", path="/")
         response.delete_cookie(_CSRF_COOKIE, secure=True, httponly=True, samesite="strict", path="/")
@@ -229,7 +265,7 @@ def install_subscriber_web_routes(app: FastAPI, services: Any) -> None:
     def revoke(session_id: str, request: Request, csrf_token: str = Form(default="", max_length=128)) -> Response:
         session = _session(request)
         if not session or not _SAFE_ID.fullmatch(session_id): return _generic_error(request=request)
-        if not valid_csrf(request, csrf_token):
+        if not valid_csrf(request, csrf_token, _CSRF_COOKIE):
             return _generic_error(403, request=request)
         try: services.core.revoke_session(session_cookie=session, session_id=session_id)
         except Exception: return _generic_error(request=request)
@@ -256,20 +292,3 @@ def install_subscriber_web_routes(app: FastAPI, services: Any) -> None:
             period = item.issue_id.removeprefix(prefix + "-")
             entries.append(f"<url><loc>https://{services.public_host}/briefings/{prefix}/{__import__('html').escape(period, quote=True)}</loc></url>")
         return Response("<?xml version='1.0'?><urlset>{}</urlset>".format("".join(entries)), media_type="application/xml")
-
-
-def _valid_asset_handoff(
-    identity: object,
-    *,
-    public_version_id: str,
-    asset_id: str,
-    payload: bytes,
-) -> bool:
-    if not isinstance(identity, SubscriberAssetMetadata):
-        return False
-    return bool(
-        identity.public_version_id == public_version_id
-        and identity.asset_id == asset_id
-        and identity.content_length == len(payload)
-        and hmac.compare_digest(identity.checksum, hashlib.sha256(payload).hexdigest())
-    )

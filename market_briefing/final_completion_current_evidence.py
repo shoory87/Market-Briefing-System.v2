@@ -24,8 +24,6 @@ def current_completion_evidence(
         / "outputs/dashboard_v1_deployment/2026-07-24/dashboard_deploy_readiness_report.json",
         phase17_observability_plan=root
         / "outputs/phase17_observability_plan/2026-07-25/phase17_observability_plan.json",
-        phase15bd_rollout_report=root
-        / "outputs/phase15bd_controlled_production_rollout/2026-07-29/phase15bd_rollout_report.json",
         dashboard_deployment_report=root
         / "outputs/dashboard_v1_deployment/2026-07-24/dashboard_deployment_report.json",
         phase17_closeout_report=root

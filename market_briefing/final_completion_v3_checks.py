@@ -122,6 +122,8 @@ def subscriber_freshness_complete(
 
 def channel_deployment_complete(
     evidence: ChannelReleaseDeployment,
+    *,
+    date_kst: str | None = None,
 ) -> bool:
     run = evidence.cloud_run
     storage = evidence.storage_iam
@@ -129,6 +131,7 @@ def channel_deployment_complete(
     side_effects = evidence.side_effect_boundaries
     return (
         evidence.schema_version == "channel_release_queue_deployment.v1"
+        and (date_kst is None or evidence.date_kst == date_kst)
         and evidence.cloud_build.status == "SUCCESS"
         and bool(run.revision)
         and run.traffic_percent == 100
@@ -154,6 +157,8 @@ def channel_deployment_complete(
 
 def channel_acceptance_complete(
     evidence: ChannelReleaseAcceptance,
+    *,
+    date_kst: str | None = None,
 ) -> bool:
     browser = evidence.browser_flow
     records = evidence.gcs_records
@@ -161,6 +166,7 @@ def channel_acceptance_complete(
     return (
         evidence.schema_version
         == "channel_release_queue_production_acceptance.v1"
+        and (date_kst is None or evidence.date_kst == date_kst)
         and evidence.publication.asset_checksums_unchanged
         and browser.iap_authenticated
         and browser.release_states
@@ -177,4 +183,19 @@ def channel_acceptance_complete(
         and side_effects.scheduler_count_after == 9
         and side_effects.goal_related_pubsub_topic_count == 0
         and not side_effects.secret_value_read_or_output
+    )
+
+
+def channel_evidence_identities_match(
+    deployment: ChannelReleaseDeployment,
+    acceptance: ChannelReleaseAcceptance,
+) -> bool:
+    return (
+        deployment.project == acceptance.project
+        and deployment.region == acceptance.region
+        and deployment.cloud_run.revision == acceptance.cloud_run.revision
+        and deployment.cloud_run.traffic_percent
+        == acceptance.cloud_run.traffic_percent
+        and deployment.cloud_run.iap_only_invoker
+        == acceptance.cloud_run.iap_only_invoker
     )

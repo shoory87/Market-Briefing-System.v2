@@ -10,26 +10,50 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-24.04
+          - windows-2025
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
-          python-version: "3.11"
+          python-version: "3.11.16"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6.8.0
+        with:
+          version: "0.12.5"
 
-      - name: Install test command dependencies
+      - name: Install and verify Linux command dependencies
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
+          set -euo pipefail
           sudo apt-get update
           sudo apt-get install --yes ripgrep
           sudo ln --symbolic --force "$(command -v pwsh)" /usr/local/bin/powershell
+          rg --version
+          pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+          powershell -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+
+      - name: Install and verify Windows command dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          choco install ripgrep --yes --no-progress
+          rg --version
+          pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+          powershell -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
 
       - name: Install project
         run: uv sync --frozen
@@ -51,16 +75,34 @@ jobs:
           "@ | Add-Content .env
 
       - name: Run canonical full verification
-        run: uv run --frozen python -m market_briefing final-regression-closeout
+        id: canonical
+        env:
+          FINAL_REGRESSION_COLLECTOR_SCOPE: secret_free_contract
+        run: >-
+          uv run --frozen python -m market_briefing final-regression-closeout
+          --project-root . --date-kst 2026-08-23
 
       - name: Diagnose unittest failure
-        if: failure()
+        if: failure() && steps.canonical.outcome == 'failure'
         run: uv run --frozen python -m unittest -q
+
+      - name: Generate Completion Report V3
+        run: >-
+          uv run --frozen python -m market_briefing.final_completion_report
+          --date-kst 2026-08-23 --project-root .
 
       - name: Upload verification report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: final-regression-closeout
-          path: outputs/final_regression_closeout/
+          name: final-regression-closeout-${{ matrix.os }}
+          path: outputs/final_regression_closeout/2026-08-23/
+          if-no-files-found: warn
+
+      - name: Upload Completion Report V3
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: final-completion-report-v3-${{ matrix.os }}
+          path: outputs/final_completion_report/2026-08-23/
           if-no-files-found: warn

@@ -15,7 +15,6 @@ class CompletionEvidencePaths:
     dashboard_build: Path
     dashboard_readiness: Path
     phase17_observability_plan: Path
-    phase15bd_rollout_report: Path | None = None
     dashboard_deployment_report: Path | None = None
     phase17_closeout_report: Path | None = None
     phase17_admin_alert_closeout_report: Path | None = None
@@ -40,7 +39,6 @@ class CompletionEvidencePayload(TypedDict):
     dashboard_build: str
     dashboard_readiness: str
     phase17_observability_plan: str
-    phase15bd_rollout_report: str | None
     dashboard_deployment_report: str | None
     phase17_closeout_report: str | None
     phase17_admin_alert_closeout_report: str | None
@@ -58,6 +56,11 @@ class CompletionEvidencePayload(TypedDict):
     channel_release_acceptance: str | None
 
 
+class CompletionSupersession(TypedDict):
+    superseded_gate: str
+    superseding_gate: str
+
+
 class FinalCompletionReportPayload(TypedDict):
     schema_version: str
     phase: str
@@ -70,6 +73,7 @@ class FinalCompletionReportPayload(TypedDict):
     operator_approval_required: bool
     external_mutation_performed: bool
     evidence: CompletionEvidencePayload
+    supersessions: list[CompletionSupersession]
     next_approval_candidates: list[str]
 
 
@@ -108,14 +112,6 @@ class StatusEvidence(EvidenceModel):
 
 class Phase17Plan(StatusEvidence):
     gcp_mutation_performed: bool
-
-
-class Phase15BDCloseout(StatusEvidence):
-    business_day_count: int = 0
-    target_live_send_count: int = 0
-    issue_codes: tuple[str, ...] = ()
-    gcp_mutation_performed: bool = False
-    telegram_api_execution: bool = False
 
 
 class DashboardDeploymentCloseout(StatusEvidence):
@@ -166,6 +162,10 @@ class FinalRegressionCloseout(StatusEvidence):
     sample_validation_passed: bool = False
     eval_passed: bool = False
     eval_case_count: int = 0
-    collector_readiness_passed: bool = False
+    collector_scope: Literal[
+        "operational_credentials", "secret_free_contract"
+    ] = "operational_credentials"
+    collector_scope_passed: bool = False
+    collector_operational_credentials_verified: bool = False
     collector_ready_count: int = 0
     documentation_sync_passed: bool = False

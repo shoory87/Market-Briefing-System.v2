@@ -100,6 +100,10 @@ class FakeCore:
         if session_cookie != "session-secret" or session_id != "current": raise ValueError("not_found")
         self.calls.append(("revoke", (session_cookie, session_id)))
 
+    def revoke_current_session(self, *, session_cookie):
+        if session_cookie != "session-secret": raise ValueError("not_found")
+        self.calls.append(("revoke_current", session_cookie))
+
     def load_activity(self, *, session_cookie):
         if session_cookie != "session-secret": raise ValueError("unauthorized")
         return ({"action": "access_authorized"},)
@@ -151,7 +155,8 @@ class SubscriberWebTests(unittest.TestCase):
         self.assertEqual(invite.status_code, 200)
         self.assertIn("subscriber_auth.js", invite.text)
         self.assertNotIn("invite-secret", invite.text)
-        exchanged = self.request(web, "POST", "/auth/exchange", APP, data={"token": "invite-secret", "consent_version": "v1"}, follow_redirects=False)
+        csrf = re.search(r'name="csrf_token" value="([^"]+)"', invite.text).group(1)
+        exchanged = web.post("/auth/exchange", headers={"host": APP, "origin": f"https://{APP}"}, cookies={"__Host-msn_subscriber_invite_csrf": csrf}, data={"csrf_token": csrf, "token": "invite-secret", "consent_version": "v1"}, follow_redirects=False)
         self.assertEqual(exchanged.status_code, 303)
         self.assertEqual(exchanged.headers["location"], "/app")
         self.assertNotIn("invite-secret", exchanged.headers["location"])
@@ -202,12 +207,19 @@ class SubscriberWebTests(unittest.TestCase):
                         raise ValueError("invalid")
                     return SessionCookie("session-secret", NOW + timedelta(days=30))
             web, core = client(ExactInviteCore())
-            response = self.request(
-                web,
-                "POST",
+            invite_page = self.request(web, "GET", "/auth/invite", APP)
+            invite_csrf = re.search(
+                r'name="csrf_token" value="([^"]+)"', invite_page.text
+            ).group(1)
+            response = web.post(
                 "/auth/exchange",
-                APP,
-                data={"token": token, "consent_version": "v1"},
+                headers={"host": APP, "origin": f"https://{APP}"},
+                cookies={"__Host-msn_subscriber_invite_csrf": invite_csrf},
+                data={
+                    "csrf_token": invite_csrf,
+                    "token": token,
+                    "consent_version": "v1",
+                },
                 follow_redirects=False,
             )
             self.assertEqual(response.status_code, 303)

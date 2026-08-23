@@ -3,6 +3,11 @@
   "date_kst": "2026-08-23",
   "project": "marketsignalnote-v2",
   "region": "asia-northeast3",
+  "cloud_run": {
+    "revision": "market-briefing-dashboard-00012-xcp",
+    "traffic_percent": 100,
+    "iap_only_invoker": true
+  },
   "publication": {
     "date_kst": "2026-08-03",
     "briefing_type": "weekly_strategy_report",

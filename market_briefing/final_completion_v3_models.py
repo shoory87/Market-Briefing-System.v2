@@ -160,6 +160,12 @@ class ChannelReleaseDeployment(EvidenceModel):
     side_effect_boundaries: ChannelDeploymentSideEffects
 
 
+class ChannelAcceptanceCloudRun(EvidenceModel):
+    revision: str = ""
+    traffic_percent: int = 0
+    iap_only_invoker: bool = False
+
+
 class ChannelPublication(EvidenceModel):
     asset_checksums_unchanged: bool
 
@@ -192,6 +198,7 @@ class ChannelReleaseAcceptance(EvidenceModel):
     date_kst: str
     project: str
     region: str
+    cloud_run: ChannelAcceptanceCloudRun = ChannelAcceptanceCloudRun()
     publication: ChannelPublication
     browser_flow: ChannelBrowserFlow
     gcs_records: ChannelGcsRecords

@@ -71,6 +71,8 @@ class FakeCoreClient:
     def load_sessions(self, *, session_cookie: str) -> tuple[dict[str, Any], ...]: return () if session_cookie != "local-session" else ({"session_id": "local"},)
     def revoke_session(self, *, session_cookie: str, session_id: str) -> None:
         if session_cookie != "local-session" or session_id != "local": raise ValueError("missing")
+    def revoke_current_session(self, *, session_cookie: str) -> None:
+        if session_cookie != "local-session": raise ValueError("missing")
     def load_activity(self, *, session_cookie: str) -> tuple[dict[str, Any], ...]: return () if session_cookie != "local-session" else ({"action": "access_authorized"},)
 
 

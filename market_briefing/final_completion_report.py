@@ -15,9 +15,9 @@ from .final_completion_checks import (
     phase17_admin_alert_complete,
     phase17_complete,
 )
+from .final_completion_evidence_payload import evidence_payload
 from .final_completion_models import (
     CompletionEvidencePaths,
-    CompletionEvidencePayload,
     DashboardDeploymentCloseout,
     DashboardOperationsCloseout,
     FinalCompletionReportPayload,
@@ -86,7 +86,10 @@ def generate_final_completion_report(
         completed=completed_gates,
         pending=pending_gates,
     )
-    current_completed, current_pending = classify_v3_scope(evidence)
+    current_completed, current_pending = classify_v3_scope(
+        evidence,
+        date_kst=date_kst,
+    )
     completed_gates.extend(current_completed)
     pending_gates.extend(current_pending)
     _classify_final_gate(
@@ -135,12 +138,20 @@ def generate_final_completion_report(
         "pending_gates": pending_gates,
         "operator_approval_required": bool(pending_gates),
         "external_mutation_performed": False,
-        "evidence": _evidence_payload(evidence),
+        "evidence": evidence_payload(evidence),
+        "supersessions": [
+            {
+                "superseded_gate": "phase15bd_controlled_production_rollout",
+                "superseding_gate": (
+                    "phase19_core3_scheduled_dry_run_closeout"
+                ),
+            }
+        ],
         "next_approval_candidates": approval_candidates(pending_gates),
     }
     report_dir = (output_dir / date_kst).resolve()
     report_dir.mkdir(parents=True, exist_ok=True)
-    write_json_file(report_dir / "final_completion_report.json", report)
+    write_json_file(report_dir / "final_completion_report.json", dict(report))
     (report_dir / "final_completion_report.md").write_text(
         render_markdown(report),
         encoding="utf-8",
@@ -220,76 +231,10 @@ def _classify_final_gate(
     pending.append(gate)
 
 
-def _evidence_payload(evidence: CompletionEvidencePaths) -> CompletionEvidencePayload:
-    return {
-        "phase15bb_closeout": str(evidence.phase15bb_closeout.resolve()),
-        "phase15bc_campaign": str(evidence.phase15bc_campaign.resolve()),
-        "phase15bd_plan": str(evidence.phase15bd_plan.resolve()),
-        "dashboard_build": str(evidence.dashboard_build.resolve()),
-        "dashboard_readiness": str(evidence.dashboard_readiness.resolve()),
-        "phase17_observability_plan": str(
-            evidence.phase17_observability_plan.resolve()
-        ),
-        "phase15bd_rollout_report": _resolved_optional(
-            evidence.phase15bd_rollout_report
-        ),
-        "dashboard_deployment_report": _resolved_optional(
-            evidence.dashboard_deployment_report
-        ),
-        "phase17_closeout_report": _resolved_optional(
-            evidence.phase17_closeout_report
-        ),
-        "phase17_admin_alert_closeout_report": _resolved_optional(
-            evidence.phase17_admin_alert_closeout_report
-        ),
-        "dashboard_operations_closeout_report": _resolved_optional(
-            evidence.dashboard_operations_closeout_report
-        ),
-        "final_regression_report": _resolved_optional(
-            evidence.final_regression_report
-        ),
-        "phase19_window_report": _resolved_optional(
-            evidence.phase19_window_report
-        ),
-        "phase19_security_report": _resolved_optional(
-            evidence.phase19_security_report
-        ),
-        "publication_smoke_report": _resolved_optional(
-            evidence.publication_smoke_report
-        ),
-        "instagram_smoke_report": _resolved_optional(
-            evidence.instagram_smoke_report
-        ),
-        "youtube_smoke_report": _resolved_optional(
-            evidence.youtube_smoke_report
-        ),
-        "subscriber_web_summary": _resolved_optional(
-            evidence.subscriber_web_summary
-        ),
-        "subscriber_web_pilot_gate": _resolved_optional(
-            evidence.subscriber_web_pilot_gate
-        ),
-        "subscriber_freshness_closeout": _resolved_optional(
-            evidence.subscriber_freshness_closeout
-        ),
-        "channel_release_deployment": _resolved_optional(
-            evidence.channel_release_deployment
-        ),
-        "channel_release_acceptance": _resolved_optional(
-            evidence.channel_release_acceptance
-        ),
-    }
-
-
-def _resolved_optional(path: Path | None) -> str | None:
-    return str(path.resolve()) if path is not None else None
-
-
-def main(argv: list[str] | None = None) -> int:
-    from .final_completion_cli import main as cli_main
-
-    return cli_main(argv)
-
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import runpy
+
+    _ = runpy.run_module(
+        "market_briefing.final_completion_cli",
+        run_name="__main__",
+    )

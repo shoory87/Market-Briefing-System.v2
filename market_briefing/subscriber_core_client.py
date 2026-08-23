@@ -261,5 +261,8 @@ class SubscriberCoreHttpClient:
     def revoke_session(self, *, session_cookie: str, session_id: str) -> None:
         self._request("POST", f"/core/sessions/{session_id}/revoke", session_cookie=session_cookie, body={})
 
+    def revoke_current_session(self, *, session_cookie: str) -> None:
+        self._request("POST", "/core/sessions/revoke", session_cookie=session_cookie, body={})
+
     def load_activity(self, *, session_cookie: str) -> tuple[dict[str, Any], ...]:
         return tuple(self._request("GET", "/core/activity", session_cookie=session_cookie).json().get("items", ()))

@@ -11,6 +11,7 @@ from .final_completion_models import CompletionEvidencePaths
 from .final_completion_v3_checks import (
     channel_acceptance_complete,
     channel_deployment_complete,
+    channel_evidence_identities_match,
     instagram_complete,
     phase19_complete,
     publication_complete,
@@ -42,13 +43,15 @@ class FinalCompletionV3EvidenceError(MarketBriefingError):
 
 def classify_v3_scope(
     evidence: CompletionEvidencePaths,
+    *,
+    date_kst: str,
 ) -> tuple[list[str], list[str]]:
     completed: list[str] = []
     pending: list[str] = []
     _classify_pair(
         first=evidence.phase19_window_report,
         second=evidence.phase19_security_report,
-        gate="phase19_core3_operational_closeout",
+        gate="phase19_core3_scheduled_dry_run_closeout",
         first_type=Phase19WindowReport,
         second_type=Phase19SecurityReport,
         predicate=phase19_complete,
@@ -97,21 +100,31 @@ def classify_v3_scope(
         completed,
         pending,
     )
-    _classify(
-        evidence.channel_release_deployment,
-        "channel_release_queue_deployment",
-        ChannelReleaseDeployment,
-        channel_deployment_complete,
-        completed,
-        pending,
+    deployment = (
+        _read(evidence.channel_release_deployment, ChannelReleaseDeployment)
+        if evidence.channel_release_deployment is not None
+        else None
     )
-    _classify(
-        evidence.channel_release_acceptance,
-        "channel_release_queue_production_acceptance",
-        ChannelReleaseAcceptance,
-        channel_acceptance_complete,
-        completed,
-        pending,
+    acceptance = (
+        _read(evidence.channel_release_acceptance, ChannelReleaseAcceptance)
+        if evidence.channel_release_acceptance is not None
+        else None
+    )
+    deployment_complete = deployment is not None and channel_deployment_complete(
+        deployment,
+        date_kst=date_kst,
+    )
+    acceptance_complete = (
+        deployment is not None
+        and acceptance is not None
+        and channel_acceptance_complete(acceptance, date_kst=date_kst)
+        and channel_evidence_identities_match(deployment, acceptance)
+    )
+    (completed if deployment_complete else pending).append(
+        "channel_release_queue_deployment"
+    )
+    (completed if acceptance_complete else pending).append(
+        "channel_release_queue_production_acceptance"
     )
     return completed, pending
 

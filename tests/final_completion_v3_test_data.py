@@ -192,6 +192,11 @@ def _channel_acceptance() -> dict[str, JsonValue]:
         "date_kst": "2026-08-23",
         "project": "marketsignalnote-v2",
         "region": "asia-northeast3",
+        "cloud_run": {
+            "revision": "market-briefing-dashboard-00012-xcp",
+            "traffic_percent": 100,
+            "iap_only_invoker": True,
+        },
         "publication": {"asset_checksums_unchanged": True},
         "browser_flow": {
             "iap_authenticated": True,

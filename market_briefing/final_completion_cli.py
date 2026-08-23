@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
+from typing import assert_never
 
 from .errors import MarketBriefingError
 from .final_completion_current_evidence import current_completion_evidence
@@ -33,7 +34,13 @@ def main(argv: list[str] | None = None) -> int:
     print(f"completed_gate_count: {report['completed_gate_count']}")
     print(f"pending_gate_count: {report['pending_gate_count']}")
     print("external_mutation_performed: False")
-    return 0
+    match report["status"]:
+        case "PASS":
+            return 0
+        case "IN_PROGRESS":
+            return 2
+        case unreachable:
+            assert_never(unreachable)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -48,7 +55,6 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dashboard-build", type=Path)
     parser.add_argument("--dashboard-readiness", type=Path)
     parser.add_argument("--phase17-observability-plan", type=Path)
-    parser.add_argument("--phase15bd-rollout-report", type=Path)
     parser.add_argument("--dashboard-deployment-report", type=Path)
     parser.add_argument("--phase17-closeout-report", type=Path)
     parser.add_argument("--phase17-admin-alert-closeout-report", type=Path)
@@ -87,7 +93,6 @@ def _evidence_paths(args: argparse.Namespace) -> CompletionEvidencePaths:
             args.phase17_observability_plan,
             "phase17-observability-plan",
         ),
-        phase15bd_rollout_report=args.phase15bd_rollout_report,
         dashboard_deployment_report=args.dashboard_deployment_report,
         phase17_closeout_report=args.phase17_closeout_report,
         phase17_admin_alert_closeout_report=(

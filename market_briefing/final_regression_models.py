@@ -6,6 +6,9 @@ from pathlib import Path
 from typing import Literal, Protocol, TypedDict
 
 
+CollectorScope = Literal["operational_credentials", "secret_free_contract"]
+
+
 class RegressionCheck(StrEnum):
     UNITTEST = "unittest"
     SAMPLE_VALIDATION = "sample_validation"
@@ -46,7 +49,9 @@ class FinalRegressionCloseoutReport(TypedDict):
     sample_validation_passed: bool
     eval_passed: bool
     eval_case_count: int
-    collector_readiness_passed: bool
+    collector_scope: CollectorScope
+    collector_scope_passed: bool
+    collector_operational_credentials_verified: bool
     collector_ready_count: int
     documentation_sync_passed: bool
     issues: list[str]

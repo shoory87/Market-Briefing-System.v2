@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import base64
+from dataclasses import dataclass
+import hashlib
+import hmac
 import json
 import re
 from typing import Literal
@@ -40,6 +43,30 @@ class SubscriberAssetMetadata(BaseModel):
         if self.mime_type != expected_mime or self.filename != expected_filename:
             raise ValueError("invalid_subscriber_asset_binding")
         return self
+
+
+@dataclass(frozen=True, slots=True)
+class SubscriberAssetHandoff:
+    public_version_id: str
+    asset_id: Literal["html", "pdf"]
+    payload: bytes
+
+
+def valid_subscriber_asset_handoff(
+    identity: SubscriberAssetMetadata | None,
+    handoff: SubscriberAssetHandoff,
+) -> bool:
+    if identity is None:
+        return False
+    return bool(
+        identity.public_version_id == handoff.public_version_id
+        and identity.asset_id == handoff.asset_id
+        and identity.content_length == len(handoff.payload)
+        and hmac.compare_digest(
+            identity.checksum,
+            hashlib.sha256(handoff.payload).hexdigest(),
+        )
+    )
 
 
 def encode_subscriber_asset_metadata(metadata: SubscriberAssetMetadata) -> str:
