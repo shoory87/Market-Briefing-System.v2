@@ -30,10 +30,26 @@ jobs:
 
       - name: Prepare secret-free collector configuration
         shell: pwsh
-        run: Copy-Item .env.example .env
+        run: |
+          Copy-Item .env.example .env
+          @"
+          DART_API_KEY=ci-readiness-placeholder
+          NAVER_CLIENT_ID=ci-readiness-placeholder
+          NAVER_CLIENT_SECRET=ci-readiness-placeholder
+          KIS_APP_KEY=ci-readiness-placeholder
+          KIS_APP_SECRET=ci-readiness-placeholder
+          FRED_API_KEY=ci-readiness-placeholder
+          ALPHA_VANTAGE_API_KEY=ci-readiness-placeholder
+          ECOS_API_KEY=ci-readiness-placeholder
+          DATA_GO_KR_SERVICE_KEY=ci-readiness-placeholder
+          "@ | Add-Content .env
 
       - name: Run canonical full verification
         run: python -m market_briefing final-regression-closeout
+
+      - name: Diagnose unittest failure
+        if: failure()
+        run: python -m unittest -q
 
       - name: Upload verification report
         if: always()

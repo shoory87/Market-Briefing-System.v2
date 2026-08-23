@@ -1,0 +1,69 @@
+{
+  "schema_version": "phase17_observability_plan.v1",
+  "phase": "phase17_observability_and_retention",
+  "date_kst": "2026-07-25",
+  "status": "READY_FOR_APPROVAL",
+  "project_id": "marketsignalnote-v2",
+  "bucket_name": "marketsignalnote-v2-briefing-artifacts",
+  "report_dir": "C:\\Users\\kimse\\Documents\\Codex\\market-briefing-system.v2\\outputs\\phase17_observability_plan\\2026-07-25",
+  "gcp_mutation_performed": false,
+  "operator_approval_required": true,
+  "log_metrics": [
+    {
+      "name": "market_briefing_scheduled_failures",
+      "description": "Scheduled briefing failures and durable persistence failures.",
+      "filter": "resource.type=\"cloud_run_job\" AND jsonPayload.event_type=\"scheduled_briefing_run\" AND severity=\"ERROR\""
+    },
+    {
+      "name": "market_briefing_provider_limits",
+      "description": "Provider quota, rate, token, cooldown, or run-budget limits.",
+      "filter": "resource.type=\"cloud_run_job\" AND jsonPayload.event_type=\"scheduled_briefing_run\" AND jsonPayload.llm_limit_categories:*"
+    },
+    {
+      "name": "market_briefing_source_gaps",
+      "description": "Required live source gaps detected for a scheduled briefing.",
+      "filter": "resource.type=\"cloud_run_job\" AND jsonPayload.event_type=\"scheduled_briefing_run\" AND jsonPayload.source_required_gap_count>0"
+    },
+    {
+      "name": "market_briefing_quality_failures",
+      "description": "Quality or professional score below the delivery threshold.",
+      "filter": "resource.type=\"cloud_run_job\" AND jsonPayload.event_type=\"scheduled_briefing_run\" AND (jsonPayload.quality_score<85 OR jsonPayload.professional_quality_score<88)"
+    },
+    {
+      "name": "market_briefing_telegram_failures",
+      "description": "Telegram failed or partial dispatch outcomes.",
+      "filter": "resource.type=\"cloud_run_job\" AND jsonPayload.event_type=\"scheduled_briefing_run\" AND (jsonPayload.telegram_dispatch_status=\"failed\" OR jsonPayload.telegram_dispatch_status=\"partial_sent\")"
+    }
+  ],
+  "alert_policy": {
+    "status": "recommended_not_applied",
+    "policy_count": 5,
+    "notification_channel_binding": "runtime_argument_required",
+    "creation_command_generated": true
+  },
+  "retention": {
+    "status": "recommended_not_applied",
+    "scheduled_outputs_days": 400,
+    "telegram_idempotency_days": 400,
+    "temporary_prefix_days": 30,
+    "apply_command_generated": true
+  },
+  "artifacts": {
+    "report_json": "phase17_observability_plan.json",
+    "report_md": "phase17_observability_plan.md",
+    "precheck_script": "gcloud_17_observability_precheck.dry_run.ps1",
+    "metric_operator_script": "gcloud_17_create_log_metrics.operator_run.ps1",
+    "alert_policy_dir": "alert_policies.recommended",
+    "alert_operator_script": "gcloud_17_create_alert_policies.operator_run.ps1",
+    "lifecycle_recommendation": "gcs_lifecycle.recommended.json",
+    "lifecycle_operator_script": "gcloud_17_apply_lifecycle.operator_run.ps1",
+    "runtime_snapshot_script": "gcloud_17_runtime_snapshot.dry_run.ps1",
+    "closeout_script": "gcloud_17_closeout_read_only.dry_run.ps1",
+    "closeout_report": "phase17_closeout_report.json"
+  },
+  "official_references": [
+    "https://docs.cloud.google.com/logging/docs/logs-based-metrics/counter-metrics",
+    "https://docs.cloud.google.com/monitoring/alerts/policies-in-api",
+    "https://docs.cloud.google.com/storage/docs/managing-lifecycles"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "dashboard_deploy_readiness_report.v1",
+  "phase": "phase16_dashboard_read_only_deploy_preflight",
+  "status": "READY_FOR_OPERATOR_APPROVAL",
+  "build_image": "asia-northeast3-docker.pkg.dev/marketsignalnote-v2/market-briefing/market-briefing-system-v2:dashboard-v1-20260724-r1",
+  "deployment_image": "asia-northeast3-docker.pkg.dev/marketsignalnote-v2/market-briefing/market-briefing-system-v2@sha256:e52cf8062f2588e787ea3311edfcbcd0e5178719e451218cfec6005b1214f30d",
+  "digest": "sha256:e52cf8062f2588e787ea3311edfcbcd0e5178719e451218cfec6005b1214f30d",
+  "gcp_mutation_performed": false,
+  "telegram_api_execution": false,
+  "preflight": {
+    "active_project_matches": true,
+    "cloud_run_api_enabled": true,
+    "iap_api_enabled": false,
+    "artifact_digest_matches": true,
+    "dashboard_service_exists": false,
+    "runtime_service_account_exists": false,
+    "runtime_project_role_count": 0,
+    "runtime_bucket_role_count": 0,
+    "operator_has_required_admin_permissions": true,
+    "project_has_organization_parent": true
+  },
+  "deployment_guards": {
+    "create_only_service_guard": true,
+    "immutable_digest_deploy": true,
+    "iap_required": true,
+    "public_access_forbidden": true,
+    "single_admin_iap_verification": true,
+    "actions_disabled": true,
+    "secret_environment_forbidden": true,
+    "runtime_service_account_verified": true,
+    "runtime_project_roles_forbidden": true,
+    "artifact_bucket_viewer_only_verified": true,
+    "user_managed_service_account_keys_forbidden": true,
+    "utf8_no_bom_evidence": true,
+    "safety_restore_reenables_iap": true,
+    "powershell_parse_error_count": 0
+  },
+  "approved_deploy_would_change": [
+    "enable iap.googleapis.com",
+    "create the dashboard runtime service account",
+    "grant artifact bucket objectViewer to the dashboard runtime service account",
+    "create the read-only IAP-protected Cloud Run Service from the approved digest",
+    "grant run.invoker to the IAP service agent"
+  ],
+  "excluded_changes": [
+    "IAP administrator user grant",
+    "Dashboard actions enablement",
+    "Cloud Run Job changes",
+    "Scheduler changes",
+    "Secret changes",
+    "Telegram API calls"
+  ],
+  "iap_access_follow_up": {
+    "separate_approval_required": true,
+    "active_identity_likely_inside_organization": false,
+    "external_identity_may_require_oauth_console_setup": true,
+    "admin_identity_persisted_in_artifact": false
+  },
+  "regression": {
+    "unittest": "638/638",
+    "sample_validation": "PASS",
+    "eval": "70/70",
+    "collector_readiness": "21/21",
+    "compileall": "PASS"
+  },
+  "next_gate": "dashboard_read_only_cloud_run_service_deploy_approval"
+}

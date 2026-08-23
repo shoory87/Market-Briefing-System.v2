@@ -1,0 +1,73 @@
+{
+  "schema_version": "phase15bd_controlled_production_rollout_plan.v1",
+  "phase": "phase15bd_controlled_production_rollout_plan",
+  "date_kst": "2026-07-27",
+  "network_execution": false,
+  "gcp_execution": false,
+  "telegram_api_execution": false,
+  "summary": {
+    "overall_status": "READY_FOR_OPERATOR_APPROVAL",
+    "evidence_ready": true,
+    "status_counts": {
+      "PASS": 3,
+      "NEEDS_REVIEW": 0,
+      "FAIL": 0
+    },
+    "issue_count": 0
+  },
+  "inputs": {
+    "phase15bb_closeout_report": "outputs\\phase15bb_cloud_task_retry\\2026-07-24\\phase15bb_closeout_report.json",
+    "phase15bc_report": "outputs\\phase15bc_nine_briefing_campaign\\2026-07-20\\phase15bc_nine_briefing_campaign_report.json",
+    "phase15i_report": "outputs\\phase15i_pre_live_security_gate\\2026-07-24\\phase15i_pre_live_security_gate_report.json"
+  },
+  "target_briefing_types": [
+    "morning_intraday_briefing",
+    "afternoon_briefing",
+    "closing_briefing"
+  ],
+  "checks": [
+    {
+      "name": "phase15bc_campaign",
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "name": "phase15bb_runtime_closeout",
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "name": "phase15i_pre_live_security",
+      "status": "PASS",
+      "issues": []
+    }
+  ],
+  "monitoring_policy": {
+    "business_days": 3,
+    "one_day_at_a_time": true,
+    "daily_strict_verification_required": true,
+    "restore_dry_run_after_each_day": true,
+    "abort_on_any_fail": true,
+    "steady_state_promotion_requires_all_days_pass": true
+  },
+  "operator_approval_policy": {
+    "operator_approval_required": true,
+    "approved_by_this_report": false,
+    "this_cli_executes_gcp": false,
+    "this_cli_executes_telegram_api": false,
+    "broad_live_allowed": false,
+    "next_allowed_step": "request_core3_day1_operator_approval"
+  },
+  "execution_policy": {
+    "daily_execution_tool": "phase15ae-limited-live-rollout-plan",
+    "target_scope": "core_3_only",
+    "non_target_telegram_mode": "dry_run",
+    "after_hours_conditional_policy_unchanged": true,
+    "duplicate_blocking_required": true,
+    "rollback_after_each_window": true
+  },
+  "artifacts": {
+    "report_json": "outputs\\phase15bd_controlled_production_rollout\\2026-07-27\\phase15bd_controlled_production_rollout_plan.json",
+    "report_md": "outputs\\phase15bd_controlled_production_rollout\\2026-07-27\\phase15bd_controlled_production_rollout_plan.md"
+  }
+}

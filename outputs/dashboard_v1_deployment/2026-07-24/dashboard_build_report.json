@@ -1,0 +1,35 @@
+{
+  "schema_version": "dashboard_build_report.v1",
+  "phase": "phase16_dashboard_cloud_build",
+  "status": "PASS",
+  "build_id": "900516de-1fff-40e7-83b5-fa565488cda8",
+  "create_time": "2026-07-24T15:07:24.388305337Z",
+  "finish_time": "2026-07-24T15:08:30.745894Z",
+  "image": "asia-northeast3-docker.pkg.dev/marketsignalnote-v2/market-briefing/market-briefing-system-v2:dashboard-v1-20260724-r1",
+  "digest": "sha256:e52cf8062f2588e787ea3311edfcbcd0e5178719e451218cfec6005b1214f30d",
+  "upload_candidate_count": 415,
+  "live_sensitive_path_count": 0,
+  "remote_image_smoke": {
+    "health_pass": true,
+    "actual_gcs_overview_http_status": 200,
+    "favicon_http_status": 200,
+    "security_headers_pass": true,
+    "server_header_absent": true,
+    "mobile_browser_pass": true,
+    "desktop_browser_pass": true,
+    "console_error_count": 0,
+    "horizontal_overflow_count": 0,
+    "actions_enabled": false
+  },
+  "external_changes": {
+    "cloud_build_performed": true,
+    "artifact_registry_image_created": true,
+    "cloud_run_service_deployed": false,
+    "cloud_run_job_changed": false,
+    "scheduler_changed": false,
+    "iam_changed": false,
+    "telegram_api_called": false,
+    "secret_changed": false
+  },
+  "next_gate": "dashboard_read_only_cloud_run_deploy_approval"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "phase17_admin_alert_closeout_report.v1",
+  "phase": "phase17_admin_telegram_alert_closeout",
+  "date_kst": "2026-07-25",
+  "status": "PASS",
+  "verification_path": "C:\\Users\\kimse\\Documents\\Codex\\market-briefing-system.v2\\outputs\\phase17_admin_alert_plan\\2026-07-25\\phase17_admin_alert_verification.json",
+  "smoke_report_path": "C:\\Users\\kimse\\Documents\\Codex\\market-briefing-system.v2\\outputs\\phase17_admin_alert_plan\\2026-07-25\\phase17_admin_alert_smoke_report.json",
+  "public_principal_count": 0,
+  "alert_policy_count": 5,
+  "enabled_alert_policy_count": 5,
+  "notification_channel_bound_count": 5,
+  "private_admin_alert_sent": true,
+  "duplicate_alert_blocked": true,
+  "telegram_api_call_count": 1,
+  "issues": [],
+  "gcp_mutation_performed": false,
+  "telegram_api_call_performed": false
+}

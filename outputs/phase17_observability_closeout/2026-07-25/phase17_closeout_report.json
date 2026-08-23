@@ -1,0 +1,17 @@
+{
+  "schema_version": "phase17_closeout_report.v1",
+  "phase": "phase17_observability_and_retention_closeout",
+  "date_kst": "2026-07-25",
+  "status": "PASS",
+  "project_id": "marketsignalnote-v2",
+  "bucket_name": "marketsignalnote-v2-briefing-artifacts",
+  "snapshot_path": "C:\\Users\\kimse\\Documents\\Codex\\market-briefing-system.v2\\outputs\\phase17_observability_plan\\2026-07-25\\phase17_runtime_snapshot.json",
+  "metric_count": 5,
+  "alert_policy_count": 5,
+  "enabled_alert_policy_count": 5,
+  "notification_channel_bound_count": 5,
+  "lifecycle_matches_recommendation": true,
+  "issues": [],
+  "gcp_mutation_performed": false,
+  "telegram_api_call_performed": false
+}

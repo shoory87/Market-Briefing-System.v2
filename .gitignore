@@ -6,6 +6,7 @@ outputs/
 logs/
 .cache/
 .pytest_cache/
+.venv/
 __pycache__/
 *.pyc
 build/

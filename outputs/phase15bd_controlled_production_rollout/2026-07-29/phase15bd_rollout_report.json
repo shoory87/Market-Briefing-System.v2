@@ -1,0 +1,10 @@
+{
+  "schema_version": "phase15bd_controlled_production_rollout_closeout.v1",
+  "phase": "phase15bd_controlled_production_rollout_closeout",
+  "date_kst": "2026-07-29",
+  "status": "NOT_RUN",
+  "gcp_mutation_performed": false,
+  "telegram_api_execution": false,
+  "runtime_snapshot": "C:\\Users\\kimse\\Documents\\Codex\\market-briefing-system.v2\\outputs\\phase15bd_controlled_production_rollout\\2026-07-29\\phase15bd_runtime_state_snapshot.json",
+  "runtime_snapshot_script": "C:\\Users\\kimse\\Documents\\Codex\\market-briefing-system.v2\\outputs\\phase15bd_controlled_production_rollout\\2026-07-29\\gcloud_15bd_runtime_snapshot.dry_run.ps1"
+}
