@@ -36,28 +36,30 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6.8.0
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with:
           version: "0.12.5"
 
-      - name: Install and verify Linux command dependencies
+      - name: Install pinned ripgrep
+        uses: taiki-e/install-action@6cd13508893c0e7eab5f273c2575d3859bd7229a # v2.86.6
+        with:
+          tool: ripgrep@15.2.0
+
+      - name: Verify Linux command dependencies
         if: runner.os == 'Linux'
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install --yes ripgrep
           sudo ln --symbolic --force "$(command -v pwsh)" /usr/local/bin/powershell
           rg --version
           pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
           powershell -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
 
-      - name: Install and verify Windows command dependencies
+      - name: Verify Windows command dependencies
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          choco install ripgrep --yes --no-progress
           rg --version
           pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
           powershell -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
