@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -40,10 +41,14 @@ class SubprocessRegressionRunner:
         *,
         project_root: Path,
     ) -> RegressionCommandResult:
+        child_env = os.environ.copy()
+        if check is RegressionCheck.UNITTEST:
+            child_env.pop("FINAL_REGRESSION_COLLECTOR_SCOPE", None)
         try:
             completed = subprocess.run(
                 (sys.executable, *_ARGS[check]),
                 cwd=project_root,
+                env=child_env,
                 capture_output=True,
                 check=False,
                 text=True,
