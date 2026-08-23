@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -91,10 +92,22 @@ def _write_fake_gcloud(fake_bin: Path, current_image: str) -> None:
         ),
         encoding="utf-8",
     )
-    (fake_bin / "gcloud.cmd").write_text(
-        f'@"{sys.executable}" "{python_path}" %*\r\n',
-        encoding="ascii",
+    if os.name == "nt":
+        (fake_bin / "gcloud.cmd").write_text(
+            f'@"{sys.executable}" "{python_path}" %*\r\n',
+            encoding="ascii",
+        )
+        return
+    launcher = fake_bin / "gcloud"
+    launcher.write_text(
+        (
+            "#!/bin/sh\n"
+            f"exec {shlex.quote(sys.executable)} "
+            f"{shlex.quote(str(python_path))} \"$@\"\n"
+        ),
+        encoding="utf-8",
     )
+    launcher.chmod(0o755)
 
 
 if __name__ == "__main__":
