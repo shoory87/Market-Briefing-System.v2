@@ -1,0 +1,300 @@
+{
+  "fixture_id": "after_hours_sample_input_v1",
+  "fixture_purpose": "시간외 브리핑 Phase 2-8 정상 입력 샘플",
+  "fixture_note": "계약 검증용 합성 데이터이며 실제 시장 기록이 아니다.",
+  "as_of_kst": "2026-06-03 20:20",
+  "briefing_type": "after_hours_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-03 20:30",
+    "data_cutoff_kst": "2026-06-03 20:20",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "non_regular",
+    "delivery_required": false,
+    "conditional_trigger": "NXT 시간외 반도체 대형주 거래대금 급증과 정규장 이후 확정 공시",
+    "quality_gate_mode": "gate_then_send"
+  },
+  "conditional_delivery": {
+    "trigger_required": true,
+    "quality_score_min": 85,
+    "unresolved_block_allowed": false,
+    "no_trigger_decision": "do_not_send"
+  },
+  "raw_data": {
+    "market_snapshot": {
+      "kospi": {
+        "level": 2783.16,
+        "change_pct": 0.48,
+        "trading_value_krw": 2100000000000
+      },
+      "kosdaq": {
+        "level": 879.88,
+        "change_pct": -0.12,
+        "trading_value_krw": 1100000000000
+      },
+      "total_trading_value_krw": 3200000000000,
+      "market_character_candidate": "시간외 반도체 수급이 내일 장전 전략을 바꿀 수 있는 조건부 트리거 장세"
+    },
+    "liquidity_snapshot": {
+      "foreign_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 45000000000,
+        "kosdaq_net_buy_krw": -8000000000,
+        "top_net_buy": [
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 21000000000
+          },
+          {
+            "ticker": "000660",
+            "name": "SK하이닉스",
+            "net_buy_krw": 16000000000
+          }
+        ]
+      },
+      "institution_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 19000000000,
+        "kosdaq_net_buy_krw": 3000000000,
+        "top_net_buy": [
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 9000000000
+          }
+        ]
+      },
+      "foreign_institution_overlap": [
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "sector": "반도체"
+        }
+      ],
+      "program_trade": {
+        "source_id": "program_trade",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 12000000000,
+        "kosdaq_net_buy_krw": -1000000000,
+        "direction": "net_buy"
+      },
+      "etf_theme_flows": [
+        {
+          "theme": "AI 반도체",
+          "net_flow_krw": 26000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "2차전지",
+          "net_flow_krw": -9000000000,
+          "flow_direction": "outflow"
+        }
+      ]
+    },
+    "events": [
+      {
+        "event_id": "event_801",
+        "headline": "정규장 이후 반도체 대형주 공급 계약 공시 확정",
+        "source": "fixture_disclosure_feed",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "event_type": "post_close_disclosure",
+        "sectors": [
+          "반도체"
+        ],
+        "published_at": "2026-06-03 18:10",
+        "collected_at": "2026-06-03 20:05"
+      },
+      {
+        "event_id": "event_802",
+        "headline": "NXT 시간외 반도체 대형주 거래대금 급증",
+        "source": "fixture_nxt_after_market",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "event_type": "nxt_after_market",
+        "sectors": [
+          "반도체"
+        ],
+        "published_at": "2026-06-03 19:55",
+        "collected_at": "2026-06-03 20:15"
+      },
+      {
+        "event_id": "event_803",
+        "headline": "해외 지정학 긴장 확대 보도는 공식 확인 전 단계",
+        "source": "fixture_media",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "event_type": "geopolitics",
+        "sectors": [
+          "에너지"
+        ],
+        "published_at": "2026-06-03 20:00",
+        "collected_at": "2026-06-03 20:15"
+      }
+    ]
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [
+      {
+        "fact_id": "fact_001",
+        "text": "KOSPI와 KOSDAQ 합산 거래대금은 3.2조원이다.",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "S",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          3200000000000
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_002",
+        "text": "외국인은 KOSPI에서 450억원 순매수, KOSDAQ에서 80억원 순매도다.",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          45000000000,
+          -8000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_004",
+        "text": "기관은 KOSPI에서 190억원 순매수다.",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          19000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_003",
+        "text": "KOSPI 프로그램 매매는 120억원 순매수 방향이다.",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          12000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+        ]
+      }
+    ],
+    "confirmed_events": [
+      {
+        "event_id": "event_801",
+        "headline": "정규장 이후 반도체 대형주 공급 계약 공시 확정",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "published_at": "2026-06-03 18:10"
+      },
+      {
+        "event_id": "event_802",
+        "headline": "NXT 시간외 반도체 대형주 거래대금 급증",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "published_at": "2026-06-03 19:55"
+      }
+    ],
+    "needs_confirmation": [
+      {
+        "event_id": "event_803",
+        "headline": "해외 지정학 긴장 확대 보도는 공식 확인 전 단계",
+        "source": "fixtures/after_hours_sample_input.json",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "published_at": "2026-06-03 20:00"
+      }
+    ],
+    "unsupported_items": []
+  },
+  "expected_analysis_output": {
+    "briefing_type": "after_hours_briefing",
+    "analyst_take": {
+      "market_character": "시간외 반도체 수급이 내일 장전 전략을 바꿀 수 있는 조건부 트리거 장세",
+      "core_judgment": "시간외 핵심 판단은 확정 공시와 NXT 거래대금 급증이 같은 반도체 대형주에 붙었다는 점이며, 내일 장전 전략은 반도체를 우선 확인하되 미국 선물과 환율이 위험선호를 훼손하지 않는지로 강도를 조절해야 한다.",
+      "liquidity_quality": "외국인과 기관은 KOSPI 반도체 대형주에 동행했고 KOSDAQ은 외국인 순매도가 남아 있어 수급의 질은 대형주 중심으로만 양호하다.",
+      "program_trade_view": "KOSPI 프로그램 순매수는 정규장 이후에도 지수 하단 방어 판단을 유지하게 만드는 보조 근거다.",
+      "sector_rotation_view": "시간외 반응은 AI 반도체에 집중됐고 2차전지는 ETF 유출이 남아 있어 내일 우선순위는 반도체 확인이 먼저다.",
+      "after_hours_trigger": "정규장 이후 확정 공시와 NXT 시간외 반도체 거래대금 급증이 동시에 발생해 조건부 발송 트리거가 성립했다.",
+      "next_day_strategy_change": "내일 전략은 반도체 대형주의 장전 호가와 첫 30분 거래대금 확인을 우선순위로 올리는 쪽으로 조정한다.",
+      "nxt_after_market_view": "NXT 시간외 거래대금은 반도체 대형주에 집중됐고, 단순 뉴스 반응보다 실제 체결 강도가 붙었다는 점이 중요하다.",
+      "overnight_risk_view": "미국 선물, 원/달러 환율, 유가가 동시에 흔들리지 않으면 시간외 반도체 트리거의 영향력이 유지될 가능성이 높다.",
+      "next_day_checkpoints": [
+        "반도체 대형주 장전 호가와 첫 30분 거래대금이 시간외 반응을 이어가는지",
+        "외국인 KOSPI 순매수가 유지되는지",
+        "미국 선물과 원/달러 환율이 위험선호를 훼손하지 않는지"
+      ],
+      "risk_case": "내일 초반 반도체 거래대금이 약해지면 시간외 공시 반응은 선반영 재료로 낮아질 수 있고, 환율이 상승하면 전략 강도는 낮춰야 한다.",
+      "confidence": "medium"
+    },
+    "narrative_blocks": [
+      {
+        "block_id": "after_hours_trigger",
+        "role": "opening",
+        "title": "시간외 트리거",
+        "text": "오늘 시간외 브리핑은 발송 트리거가 있다. 정규장 이후 확정 공시와 NXT 시간외 거래대금이 같은 반도체 대형주에 붙었기 때문에 내일 장전 확인 우선순위가 바뀌었다."
+      },
+      {
+        "block_id": "next_day_strategy",
+        "role": "analysis",
+        "title": "내일 전략 변화",
+        "text": "내일은 반도체 대형주의 장전 호가와 첫 30분 거래대금이 시간외 반응을 이어가는지부터 확인해야 한다. 다만 미국 선물, 원/달러 환율, 유가가 동시에 흔들리면 시간외 호재의 영향력은 약해질 수 있다."
+      }
+    ],
+    "analysis_flags": {
+      "template_like_output": false,
+      "has_liquidity_quality_view": true,
+      "has_program_trade_view": true,
+      "has_next_day_checkpoints": true
+    }
+  },
+  "analysis_input": {
+    "market_context": {
+      "after_hours_trigger": "정규장 이후 확정 공시와 NXT 시간외 반도체 거래대금 급증",
+      "next_day_strategy_change": "반도체 장전 호가와 첫 30분 거래대금 확인 우선",
+      "overnight_risk_view": "미국 선물, 환율, 유가 동시 확인"
+    },
+    "liquidity_context": {
+      "foreign_flow_view": "외국인은 KOSPI 반도체 대형주에 시간외 관심을 보였다.",
+      "institution_flow_view": "기관도 KOSPI 대형주에 동행했다.",
+      "program_trade_view": "프로그램 순매수는 지수 하단 방어의 보조 근거다.",
+      "etf_flow_view": "AI 반도체 ETF 유입과 2차전지 ETF 유출이 갈렸다."
+    },
+    "risk_context": {
+      "overnight_risks": [
+        "미국 선물과 환율이 흔들리면 시간외 호재의 영향력이 약해질 수 있다."
+      ],
+      "source_risks": [
+        "지정학 긴장 확대 보도는 공식 확인 전 단계다."
+      ]
+    }
+  },
+  "source_health": {
+    "krx_market_snapshot": "ok",
+    "krx_market_snapshot_source_tier": "S",
+    "investor_flow": "ok",
+    "investor_flow_source_tier": "A",
+    "program_trade": "ok",
+    "program_trade_source_tier": "A",
+    "etf_theme_flow": "ok",
+    "etf_theme_flow_source_tier": "A",
+    "news_events": "partial",
+    "news_events_source_tier": "B"
+  }
+}

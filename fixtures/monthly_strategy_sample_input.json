@@ -1,0 +1,295 @@
+{
+  "fixture_id": "monthly_strategy_sample_input_v1",
+  "fixture_purpose": "월간 전략 리포트 Phase 2-7 정상 입력 샘플",
+  "fixture_note": "계약 검증용 합성 데이터이며 실제 시장 기록이 아니다.",
+  "as_of_kst": "2026-06-30 19:50",
+  "briefing_type": "monthly_strategy_report",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-30 20:00",
+    "data_cutoff_kst": "2026-06-30 19:50",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "market_snapshot": {
+      "kospi": {
+        "level": 2842.77,
+        "change_pct": 5.8,
+        "trading_value_krw": 178000000000000
+      },
+      "kosdaq": {
+        "level": 902.44,
+        "change_pct": 1.6,
+        "trading_value_krw": 134500000000000
+      },
+      "total_trading_value_krw": 312500000000000,
+      "market_character_candidate": "AI 반도체 산업 사이클과 외국인 수급 중심의 월간 선택 장세"
+    },
+    "liquidity_snapshot": {
+      "foreign_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 2400000000000,
+        "kosdaq_net_buy_krw": -450000000000,
+        "top_net_buy": [
+          {
+            "ticker": "000660",
+            "name": "SK하이닉스",
+            "net_buy_krw": 920000000000
+          },
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 610000000000
+          }
+        ]
+      },
+      "institution_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 1100000000000,
+        "kosdaq_net_buy_krw": 260000000000,
+        "top_net_buy": [
+          {
+            "ticker": "035420",
+            "name": "NAVER",
+            "net_buy_krw": 180000000000
+          },
+          {
+            "ticker": "012450",
+            "name": "한화에어로스페이스",
+            "net_buy_krw": 120000000000
+          }
+        ]
+      },
+      "foreign_institution_overlap": [
+        {
+          "ticker": "000660",
+          "name": "SK하이닉스",
+          "sector": "반도체"
+        },
+        {
+          "ticker": "035420",
+          "name": "NAVER",
+          "sector": "인터넷 플랫폼"
+        }
+      ],
+      "program_trade": {
+        "source_id": "program_trade",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 860000000000,
+        "kosdaq_net_buy_krw": -70000000000,
+        "direction": "net_buy"
+      },
+      "etf_theme_flows": [
+        {
+          "theme": "AI 반도체",
+          "net_flow_krw": 640000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "전력 인프라",
+          "net_flow_krw": 210000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "인터넷 플랫폼",
+          "net_flow_krw": 150000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "2차전지",
+          "net_flow_krw": -380000000000,
+          "flow_direction": "outflow"
+        }
+      ]
+    },
+    "events": [
+      {
+        "event_id": "event_701",
+        "headline": "월간 AI 반도체 CAPEX와 전력 인프라 수요가 외국인 자금 유입을 견인",
+        "source": "fixture_monthly_market_review",
+        "source_tier": "B",
+        "verification_status": "confirmed",
+        "event_type": "monthly_industry_cycle",
+        "sectors": [
+          "반도체",
+          "전력 인프라",
+          "인터넷 플랫폼"
+        ],
+        "published_at": "2026-06-30 18:20",
+        "collected_at": "2026-06-30 19:30"
+      },
+      {
+        "event_id": "event_702",
+        "headline": "일부 2차전지 공급망 개선 보도는 공식 확인 전 단계",
+        "source": "fixture_media",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "event_type": "supply_chain_report",
+        "sectors": [
+          "2차전지"
+        ],
+        "published_at": "2026-06-30 17:50",
+        "collected_at": "2026-06-30 19:20"
+      }
+    ]
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [
+      {
+        "fact_id": "fact_001",
+        "text": "KOSPI와 KOSDAQ 합산 거래대금은 312.5조원이다.",
+        "source": "fixtures/monthly_strategy_sample_input.json",
+        "source_tier": "S",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          312500000000000
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_002",
+        "text": "외국인은 KOSPI에서 24000억원 순매수, KOSDAQ에서 4500억원 순매도다.",
+        "source": "fixtures/monthly_strategy_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          2400000000000,
+          -450000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_004",
+        "text": "기관은 KOSPI에서 11000억원 순매수다.",
+        "source": "fixtures/monthly_strategy_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          1100000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_003",
+        "text": "KOSPI 프로그램 매매는 8600억원 순매수 방향이다.",
+        "source": "fixtures/monthly_strategy_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          860000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+        ]
+      }
+    ],
+    "confirmed_events": [
+      {
+        "event_id": "event_701",
+        "headline": "월간 AI 반도체 CAPEX와 전력 인프라 수요가 외국인 자금 유입을 견인",
+        "source": "fixtures/monthly_strategy_sample_input.json",
+        "source_tier": "B",
+        "verification_status": "confirmed",
+        "published_at": "2026-06-30 18:20"
+      }
+    ],
+    "needs_confirmation": [
+      {
+        "event_id": "event_702",
+        "headline": "일부 2차전지 공급망 개선 보도는 공식 확인 전 단계",
+        "source": "fixtures/monthly_strategy_sample_input.json",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "published_at": "2026-06-30 17:50"
+      }
+    ],
+    "unsupported_items": []
+  },
+  "expected_analysis_output": {
+    "briefing_type": "monthly_strategy_report",
+    "analyst_take": {
+      "market_character": "AI 반도체 산업 사이클과 외국인 수급 중심의 월간 선택 장세",
+      "core_judgment": "이번 달 핵심 판단은 AI 반도체 CAPEX와 전력 인프라 수요가 산업 사이클의 중심을 만들었고, 외국인 KOSPI 순매수와 ETF 유입이 이를 뒷받침하면서 다음 달 우선순위도 성장 사이클이 살아 있는 대형주 중심으로 재정렬된다는 점이다.",
+      "liquidity_quality": "외국인과 기관은 KOSPI에서 동행 순매수였고 외국인의 KOSDAQ 순매도는 확산 한계를 남겼다. 월간 자금의 질은 대형 성장주와 ETF 유입이 같은 방향이라는 점에서 양호하다.",
+      "program_trade_view": "KOSPI 프로그램 순매수는 월간 지수 하단을 방어했고, 다음 달에도 외국인 현물 수급과 함께 유지되는지가 핵심이다.",
+      "sector_rotation_view": "AI 반도체는 CAPEX와 ETF 유입이 겹친 1순위이고, 전력 인프라는 공급망 수요가 뒷받침하는 확산 후보, 인터넷 플랫폼은 기관 수급이 남은 보조 흐름이다.",
+      "monthly_market_structure": "월간 시장 구조는 KOSPI 대형 성장주에 외국인 자금과 프로그램 방어가 결합했고, KOSDAQ은 2차전지 약세로 확산이 제한된 구조다.",
+      "industry_cycle_view": "산업 사이클은 AI 반도체 CAPEX, 전력 인프라 수요, 클라우드 투자 회복이 같은 방향으로 묶인 구간이며 2차전지는 공급망 확인 전까지 후순위다.",
+      "capital_flow_view": "자금 흐름은 외국인 KOSPI 순매수, 기관 대형주 동행, AI 반도체 ETF 유입, 프로그램 순매수가 같은 방향으로 누적돼 질이 높다.",
+      "next_month_priority": "다음 달 우선순위는 AI 반도체, 전력 인프라, 인터넷 플랫폼 순서이며 2차전지는 ETF 자금 회복 확인 전까지 관찰 대상이다.",
+      "next_month_checkpoints": [
+        "AI 반도체 ETF 유입과 외국인 KOSPI 순매수가 이어지는지",
+        "전력 인프라 거래대금이 월간 확산 흐름으로 커지는지",
+        "프로그램 매매가 KOSPI 하단 방어를 유지하는지"
+      ],
+      "risk_case": "다음 달 초반 외국인 KOSPI 순매수가 둔화되고 AI 반도체 거래대금이 약해지면 월간 주도 사이클은 전력 인프라와 인터넷 플랫폼의 보조 흐름만으로는 유지되기 어렵다.",
+      "confidence": "medium"
+    },
+    "narrative_blocks": [
+      {
+        "block_id": "monthly_market_structure",
+        "role": "opening",
+        "title": "월간 시장 구조",
+        "text": "이번 달 시장의 중심은 지수 상승률보다 자금이 머문 산업 사이클이었다. 외국인 자금과 ETF 유입은 AI 반도체에 가장 오래 남았고, 프로그램 순매수는 KOSPI 하단을 방어했다."
+      },
+      {
+        "block_id": "next_month_priority",
+        "role": "analysis",
+        "title": "다음 달 우선순위",
+        "text": "다음 달 우선순위는 AI 반도체, 전력 인프라, 인터넷 플랫폼 순서다. 이 순위는 CAPEX와 공급망 수요가 실제 거래대금과 외국인 수급으로 이어지는 동안 유지될 가능성이 높다."
+      }
+    ],
+    "analysis_flags": {
+      "template_like_output": false,
+      "has_liquidity_quality_view": true,
+      "has_program_trade_view": true,
+      "has_next_month_checkpoints": true
+    }
+  },
+  "analysis_input": {
+    "market_context": {
+      "monthly_market_structure": "AI 반도체 중심 KOSPI 대형주 선택 장세",
+      "industry_cycle_view": "AI 반도체 CAPEX와 전력 인프라 수요가 월간 사이클 중심",
+      "capital_flow_view": "외국인 KOSPI 순매수와 AI 반도체 ETF 유입이 동행",
+      "next_month_priority": "AI 반도체, 전력 인프라, 인터넷 플랫폼 순서"
+    },
+    "liquidity_context": {
+      "foreign_flow_view": "외국인은 월간 KOSPI에서 강한 순매수, KOSDAQ에서는 순매도였다.",
+      "institution_flow_view": "기관은 KOSPI 대형주에 동행했다.",
+      "program_trade_view": "프로그램 순매수는 월간 KOSPI 하단 방어에 기여했다.",
+      "etf_flow_view": "AI 반도체 ETF 유입과 2차전지 ETF 유출이 뚜렷했다."
+    },
+    "risk_context": {
+      "next_month_risks": [
+        "외국인 KOSPI 순매수가 둔화되면 AI 반도체 중심 월간 주도권이 약해질 수 있다."
+      ],
+      "source_risks": [
+        "2차전지 공급망 개선 보도는 공식 확인 전 단계다."
+      ]
+    }
+  },
+  "source_health": {
+    "krx_market_snapshot": "ok",
+    "krx_market_snapshot_source_tier": "S",
+    "investor_flow": "ok",
+    "investor_flow_source_tier": "A",
+    "program_trade": "ok",
+    "program_trade_source_tier": "A",
+    "etf_theme_flow": "ok",
+    "etf_theme_flow_source_tier": "A",
+    "news_events": "partial",
+    "news_events_source_tier": "B"
+  }
+}

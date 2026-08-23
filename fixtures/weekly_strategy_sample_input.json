@@ -1,0 +1,293 @@
+{
+  "fixture_id": "weekly_strategy_sample_input_v1",
+  "fixture_purpose": "주간 전략 리포트 Phase 2-6 정상 입력 샘플",
+  "fixture_note": "계약 검증용 합성 데이터이며 실제 시장 기록이 아니다.",
+  "as_of_kst": "2026-06-07 19:50",
+  "briefing_type": "weekly_strategy_report",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-07 20:00",
+    "data_cutoff_kst": "2026-06-07 19:50",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "market_snapshot": {
+      "kospi": {
+        "level": 2791.18,
+        "change_pct": 2.14,
+        "trading_value_krw": 41200000000000
+      },
+      "kosdaq": {
+        "level": 884.66,
+        "change_pct": 0.42,
+        "trading_value_krw": 33000000000000
+      },
+      "total_trading_value_krw": 74200000000000,
+      "market_character_candidate": "반도체 주도는 유지됐지만 확산보다 선별이 강했던 주간 로테이션"
+    },
+    "liquidity_snapshot": {
+      "foreign_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 780000000000,
+        "kosdaq_net_buy_krw": -120000000000,
+        "top_net_buy": [
+          {
+            "ticker": "000660",
+            "name": "SK하이닉스",
+            "net_buy_krw": 286000000000
+          },
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 214000000000
+          }
+        ]
+      },
+      "institution_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 410000000000,
+        "kosdaq_net_buy_krw": 80000000000,
+        "top_net_buy": [
+          {
+            "ticker": "035420",
+            "name": "NAVER",
+            "net_buy_krw": 78000000000
+          },
+          {
+            "ticker": "012450",
+            "name": "한화에어로스페이스",
+            "net_buy_krw": 52000000000
+          }
+        ]
+      },
+      "foreign_institution_overlap": [
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "sector": "반도체"
+        },
+        {
+          "ticker": "035420",
+          "name": "NAVER",
+          "sector": "인터넷 플랫폼"
+        }
+      ],
+      "program_trade": {
+        "source_id": "program_trade",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 230000000000,
+        "kosdaq_net_buy_krw": -20000000000,
+        "direction": "net_buy"
+      },
+      "etf_theme_flows": [
+        {
+          "theme": "AI 반도체",
+          "net_flow_krw": 188000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "인터넷 플랫폼",
+          "net_flow_krw": 76000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "방산",
+          "net_flow_krw": 48000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "2차전지",
+          "net_flow_krw": -134000000000,
+          "flow_direction": "outflow"
+        }
+      ]
+    },
+    "events": [
+      {
+        "event_id": "event_601",
+        "headline": "주간 AI 반도체 거래대금과 ETF 유입이 시장 주도권을 유지",
+        "source": "fixture_weekly_market_review",
+        "source_tier": "B",
+        "verification_status": "confirmed",
+        "event_type": "weekly_sector_rotation",
+        "sectors": [
+          "반도체",
+          "인터넷 플랫폼",
+          "방산"
+        ],
+        "published_at": "2026-06-07 18:30",
+        "collected_at": "2026-06-07 19:20"
+      },
+      {
+        "event_id": "event_602",
+        "headline": "일부 2차전지 업종 정책 지원 기대 보도는 공식 확인 전 단계",
+        "source": "fixture_media",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "event_type": "policy_report",
+        "sectors": [
+          "2차전지"
+        ],
+        "published_at": "2026-06-07 17:40",
+        "collected_at": "2026-06-07 19:10"
+      }
+    ]
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [
+      {
+        "fact_id": "fact_001",
+        "text": "KOSPI와 KOSDAQ 합산 거래대금은 74.2조원이다.",
+        "source": "fixtures/weekly_strategy_sample_input.json",
+        "source_tier": "S",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          74200000000000
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_002",
+        "text": "외국인은 KOSPI에서 7800억원 순매수, KOSDAQ에서 1200억원 순매도다.",
+        "source": "fixtures/weekly_strategy_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          780000000000,
+          -120000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_004",
+        "text": "기관은 KOSPI에서 4100억원 순매수다.",
+        "source": "fixtures/weekly_strategy_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          410000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_003",
+        "text": "KOSPI 프로그램 매매는 2300억원 순매수 방향이다.",
+        "source": "fixtures/weekly_strategy_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          230000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+        ]
+      }
+    ],
+    "confirmed_events": [
+      {
+        "event_id": "event_601",
+        "headline": "주간 AI 반도체 거래대금과 ETF 유입이 시장 주도권을 유지",
+        "source": "fixtures/weekly_strategy_sample_input.json",
+        "source_tier": "B",
+        "verification_status": "confirmed",
+        "published_at": "2026-06-07 18:30"
+      }
+    ],
+    "needs_confirmation": [
+      {
+        "event_id": "event_602",
+        "headline": "일부 2차전지 업종 정책 지원 기대 보도는 공식 확인 전 단계",
+        "source": "fixtures/weekly_strategy_sample_input.json",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "published_at": "2026-06-07 17:40"
+      }
+    ],
+    "unsupported_items": []
+  },
+  "expected_analysis_output": {
+    "briefing_type": "weekly_strategy_report",
+    "analyst_take": {
+      "market_character": "반도체 주도는 유지됐지만 확산보다 선별이 강했던 주간 로테이션",
+      "core_judgment": "이번 주 핵심 판단은 지수보다 수급과 거래대금이 AI 반도체에 가장 오래 남았고, 인터넷 플랫폼과 방산은 보조 주도권을 얻었지만 2차전지는 ETF 유출로 회복 확인이 먼저라는 점이다.",
+      "liquidity_quality": "외국인과 기관은 KOSPI에서 동행 순매수였고 외국인 KOSDAQ 순매도는 확산 한계를 남겼다. 수급의 질은 대형주 중심으로 양호하지만 중소형 확산은 아직 제한적이다.",
+      "program_trade_view": "KOSPI 프로그램 순매수는 주간 하단 방어에 기여했으며, 다음 주에도 지수 방어력이 유지되는지 확인해야 한다.",
+      "sector_rotation_view": "AI 반도체는 거래대금과 ETF 유입이 함께 남은 1순위 흐름이고, 인터넷 플랫폼과 방산은 후순위 확산 후보, 2차전지는 정책 기대보다 실제 ETF 자금 회복이 먼저다.",
+      "weekly_market_structure": "이번 주 시장 구조는 KOSPI 대형주 중심 수급과 프로그램 방어가 지수를 지탱하고, KOSDAQ은 거래대금 확산이 약했던 선택 장세다.",
+      "sector_rotation_summary": "섹터 로테이션은 AI 반도체에서 인터넷 플랫폼과 방산으로 일부 넓어졌지만, 거래대금의 중심은 여전히 반도체에 남아 있다.",
+      "next_week_priority": "다음 주 우선순위는 AI 반도체 거래대금 유지, 인터넷 플랫폼의 기관 수급 지속, 방산의 거래대금 확산 여부 순서다.",
+      "next_week_checkpoints": [
+        "AI 반도체 ETF 유입과 대형주 거래대금이 이어지는지",
+        "외국인 KOSPI 순매수가 다음 주 초반에도 유지되는지",
+        "프로그램 매매가 지수 하단을 계속 방어하는지"
+      ],
+      "risk_case": "반도체 거래대금이 약해지면 인터넷 플랫폼과 방산 확산도 후순위로 밀릴 수 있고, 2차전지 정책 기대는 ETF 자금 회복 없이는 단기 반등 재료에 그칠 수 있다.",
+      "confidence": "medium"
+    },
+    "narrative_blocks": [
+      {
+        "block_id": "weekly_market_structure",
+        "role": "opening",
+        "title": "주간 시장 구조",
+        "text": "이번 주 시장은 지수 상승보다 수급의 머문 위치가 중요했다. 외국인과 기관은 KOSPI 대형주에서 동행했고, 거래대금과 ETF 자금은 AI 반도체에 가장 오래 남았다."
+      },
+      {
+        "block_id": "next_week_strategy",
+        "role": "analysis",
+        "title": "다음 주 우선순위",
+        "text": "다음 주에도 이어질 가능성이 높은 흐름은 AI 반도체가 1순위다. 인터넷 플랫폼과 방산은 확산 후보지만, 실제 순위는 거래대금이 반도체에서 빠지지 않는지와 프로그램 매매가 지수 하단을 지키는지에 달려 있다."
+      }
+    ],
+    "analysis_flags": {
+      "template_like_output": false,
+      "has_liquidity_quality_view": true,
+      "has_program_trade_view": true,
+      "has_next_week_checkpoints": true
+    }
+  },
+  "analysis_input": {
+    "market_context": {
+      "weekly_market_structure": "KOSPI 대형주 중심 선택 장세",
+      "sector_rotation_summary": "AI 반도체 주도, 인터넷 플랫폼과 방산 확산 후보, 2차전지 약세",
+      "next_week_priority": "AI 반도체 거래대금 유지와 외국인 KOSPI 순매수 지속 여부"
+    },
+    "liquidity_context": {
+      "foreign_flow_view": "외국인은 KOSPI에서 주간 순매수, KOSDAQ에서는 순매도였다.",
+      "institution_flow_view": "기관은 KOSPI와 KOSDAQ 모두 순매수였지만 KOSPI 비중이 높다.",
+      "program_trade_view": "프로그램 순매수는 주간 지수 하단 방어에 기여했다.",
+      "etf_flow_view": "AI 반도체 ETF 유입과 2차전지 ETF 유출이 갈렸다."
+    },
+    "risk_context": {
+      "next_week_risks": [
+        "반도체 거래대금이 약해지면 확산 후보 섹터도 후순위로 밀릴 수 있다."
+      ],
+      "source_risks": [
+        "2차전지 정책 지원 기대 보도는 공식 확인 전 단계다."
+      ]
+    }
+  },
+  "source_health": {
+    "krx_market_snapshot": "ok",
+    "krx_market_snapshot_source_tier": "S",
+    "investor_flow": "ok",
+    "investor_flow_source_tier": "A",
+    "program_trade": "ok",
+    "program_trade_source_tier": "A",
+    "etf_theme_flow": "ok",
+    "etf_theme_flow_source_tier": "A",
+    "news_events": "partial",
+    "news_events_source_tier": "B"
+  }
+}

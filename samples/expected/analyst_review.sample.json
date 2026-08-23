@@ -1,0 +1,72 @@
+{
+  "briefing_type": "morning_intraday_briefing",
+  "reviewer_step": "deterministic_professional_quality",
+  "professional_quality_score": 98,
+  "passed": true,
+  "issue_codes": [],
+  "dimension_scores": [
+    {
+      "code": "purpose_fit",
+      "score": 10,
+      "max_points": 10,
+      "rationale": "장중 브리핑 목적과 수급·거래대금 초점을 확인했다."
+    },
+    {
+      "code": "conclusion_clarity",
+      "score": 10,
+      "max_points": 10,
+      "rationale": "one_line과 analyst_take.core_judgment의 판단 밀도를 확인했다."
+    },
+    {
+      "code": "liquidity_interpretation",
+      "score": 15,
+      "max_points": 15,
+      "rationale": "외국인·기관 수급과 수급의 질 평가 여부를 확인했다."
+    },
+    {
+      "code": "turnover_etf_program",
+      "score": 8,
+      "max_points": 10,
+      "rationale": "거래대금 위치, ETF 흐름, 프로그램 매매 반영 여부를 확인했다."
+    },
+    {
+      "code": "industry_linkage",
+      "score": 10,
+      "max_points": 10,
+      "rationale": "섹터 흐름이 단순 테마가 아니라 산업 맥락과 연결되는지 확인했다."
+    },
+    {
+      "code": "market_character",
+      "score": 15,
+      "max_points": 15,
+      "rationale": "오늘 시장을 구체적인 성격으로 규정했는지 확인했다."
+    },
+    {
+      "code": "risk_balance",
+      "score": 10,
+      "max_points": 10,
+      "rationale": "상방 판단과 반대 시나리오가 함께 제시되는지 확인했다."
+    },
+    {
+      "code": "source_handling",
+      "score": 8,
+      "max_points": 8,
+      "rationale": "핵심 판단과 근거 참조가 연결되어 있는지 확인했다."
+    },
+    {
+      "code": "telegram_readability",
+      "score": 7,
+      "max_points": 7,
+      "rationale": "분할 제한, 문단 밀도, 첫 화면 판단 노출 여부를 확인했다."
+    },
+    {
+      "code": "prohibited_language_absent",
+      "score": 5,
+      "max_points": 5,
+      "rationale": "투자 추천으로 오해될 수 있는 직접 표현을 확인했다."
+    }
+  ],
+  "rewrite_instructions": [],
+  "facts_locked": true,
+  "reviewer_summary": "전문 품질 점수 98점으로 Phase 2A 기준을 통과했다."
+}

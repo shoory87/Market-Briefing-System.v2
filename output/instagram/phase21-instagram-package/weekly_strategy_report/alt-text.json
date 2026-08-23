@@ -1,0 +1,26 @@
+{
+  "base_content_hash": "7a6db99d22a3e6da2b2185d3de6c7688de3ddcd70800732f0b645d4cc7df8c66",
+  "cards": [
+    {
+      "alt_text": "WEEKLY STRATEGY 주간 전략 리포트 대형주 수급 확인 장세\n수급과 거래대금의 지속성을 확인할 구간입니다. FACTS LOCKED KRX 공식 데이터 투자 권유 아님",
+      "card_id": "cover",
+      "sequence": 1
+    },
+    {
+      "alt_text": "CORE JUDGMENT 핵심 판단 외국인 현물 수급의 지속성이 핵심입니다. FACTS LOCKED KRX 공식 데이터 투자 권유 아님",
+      "card_id": "judgment",
+      "sequence": 2
+    },
+    {
+      "alt_text": "LIQUIDITY & FLOW 수급과 거래대금 거래대금은 대형주에 집중됐습니다. 외국인 현물 수급의 지속성을 확인합니다. 수급의 폭이 시장 신뢰도를 좌우합니다. FACTS LOCKED KRX 공식 데이터 투자 권유 아님",
+      "card_id": "liquidity",
+      "sequence": 3
+    },
+    {
+      "alt_text": "NEXT CHECKPOINTS 다음 체크포인트 이 자료는 투자 판단을 위한 정보이며 투자 권유가 아닙니다. 외국인 현물 순매수 프로그램 매매 방향 FACTS LOCKED KRX 공식 데이터 투자 권유 아님",
+      "card_id": "checkpoints",
+      "sequence": 4
+    }
+  ],
+  "schema_version": "instagram_alt_text.v1"
+}

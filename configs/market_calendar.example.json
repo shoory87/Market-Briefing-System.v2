@@ -1,0 +1,28 @@
+{
+  "schema_version": "market_calendar.v1",
+  "timezone": "Asia/Seoul",
+  "market": "KRX",
+  "weekend_days": [5, 6],
+  "holidays": [
+    {
+      "date": "2026-01-01",
+      "name": "New Year's Day",
+      "market_status": "closed"
+    },
+    {
+      "date": "2026-06-03",
+      "name": "Nationwide Local Election Day",
+      "market_status": "closed"
+    },
+    {
+      "date": "2026-07-17",
+      "name": "Constitution Day",
+      "market_status": "closed"
+    }
+  ],
+  "notes": [
+    "Confirmed 2026 KRX closure dates must be added before production scheduling.",
+    "2026-06-03 and 2026-07-17 closures were confirmed from KRX disclosure 32154.",
+    "weekend_days use Python weekday numbers: Monday=0, Saturday=5, Sunday=6."
+  ]
+}

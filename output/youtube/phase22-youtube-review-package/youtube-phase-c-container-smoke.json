@@ -1,0 +1,180 @@
+{
+  "browser_external_attempt_targets": [],
+  "browser_results": [
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "actionCount": 5,
+        "focusOutlineWidth": 3,
+        "focusVisible": true,
+        "forbiddenControlCount": 0,
+        "minActionHeight": 44,
+        "missingLabelCount": 0,
+        "overflowCount": 0,
+        "requiredPanelCount": 3,
+        "reviewPanelCount": 3,
+        "thumbnailCandidateCount": 3,
+        "titleCandidateCount": 3
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 375
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "actionCount": 5,
+        "focusOutlineWidth": 3,
+        "focusVisible": true,
+        "forbiddenControlCount": 0,
+        "minActionHeight": 44,
+        "missingLabelCount": 0,
+        "overflowCount": 0,
+        "requiredPanelCount": 3,
+        "reviewPanelCount": 3,
+        "thumbnailCandidateCount": 3,
+        "titleCandidateCount": 3
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 768
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "actionCount": 5,
+        "focusOutlineWidth": 3,
+        "focusVisible": true,
+        "forbiddenControlCount": 0,
+        "minActionHeight": 44,
+        "missingLabelCount": 0,
+        "overflowCount": 0,
+        "requiredPanelCount": 3,
+        "reviewPanelCount": 3,
+        "thumbnailCandidateCount": 3,
+        "titleCandidateCount": 3
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 1280
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "actionCount": 5,
+        "focusOutlineWidth": 3,
+        "focusVisible": true,
+        "forbiddenControlCount": 0,
+        "minActionHeight": 44,
+        "missingLabelCount": 0,
+        "overflowCount": 0,
+        "requiredPanelCount": 3,
+        "reviewPanelCount": 3,
+        "thumbnailCandidateCount": 3,
+        "titleCandidateCount": 3
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 375
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "actionCount": 5,
+        "focusOutlineWidth": 3,
+        "focusVisible": true,
+        "forbiddenControlCount": 0,
+        "minActionHeight": 44,
+        "missingLabelCount": 0,
+        "overflowCount": 0,
+        "requiredPanelCount": 3,
+        "reviewPanelCount": 3,
+        "thumbnailCandidateCount": 3,
+        "titleCandidateCount": 3
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 768
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "actionCount": 5,
+        "focusOutlineWidth": 3,
+        "focusVisible": true,
+        "forbiddenControlCount": 0,
+        "minActionHeight": 44,
+        "missingLabelCount": 0,
+        "overflowCount": 0,
+        "requiredPanelCount": 3,
+        "reviewPanelCount": 3,
+        "thumbnailCandidateCount": 3,
+        "titleCandidateCount": 3
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 1280
+    }
+  ],
+  "gcp_external_target_count": 0,
+  "gcp_mutation_count": 0,
+  "instagram_api_call_count": 0,
+  "observed_external_target_count": 0,
+  "package_results": {
+    "monthly_strategy_report": {
+      "adapter_version": "youtube-adapter.v1-2557edbd69b84c50",
+      "asset_count": 5,
+      "base_artifacts_unchanged": true,
+      "base_content_hash": "adb597da79a7a1880bb278a1aa668e41d40724af7363815932b99fb5b7adf9b8",
+      "chapter_count": 10,
+      "checksums_valid": true,
+      "fact_count": 38,
+      "long_duration_seconds": 300,
+      "long_segment_count": 10,
+      "package_hash": "679700de29334484a0199094876e8d90b8747e5a1f20f2e24f34b1d67c9479e0",
+      "review_artifact_count": 4,
+      "scene_count": 10,
+      "shorts_duration_seconds": 41,
+      "shorts_segment_count": 5,
+      "status": "PASS",
+      "zip_artifact_count": 1,
+      "zip_entry_count": 4
+    },
+    "weekly_strategy_report": {
+      "adapter_version": "youtube-adapter.v1-2557edbd69b84c50",
+      "asset_count": 5,
+      "base_artifacts_unchanged": true,
+      "base_content_hash": "3df127a9effbf2d08cb5868bdf953ab18177d403b143d4cba1d6aaaabbc3d2e9",
+      "chapter_count": 10,
+      "checksums_valid": true,
+      "fact_count": 38,
+      "long_duration_seconds": 300,
+      "long_segment_count": 10,
+      "package_hash": "ac092c8a5964ab8eaa31ba82a3bff55cf9a2e5caeaa503e2d7880ca296d0759d",
+      "review_artifact_count": 4,
+      "scene_count": 10,
+      "shorts_duration_seconds": 41,
+      "shorts_segment_count": 5,
+      "status": "PASS",
+      "zip_artifact_count": 1,
+      "zip_entry_count": 4
+    }
+  },
+  "python_external_attempt_targets": [],
+  "schema_version": "youtube_phase_c_container_smoke.v1",
+  "service_result": {
+    "audit_event_count": 6,
+    "expected_review_count": 6,
+    "iap_verification_count": 6,
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "telegram_api_call_count": 0,
+  "youtube_api_call_count": 0
+}

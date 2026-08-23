@@ -1,0 +1,46 @@
+{
+  "fixture_id": "after_hours_briefing_skeleton_v1",
+  "fixture_purpose": "시간외 브리핑 최소 입력 골격",
+  "as_of_kst": "2026-06-03 20:20",
+  "briefing_type": "after_hours_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-03 20:30",
+    "data_cutoff_kst": "2026-06-03 20:20",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "non_regular",
+    "delivery_required": false,
+    "quality_gate_mode": "gate_then_send"
+  },
+  "conditional_delivery": {
+    "trigger_required": true,
+    "quality_score_min": 85,
+    "unresolved_block_allowed": false,
+    "no_trigger_decision": "do_not_send"
+  },
+  "raw_data": {
+    "post_close_disclosures": [],
+    "earnings_events": [],
+    "nxt_after_market": {},
+    "us_futures": {},
+    "fx_rates": {},
+    "rates": {},
+    "commodities": {},
+    "geopolitics": []
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [],
+    "confirmed_events": [],
+    "needs_confirmation": [],
+    "unsupported_items": []
+  },
+  "analysis_input": {
+    "market_context": {
+      "after_hours_change": "",
+      "next_day_strategy_change": "",
+      "trigger_reason": "",
+      "what_to_watch_next": []
+    }
+  },
+  "source_health": {}
+}

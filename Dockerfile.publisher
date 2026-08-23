@@ -1,0 +1,33 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    APP_ENV=cloud \
+    TIMEZONE=Asia/Seoul \
+    OUTPUT_DIR=/workspace/outputs \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    INSTAGRAM_RENDERER_ENVIRONMENT_ID=publisher-py311-playwright-1.62.0-chromium-1234-fonts-with-deps-v1
+
+WORKDIR /app
+
+COPY pyproject.toml README.md AGENTS.md ./
+COPY market_briefing ./market_briefing
+COPY configs ./configs
+COPY docs ./docs
+COPY fixtures ./fixtures
+COPY samples ./samples
+COPY schemas ./schemas
+
+RUN python -m pip install --no-cache-dir --upgrade pip \
+    && python -m pip install --no-cache-dir ".[publication-pdf]" \
+    && python -m playwright install --with-deps chromium
+
+RUN useradd --create-home --uid 10001 appuser \
+    && mkdir -p /workspace/outputs \
+    && chown -R appuser:appuser /workspace /app \
+    && chmod -R a+rX /ms-playwright
+
+USER appuser
+
+ENTRYPOINT ["python", "-m", "market_briefing"]
+CMD ["--help"]

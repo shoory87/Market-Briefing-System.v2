@@ -1,0 +1,22 @@
+{
+  "schema_version": "subscriber_web_stage5_distributed_rate_limit_qa.v1",
+  "status": "PASS_FAKE_FIRESTORE_CONTRACT",
+  "implementation": "market_briefing.subscriber_firestore_rate_limit.FirestoreSubscriberRateLimiter",
+  "collection": "subscriber_rate_limits",
+  "test_command": "python -m unittest tests.test_subscriber_firestore_rate_limit -v",
+  "tests_passed": 7,
+  "verified": [
+    "atomic Firestore transaction window enforcement",
+    "concurrent adapter instances never exceed one approved window",
+    "transaction retry preserves one decision",
+    "subject keys are hashed and raw keys are not persisted",
+    "malformed state fails closed and explicit database mismatch is rejected",
+    "cloud Core configuration accepts the distributed adapter and rejects the in-memory adapter",
+    "rate-limit collection is part of the Firestore database allowlist"
+  ],
+  "real_firestore_provider_call": false,
+  "cloud_armor_enforcement": "DEFERRED",
+  "external_mutation_count": 0,
+  "telegram_send_count": 0,
+  "cloud_or_public_rollout": "DEFERRED"
+}

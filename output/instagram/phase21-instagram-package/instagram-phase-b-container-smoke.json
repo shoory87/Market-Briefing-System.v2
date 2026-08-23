@@ -1,0 +1,162 @@
+{
+  "browser_results": [
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "cardCount": 12,
+        "focusOutlineWidth": 3,
+        "imageCount": 12,
+        "minSaveLinkHeight": 44,
+        "missingAltCount": 0,
+        "overflow": false,
+        "postControlCount": 0
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 375
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "cardCount": 12,
+        "focusOutlineWidth": 3,
+        "imageCount": 12,
+        "minSaveLinkHeight": 44,
+        "missingAltCount": 0,
+        "overflow": false,
+        "postControlCount": 0
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 768
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "cardCount": 12,
+        "focusOutlineWidth": 3,
+        "imageCount": 12,
+        "minSaveLinkHeight": 44,
+        "missingAltCount": 0,
+        "overflow": false,
+        "postControlCount": 0
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 1280
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "cardCount": 12,
+        "focusOutlineWidth": 3,
+        "imageCount": 12,
+        "minSaveLinkHeight": 44,
+        "missingAltCount": 0,
+        "overflow": false,
+        "postControlCount": 0
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 375
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "cardCount": 12,
+        "focusOutlineWidth": 3,
+        "imageCount": 12,
+        "minSaveLinkHeight": 44,
+        "missingAltCount": 0,
+        "overflow": false,
+        "postControlCount": 0
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 768
+    },
+    {
+      "console_error_count": 0,
+      "external_request_targets": [],
+      "metrics": {
+        "cardCount": 12,
+        "focusOutlineWidth": 3,
+        "imageCount": 12,
+        "minSaveLinkHeight": 44,
+        "missingAltCount": 0,
+        "overflow": false,
+        "postControlCount": 0
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 1280
+    }
+  ],
+  "external_publication_count": 0,
+  "gcp_mutation_count": 0,
+  "instagram_api_call_count": 0,
+  "package_results": {
+    "monthly_strategy_report": {
+      "asset_count": 20,
+      "base_content_hash": "71e22d4eb7ceb7febf0cb864b1f7d0b41bb95500af735358e86862c9bd342729",
+      "card_count": 15,
+      "dimensions": {
+        "1x1": [
+          [
+            1080,
+            1080
+          ]
+        ],
+        "4x5": [
+          [
+            1080,
+            1350
+          ]
+        ],
+        "9x16": [
+          [
+            1080,
+            1920
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    "weekly_strategy_report": {
+      "asset_count": 17,
+      "base_content_hash": "7a6db99d22a3e6da2b2185d3de6c7688de3ddcd70800732f0b645d4cc7df8c66",
+      "card_count": 12,
+      "dimensions": {
+        "1x1": [
+          [
+            1080,
+            1080
+          ]
+        ],
+        "4x5": [
+          [
+            1080,
+            1350
+          ]
+        ],
+        "9x16": [
+          [
+            1080,
+            1920
+          ]
+        ]
+      },
+      "status": "PASS"
+    }
+  },
+  "python_external_attempt_targets": [],
+  "renderer_external_attempt_targets": [],
+  "schema_version": "instagram_phase_b_container_smoke.v1",
+  "status": "PASS",
+  "telegram_api_call_count": 0
+}

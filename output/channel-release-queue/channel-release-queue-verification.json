@@ -1,0 +1,24 @@
+{
+  "schema_version": "channel_release_queue_verification.v1",
+  "result_status": "PASS",
+  "release_states": [
+    "NEEDS_REVIEW",
+    "APPROVED",
+    "REVIEW_RESET"
+  ],
+  "http_status_counts": {
+    "confirmation_2xx": 3,
+    "transition_3xx": 3,
+    "detail_2xx": 3
+  },
+  "package_asset_count": 2,
+  "asset_checksums_unchanged": true,
+  "release_record_count": 3,
+  "audit_event_count": 3,
+  "audit_sensitive_field_count": 0,
+  "external_channel_call_count": 0,
+  "scheduler_mutation_count": 0,
+  "static_scan_exit_code": 1,
+  "static_scan_match_count": 0,
+  "static_scan_status": "EXPECTED_NO_MATCH"
+}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}{{ publication.title }} · MarketSignalNote{% endblock %}
+{% block content %}
+<a class="back-link" href="/library?date_kst={{ publication.identity.date_kst.isoformat() }}">← 브리핑 라이브러리</a>
+<header class="publication-detail-header">
+  <div>
+    <p class="eyebrow">발행 상세 · {{ briefing_label }}</p>
+    <h1>{{ publication.title }}</h1>
+    <p class="page-subtitle">{{ publication.summary }}</p>
+  </div>
+  <span class="status-badge publication-status-{{ publication.status|lower }}">{{ publication_status_label }}</span>
+</header>
+
+<section class="publication-meta" aria-labelledby="publication-meta-title">
+  <div class="section-heading"><h2 id="publication-meta-title">검증 정보</h2></div>
+  <dl class="publication-meta-grid">
+    <div><dt>기준일</dt><dd>{{ publication.identity.date_kst.isoformat() }}</dd></div>
+    <div><dt>상태</dt><dd>{{ publication_status_label }}</dd></div>
+    <div><dt>사실 잠금</dt><dd>facts locked · {{ '예' if publication.safety.facts_locked else '아니오' }}</dd></div>
+    <div><dt>품질 점수</dt><dd>{{ publication.safety.quality_score }}</dd></div>
+    <div class="publication-hash"><dt>namespace</dt><dd><code>{{ publication.identity.namespace }}</code></dd></div>
+    <div class="publication-hash"><dt>content hash</dt><dd><code>{{ publication.identity.content_hash }}</code></dd></div>
+  </dl>
+</section>
+
+{% if release_enabled and publication.release_snapshot %}
+{% set release = publication.release_snapshot.current %}
+<section class="release-panel" aria-labelledby="release-panel-title">
+  <div class="section-heading">
+    <h2 id="release-panel-title">수동 배포 검토</h2>
+    <span class="release-status{% if release %} release-status-{{ release.state.value|lower }}{% endif %}">{% if release %}{{ release_state_labels[release.state] }}{% else %}미요청{% endif %}</span>
+  </div>
+  <p class="release-boundary">외부 자동 게시 없음</p>
+  {% if release %}
+  <dl class="release-meta">
+    <div><dt>선택 채널</dt><dd>{% for channel in release.channels %}{{ release_channel_labels[channel] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+    <div><dt>요청자</dt><dd>{{ release.requested_by }}</dd></div>
+    <div><dt>기록 시각</dt><dd>{{ release.requested_at_kst.isoformat() }}</dd></div>
+    <div><dt>패키지 checksum</dt><dd><code>{{ release.package_checksum }}</code></dd></div>
+    {% if release.review_note %}<div class="release-note"><dt>검토 메모</dt><dd>{{ release.review_note }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+
+  {% if release_confirmation %}
+  <div class="release-confirmation" role="status">
+    <strong>{{ release_transition_labels[release_confirmation.transition] }} 최종 확인</strong>
+    <p>선택한 수동 배포 상태만 기록합니다. 외부 채널에는 아무 작업도 수행하지 않습니다.</p>
+    <form method="post" action="{{ publication_path }}/release/{{ release_confirmation.transition|lower|replace('_', '-') }}">
+      <input type="hidden" name="confirmation_token" value="{{ release_confirmation_token }}">
+      <button class="publication-action publication-action-primary" type="submit">한 번 확인하고 기록</button>
+    </form>
+  </div>
+  {% else %}
+  <form class="release-form" method="post" action="{{ publication_path }}/release/confirm">
+    {% if not release or release.state.value == 'REVIEW_RESET' %}
+    <input type="hidden" name="transition" value="REQUEST_REVIEW">
+    <fieldset class="release-channel-group">
+      <legend>수동 배포용 산출물</legend>
+      {% for channel in publication.available_release_channels %}
+      <label><input type="checkbox" name="channels" value="{{ channel }}" checked> {{ release_channel_labels[channel] }}</label>
+      {% endfor %}
+    </fieldset>
+    <label class="release-note-field">검토 메모 <textarea name="review_note" maxlength="2000" rows="3"></textarea></label>
+    <button class="publication-action publication-action-primary" type="submit">검토 요청</button>
+    {% elif release.state.value == 'NEEDS_REVIEW' %}
+    <input type="hidden" name="transition" value="APPROVE">
+    <button class="publication-action publication-action-primary" type="submit">수동 배포 승인</button>
+    {% elif release.state.value == 'APPROVED' %}
+    <input type="hidden" name="transition" value="RESET">
+    <button class="publication-action" type="submit">승인 철회</button>
+    {% endif %}
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="publication-actions-section" aria-labelledby="publication-actions-title">
+  <div class="section-heading"><h2 id="publication-actions-title">미리보기와 저장</h2></div>
+  {% if publication.download_enabled %}
+  <div class="publication-actions">
+    {% if publication.assets|selectattr('asset_id', 'equalto', 'report_html')|list %}
+    <a class="publication-action publication-action-primary" href="{{ publication_path }}/report">HTML로 보기</a>
+    <a class="publication-action" href="{{ publication_path }}/download/html">HTML 저장</a>
+    {% endif %}
+    {% if publication.assets|selectattr('asset_id', 'equalto', 'report_pdf')|list %}
+    <a class="publication-action" href="{{ publication_path }}/download/pdf">PDF 저장</a>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="locked-notice">검수가 완료되기 전에는 미리보기와 다운로드를 제공하지 않습니다.</p>
+  {% endif %}
+</section>
+
+<section class="publication-assets-section" aria-labelledby="publication-assets-title">
+  <div class="section-heading"><h2 id="publication-assets-title">산출물 무결성</h2></div>
+  <div class="publication-asset-list">
+    {% for asset in publication.assets %}
+    <article>
+      <div><strong>{{ asset.format|upper }}</strong><span>{{ asset.qa_status }}</span></div>
+      <code>{{ asset.checksum }}</code>
+    </article>
+    {% endfor %}
+    {% if instagram_available %}
+    <article>
+      <div><strong>Instagram 카드 요약</strong><span>QA_PASS</span></div>
+      <p>4:5, 1:1, 9:16 검토 패키지가 준비됐습니다.</p>
+      <a class="publication-action" href="{{ publication_path }}/instagram">Instagram 패키지 보기</a>
+    </article>
+    {% else %}
+    <article class="future-channel" aria-disabled="true">
+      <div><strong>Instagram 카드 요약</strong><span>Phase B 이후</span></div>
+      <p>검증된 텍스트·숫자 계약이 준비된 뒤 활성화합니다.</p>
+    </article>
+    {% endif %}
+    {% if youtube_available(publication.identity) %}
+    <article>
+      <div><strong>YouTube 검토 패키지</strong><span>QA_PASS</span></div>
+      <p>제목·썸네일 후보와 Long-form·Shorts 스크립트가 준비됐습니다.</p>
+      <a class="publication-action" href="{{ publication_path }}/youtube">YouTube 검토 패키지 보기</a>
+    </article>
+    {% else %}
+    <article class="future-channel" aria-disabled="true">
+      <div><strong>YouTube 검토 패키지</strong><span>Phase C 이후</span></div>
+      <p>검수 가능한 스크립트와 장면 계획이 준비된 뒤 활성화합니다.</p>
+    </article>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

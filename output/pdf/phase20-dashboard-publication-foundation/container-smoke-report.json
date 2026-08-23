@@ -1,0 +1,163 @@
+{
+  "browser_results": [
+    {
+      "console_error_count": 0,
+      "detail": {
+        "actionCount": 3,
+        "focusOutlineWidth": 3,
+        "futureDisabled": true,
+        "futureInteractiveCount": 0,
+        "minActionHeight": 44,
+        "overflow": false
+      },
+      "library": {
+        "navVisible": true,
+        "overflow": false,
+        "rowCount": 1
+      },
+      "report": {
+        "hasDisclosure": true,
+        "overflow": false,
+        "scriptCount": 0,
+        "sourceSectionCount": 1
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 375
+    },
+    {
+      "console_error_count": 0,
+      "detail": {
+        "actionCount": 3,
+        "focusOutlineWidth": 3,
+        "futureDisabled": true,
+        "futureInteractiveCount": 0,
+        "minActionHeight": 44,
+        "overflow": false
+      },
+      "library": {
+        "navVisible": true,
+        "overflow": false,
+        "rowCount": 1
+      },
+      "report": {
+        "hasDisclosure": true,
+        "overflow": false,
+        "scriptCount": 0,
+        "sourceSectionCount": 1
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 768
+    },
+    {
+      "console_error_count": 0,
+      "detail": {
+        "actionCount": 3,
+        "focusOutlineWidth": 3,
+        "futureDisabled": true,
+        "futureInteractiveCount": 0,
+        "minActionHeight": 44,
+        "overflow": false
+      },
+      "library": {
+        "navVisible": true,
+        "overflow": false,
+        "rowCount": 1
+      },
+      "report": {
+        "hasDisclosure": true,
+        "overflow": false,
+        "scriptCount": 0,
+        "sourceSectionCount": 1
+      },
+      "scheme": "light",
+      "status": "PASS",
+      "width": 1280
+    },
+    {
+      "console_error_count": 0,
+      "detail": {
+        "actionCount": 3,
+        "focusOutlineWidth": 3,
+        "futureDisabled": true,
+        "futureInteractiveCount": 0,
+        "minActionHeight": 44,
+        "overflow": false
+      },
+      "library": {
+        "navVisible": true,
+        "overflow": false,
+        "rowCount": 1
+      },
+      "report": {
+        "hasDisclosure": true,
+        "overflow": false,
+        "scriptCount": 0,
+        "sourceSectionCount": 1
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 375
+    },
+    {
+      "console_error_count": 0,
+      "detail": {
+        "actionCount": 3,
+        "focusOutlineWidth": 3,
+        "futureDisabled": true,
+        "futureInteractiveCount": 0,
+        "minActionHeight": 44,
+        "overflow": false
+      },
+      "library": {
+        "navVisible": true,
+        "overflow": false,
+        "rowCount": 1
+      },
+      "report": {
+        "hasDisclosure": true,
+        "overflow": false,
+        "scriptCount": 0,
+        "sourceSectionCount": 1
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 768
+    },
+    {
+      "console_error_count": 0,
+      "detail": {
+        "actionCount": 3,
+        "focusOutlineWidth": 3,
+        "futureDisabled": true,
+        "futureInteractiveCount": 0,
+        "minActionHeight": 44,
+        "overflow": false
+      },
+      "library": {
+        "navVisible": true,
+        "overflow": false,
+        "rowCount": 1
+      },
+      "report": {
+        "hasDisclosure": true,
+        "overflow": false,
+        "scriptCount": 0,
+        "sourceSectionCount": 1
+      },
+      "scheme": "dark",
+      "status": "PASS",
+      "width": 1280
+    }
+  ],
+  "content_hash": "d339f1ecfd39c986579516b5eaef39e3457478c44ec55d84c2f9f946b6925ccd",
+  "external_publication_count": 0,
+  "gcp_mutation_count": 0,
+  "pdf_page_count": 3,
+  "pdf_signature_valid": true,
+  "pdf_size_bytes": 206179,
+  "schema_version": "publication_phase_a_container_smoke.v1",
+  "status": "PASS",
+  "telegram_api_call_count": 0
+}

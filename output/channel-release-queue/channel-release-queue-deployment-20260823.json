@@ -1,0 +1,42 @@
+{
+  "schema_version": "channel_release_queue_deployment.v1",
+  "date_kst": "2026-08-23",
+  "project": "marketsignalnote-v2",
+  "region": "asia-northeast3",
+  "cloud_build": {
+    "id": "d3373224-233c-4e3b-beb7-da270bbb5be3",
+    "status": "SUCCESS",
+    "image_digest": "sha256:3d395777eea7c72fca7cb6827d57958221ce6f3b8d6e6db529f8d1e62bcdba43"
+  },
+  "cloud_run": {
+    "service": "market-briefing-dashboard",
+    "revision": "market-briefing-dashboard-00012-xcp",
+    "traffic_percent": 100,
+    "ready": true,
+    "image_digest_matches": true,
+    "iap_only_invoker": true,
+    "actions_enabled": false,
+    "operations_enabled_preserved": true,
+    "audit_bucket_preserved": true
+  },
+  "storage_iam": {
+    "role": "roles/storage.objectCreator",
+    "release_prefix_condition_exact": true,
+    "audit_recovery_prefix_condition_exact": true,
+    "bucket_wide_object_viewer_preserved": true,
+    "new_project_role_grants": 0
+  },
+  "iap_browser_qa": {
+    "accessor_count": 1,
+    "authenticated_dashboard_rendered": true,
+    "library_release_status_visible": true,
+    "manual_review_panel_visible": true,
+    "review_request_submitted": false
+  },
+  "side_effect_boundaries": {
+    "telegram_or_external_channel_publish": false,
+    "subscriber_scheduler_or_pubsub_mutation": false,
+    "secret_value_read_or_output": false
+  },
+  "operator_note": "The local gcloud default project differs from this target; every deployment and verification command used explicit project and region flags."
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "subscriber_scheduler_request_rehearsal_stage9b.v1",
+  "stage": "9B-rehearsal",
+  "goal_status": "PASS",
+  "scope": "local Cloud Scheduler OIDC request-shape rehearsal for private freshness route",
+  "manual_rehearsal": {
+    "authorization_header": "Bearer scheduler",
+    "first_http_status": 200,
+    "first_result": "completed",
+    "duplicate_http_status": 200,
+    "duplicate_result": "duplicate",
+    "malformed_authorization_status": 401,
+    "lifecycle_mutation_status": 401,
+    "external_delivery": "disabled",
+    "api_call_performed": false
+  },
+  "boundary_contract": {
+    "authorization_precedence": true,
+    "legacy_x_core_caller_compatibility": true,
+    "non_bearer_fallback": false,
+    "raw_header_reflected": false,
+    "scheduler_identity_kind": "subscriber_scheduler"
+  },
+  "verification": {
+    "focused_tests": 44,
+    "focused_status": "PASS",
+    "full_tests": 1165,
+    "full_status": "PASS",
+    "compileall": "PASS",
+    "json_validation": "PASS",
+    "placeholder_scan": "PASS",
+    "telegram_api_calls": 0,
+    "email_api_calls": 0,
+    "payment_api_calls": 0,
+    "social_api_calls": 0
+  },
+  "production_side_effects": {
+    "cloud_run_deploy": false,
+    "cloud_scheduler_mutation": false,
+    "iam_mutation": false,
+    "gcs_production_write": false,
+    "pubsub_publish": false,
+    "dns_mutation": false,
+    "load_balancer_mutation": false,
+    "ssl_mutation": false,
+    "cloud_armor_mutation": false
+  },
+  "warnings": [
+    "FastAPI/Starlette emitted existing Python 3.14 deprecation warnings.",
+    "basedpyright/ruff/uv remain unavailable by environment; runtime test and compile gates passed."
+  ],
+  "next_gate": "Production Scheduler creation and IAM/GCS/Pub/Sub/send approvals remain separate."
+}

@@ -1,0 +1,42 @@
+{
+  "fixture_id": "morning_briefing_skeleton_v1",
+  "fixture_purpose": "오전 브리핑 최소 입력 골격",
+  "as_of_kst": "2026-06-03 07:50",
+  "briefing_type": "morning_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-03 08:00",
+    "data_cutoff_kst": "2026-06-03 07:50",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "previous_close": {},
+    "overnight_us_market": {},
+    "macro_indicators": {},
+    "big_tech": {},
+    "geopolitics": {},
+    "pre_market_nxt": {},
+    "news_events": []
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [],
+    "confirmed_events": [],
+    "needs_confirmation": [],
+    "unsupported_items": []
+  },
+  "analysis_input": {
+    "market_context": {
+      "market_character_candidate": "",
+      "overnight_to_korea_link": "",
+      "opening_30min_check": []
+    },
+    "risk_context": {
+      "macro_risks": [],
+      "source_risks": []
+    }
+  },
+  "source_health": {}
+}

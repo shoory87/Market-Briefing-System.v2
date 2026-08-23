@@ -1,0 +1,815 @@
+{
+  "adapter_version": "youtube-adapter.v1-2557edbd69b84c50",
+  "base_identity": {
+    "briefing_type": "monthly_strategy_report",
+    "content_hash": "adb597da79a7a1880bb278a1aa668e41d40724af7363815932b99fb5b7adf9b8",
+    "created_at": "2026-08-03T20:05:00+09:00",
+    "date_kst": "2026-08-03",
+    "namespace": "market-briefing-weekly-strategy-report-abc12",
+    "package_version": "publication-renderer.v1",
+    "schema_version": "publication_package.v1",
+    "source_artifact_hashes": {
+      "final_briefing.json": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "quality_review.json": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "duration_profile": {
+    "chars_per_second": 4,
+    "profile_id": "ko-spoken-chars.v1"
+  },
+  "editorial": {
+    "chapters": [
+      {
+        "chapter_id": "chapter-001",
+        "segment_ids": [
+          "long-001"
+        ],
+        "sequence": 1,
+        "start_seconds": 0,
+        "timecode": "00:00",
+        "title": "브리핑 개요"
+      },
+      {
+        "chapter_id": "chapter-002",
+        "segment_ids": [
+          "long-002"
+        ],
+        "sequence": 2,
+        "start_seconds": 13,
+        "timecode": "00:13",
+        "title": "시장 성격"
+      },
+      {
+        "chapter_id": "chapter-003",
+        "segment_ids": [
+          "long-003"
+        ],
+        "sequence": 3,
+        "start_seconds": 19,
+        "timecode": "00:19",
+        "title": "핵심 판단"
+      },
+      {
+        "chapter_id": "chapter-004",
+        "segment_ids": [
+          "long-004"
+        ],
+        "sequence": 4,
+        "start_seconds": 30,
+        "timecode": "00:30",
+        "title": "수급과 거래대금"
+      },
+      {
+        "chapter_id": "chapter-005",
+        "segment_ids": [
+          "long-005"
+        ],
+        "sequence": 5,
+        "start_seconds": 40,
+        "timecode": "00:40",
+        "title": "산업과 이벤트"
+      },
+      {
+        "chapter_id": "chapter-006",
+        "segment_ids": [
+          "long-006"
+        ],
+        "sequence": 6,
+        "start_seconds": 196,
+        "timecode": "03:16",
+        "title": "산업과 이벤트 2"
+      },
+      {
+        "chapter_id": "chapter-007",
+        "segment_ids": [
+          "long-007"
+        ],
+        "sequence": 7,
+        "start_seconds": 257,
+        "timecode": "04:17",
+        "title": "기본 시나리오"
+      },
+      {
+        "chapter_id": "chapter-008",
+        "segment_ids": [
+          "long-008"
+        ],
+        "sequence": 8,
+        "start_seconds": 268,
+        "timecode": "04:28",
+        "title": "위험 시나리오"
+      },
+      {
+        "chapter_id": "chapter-009",
+        "segment_ids": [
+          "long-009"
+        ],
+        "sequence": 9,
+        "start_seconds": 280,
+        "timecode": "04:40",
+        "title": "다음 체크포인트"
+      },
+      {
+        "chapter_id": "chapter-010",
+        "segment_ids": [
+          "long-010"
+        ],
+        "sequence": 10,
+        "start_seconds": 289,
+        "timecode": "04:49",
+        "title": "자료 이용 안내"
+      }
+    ],
+    "description": "월간 전략 리포트\n수급과 거래대금의 지속성을 확인할 구간입니다.\n출처: KRX 공식 데이터\n이 자료는 투자 판단을 위한 정보이며 투자 권유가 아닙니다.",
+    "disclosure": "이 자료는 투자 판단을 위한 정보이며 투자 권유가 아닙니다.",
+    "facts": [
+      {
+        "data_refs": [],
+        "fact_id": "fact-001",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.title",
+        "text": "월간 전략 리포트"
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-002",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.summary",
+        "text": "수급과 거래대금의 지속성을 확인할 구간입니다."
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-003",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.market_character",
+        "text": "대형주 수급 확인 장세"
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-004",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.core_judgment",
+        "text": "뉴스보다 외국인 수급의 지속성이 중요합니다."
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-005",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.liquidity_quality",
+        "text": "거래대금은 대형주에 집중됐습니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_00"
+        ],
+        "fact_id": "fact-006",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.01.title",
+        "text": "검증 섹션 1"
+      },
+      {
+        "data_refs": [
+          "verified_ref_00"
+        ],
+        "fact_id": "fact-007",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.01.lines.01",
+        "text": "검증된 시장 사실 1은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_00"
+        ],
+        "fact_id": "fact-008",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.01.analyst_comment",
+        "text": "해석 근거 1은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_01"
+        ],
+        "fact_id": "fact-009",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.02.title",
+        "text": "검증 섹션 2"
+      },
+      {
+        "data_refs": [
+          "verified_ref_01"
+        ],
+        "fact_id": "fact-010",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.02.lines.01",
+        "text": "검증된 시장 사실 2은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_01"
+        ],
+        "fact_id": "fact-011",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.02.analyst_comment",
+        "text": "해석 근거 2은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_02"
+        ],
+        "fact_id": "fact-012",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.03.title",
+        "text": "검증 섹션 3"
+      },
+      {
+        "data_refs": [
+          "verified_ref_02"
+        ],
+        "fact_id": "fact-013",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.03.lines.01",
+        "text": "검증된 시장 사실 3은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_02"
+        ],
+        "fact_id": "fact-014",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.03.analyst_comment",
+        "text": "해석 근거 3은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_03"
+        ],
+        "fact_id": "fact-015",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.04.title",
+        "text": "검증 섹션 4"
+      },
+      {
+        "data_refs": [
+          "verified_ref_03"
+        ],
+        "fact_id": "fact-016",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.04.lines.01",
+        "text": "검증된 시장 사실 4은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_03"
+        ],
+        "fact_id": "fact-017",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.04.analyst_comment",
+        "text": "해석 근거 4은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_04"
+        ],
+        "fact_id": "fact-018",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.05.title",
+        "text": "검증 섹션 5"
+      },
+      {
+        "data_refs": [
+          "verified_ref_04"
+        ],
+        "fact_id": "fact-019",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.05.lines.01",
+        "text": "검증된 시장 사실 5은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_04"
+        ],
+        "fact_id": "fact-020",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.05.analyst_comment",
+        "text": "해석 근거 5은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_05"
+        ],
+        "fact_id": "fact-021",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.06.title",
+        "text": "검증 섹션 6"
+      },
+      {
+        "data_refs": [
+          "verified_ref_05"
+        ],
+        "fact_id": "fact-022",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.06.lines.01",
+        "text": "검증된 시장 사실 6은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_05"
+        ],
+        "fact_id": "fact-023",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.06.analyst_comment",
+        "text": "해석 근거 6은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_06"
+        ],
+        "fact_id": "fact-024",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.07.title",
+        "text": "검증 섹션 7"
+      },
+      {
+        "data_refs": [
+          "verified_ref_06"
+        ],
+        "fact_id": "fact-025",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.07.lines.01",
+        "text": "검증된 시장 사실 7은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_06"
+        ],
+        "fact_id": "fact-026",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.07.analyst_comment",
+        "text": "해석 근거 7은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_07"
+        ],
+        "fact_id": "fact-027",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.08.title",
+        "text": "검증 섹션 8"
+      },
+      {
+        "data_refs": [
+          "verified_ref_07"
+        ],
+        "fact_id": "fact-028",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.08.lines.01",
+        "text": "검증된 시장 사실 8은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_07"
+        ],
+        "fact_id": "fact-029",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.08.analyst_comment",
+        "text": "해석 근거 8은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_08"
+        ],
+        "fact_id": "fact-030",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.09.title",
+        "text": "검증 섹션 9"
+      },
+      {
+        "data_refs": [
+          "verified_ref_08"
+        ],
+        "fact_id": "fact-031",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.09.lines.01",
+        "text": "검증된 시장 사실 9은 수급 주체의 연속성과 거래대금의 확산 여부를 함께 살피며 다음 확인 지점을 구체적으로 연결합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_08"
+        ],
+        "fact_id": "fact-032",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.09.analyst_comment",
+        "text": "해석 근거 9은 공식 자료의 방향과 기존 판단이 일치하는지 확인하는 데 사용합니다."
+      },
+      {
+        "data_refs": [
+          "verified_ref_09"
+        ],
+        "fact_id": "fact-033",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.sections.10.title",
+        "text": "검증 섹션 10"
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-034",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.base_case",
+        "text": "수급이 유지되면 선별 흐름이 이어질 수 있습니다."
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-035",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.risk_case",
+        "text": "프로그램 매도가 확대되면 흐름이 약해질 수 있습니다."
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-036",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.checkpoints.01",
+        "text": "외국인 현물 순매수"
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-037",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.checkpoints.02",
+        "text": "프로그램 매매 방향"
+      },
+      {
+        "data_refs": [],
+        "fact_id": "fact-038",
+        "source_labels": [
+          "KRX 공식 데이터"
+        ],
+        "source_path": "editorial.disclosure",
+        "text": "이 자료는 투자 판단을 위한 정보이며 투자 권유가 아닙니다."
+      }
+    ],
+    "long_script": {
+      "estimated_seconds": 300,
+      "segments": [
+        {
+          "estimated_seconds": 13,
+          "fact_ids": [
+            "fact-001",
+            "fact-002"
+          ],
+          "role": "opening",
+          "segment_id": "long-001",
+          "sequence": 1,
+          "transition_id": "opening_context"
+        },
+        {
+          "estimated_seconds": 6,
+          "fact_ids": [
+            "fact-003"
+          ],
+          "role": "market_character",
+          "segment_id": "long-002",
+          "sequence": 2,
+          "transition_id": "market_bridge"
+        },
+        {
+          "estimated_seconds": 11,
+          "fact_ids": [
+            "fact-004"
+          ],
+          "role": "judgment",
+          "segment_id": "long-003",
+          "sequence": 3,
+          "transition_id": "evidence_bridge"
+        },
+        {
+          "estimated_seconds": 10,
+          "fact_ids": [
+            "fact-005"
+          ],
+          "role": "liquidity",
+          "segment_id": "long-004",
+          "sequence": 4,
+          "transition_id": "evidence_bridge"
+        },
+        {
+          "estimated_seconds": 156,
+          "fact_ids": [
+            "fact-006",
+            "fact-007",
+            "fact-008",
+            "fact-009",
+            "fact-010",
+            "fact-011",
+            "fact-012",
+            "fact-013",
+            "fact-014",
+            "fact-015",
+            "fact-016",
+            "fact-017",
+            "fact-018",
+            "fact-019",
+            "fact-020",
+            "fact-021",
+            "fact-022",
+            "fact-023",
+            "fact-024",
+            "fact-025"
+          ],
+          "role": "context",
+          "segment_id": "long-005",
+          "sequence": 5,
+          "transition_id": "evidence_bridge"
+        },
+        {
+          "estimated_seconds": 61,
+          "fact_ids": [
+            "fact-026",
+            "fact-027",
+            "fact-028",
+            "fact-029",
+            "fact-030",
+            "fact-031",
+            "fact-032",
+            "fact-033"
+          ],
+          "role": "context",
+          "segment_id": "long-006",
+          "sequence": 6,
+          "transition_id": "evidence_bridge"
+        },
+        {
+          "estimated_seconds": 11,
+          "fact_ids": [
+            "fact-034"
+          ],
+          "role": "base_case",
+          "segment_id": "long-007",
+          "sequence": 7,
+          "transition_id": "scenario_bridge"
+        },
+        {
+          "estimated_seconds": 12,
+          "fact_ids": [
+            "fact-035"
+          ],
+          "role": "risk_case",
+          "segment_id": "long-008",
+          "sequence": 8,
+          "transition_id": "scenario_bridge"
+        },
+        {
+          "estimated_seconds": 9,
+          "fact_ids": [
+            "fact-036",
+            "fact-037"
+          ],
+          "role": "checkpoints",
+          "segment_id": "long-009",
+          "sequence": 9,
+          "transition_id": "checkpoint_bridge"
+        },
+        {
+          "estimated_seconds": 11,
+          "fact_ids": [
+            "fact-038"
+          ],
+          "role": "disclosure",
+          "segment_id": "long-010",
+          "sequence": 10,
+          "transition_id": "closing_check"
+        }
+      ]
+    },
+    "pinned_comment": "외국인 현물 순매수\n이 자료는 투자 판단을 위한 정보이며 투자 권유가 아닙니다.",
+    "scenes": [
+      {
+        "broll_category": "market_board",
+        "chart_data_refs": [],
+        "scene_id": "scene-001",
+        "segment_id": "long-001",
+        "sequence": 1
+      },
+      {
+        "broll_category": "market_board",
+        "chart_data_refs": [],
+        "scene_id": "scene-002",
+        "segment_id": "long-002",
+        "sequence": 2
+      },
+      {
+        "broll_category": "neutral_background",
+        "chart_data_refs": [],
+        "scene_id": "scene-003",
+        "segment_id": "long-003",
+        "sequence": 3
+      },
+      {
+        "broll_category": "data_chart",
+        "chart_data_refs": [],
+        "scene_id": "scene-004",
+        "segment_id": "long-004",
+        "sequence": 4
+      },
+      {
+        "broll_category": "industry_facility",
+        "chart_data_refs": [
+          "verified_ref_00",
+          "verified_ref_01",
+          "verified_ref_02",
+          "verified_ref_03",
+          "verified_ref_04",
+          "verified_ref_05",
+          "verified_ref_06"
+        ],
+        "scene_id": "scene-005",
+        "segment_id": "long-005",
+        "sequence": 5
+      },
+      {
+        "broll_category": "industry_facility",
+        "chart_data_refs": [
+          "verified_ref_06",
+          "verified_ref_07",
+          "verified_ref_08",
+          "verified_ref_09"
+        ],
+        "scene_id": "scene-006",
+        "segment_id": "long-006",
+        "sequence": 6
+      },
+      {
+        "broll_category": "neutral_background",
+        "chart_data_refs": [],
+        "scene_id": "scene-007",
+        "segment_id": "long-007",
+        "sequence": 7
+      },
+      {
+        "broll_category": "neutral_background",
+        "chart_data_refs": [],
+        "scene_id": "scene-008",
+        "segment_id": "long-008",
+        "sequence": 8
+      },
+      {
+        "broll_category": "calendar",
+        "chart_data_refs": [],
+        "scene_id": "scene-009",
+        "segment_id": "long-009",
+        "sequence": 9
+      },
+      {
+        "broll_category": "source_card",
+        "chart_data_refs": [],
+        "scene_id": "scene-010",
+        "segment_id": "long-010",
+        "sequence": 10
+      }
+    ],
+    "shorts_script": {
+      "estimated_seconds": 41,
+      "segments": [
+        {
+          "estimated_seconds": 9,
+          "fact_ids": [
+            "fact-002"
+          ],
+          "role": "opening",
+          "segment_id": "short-001",
+          "sequence": 1,
+          "transition_id": "short_hook"
+        },
+        {
+          "estimated_seconds": 9,
+          "fact_ids": [
+            "fact-004"
+          ],
+          "role": "judgment",
+          "segment_id": "short-002",
+          "sequence": 2,
+          "transition_id": "short_bridge"
+        },
+        {
+          "estimated_seconds": 8,
+          "fact_ids": [
+            "fact-005"
+          ],
+          "role": "liquidity",
+          "segment_id": "short-003",
+          "sequence": 3,
+          "transition_id": "short_bridge"
+        },
+        {
+          "estimated_seconds": 6,
+          "fact_ids": [
+            "fact-036"
+          ],
+          "role": "checkpoints",
+          "segment_id": "short-004",
+          "sequence": 4,
+          "transition_id": "short_bridge"
+        },
+        {
+          "estimated_seconds": 9,
+          "fact_ids": [
+            "fact-038"
+          ],
+          "role": "disclosure",
+          "segment_id": "short-005",
+          "sequence": 5,
+          "transition_id": "short_close"
+        }
+      ]
+    },
+    "source_labels": [
+      "KRX 공식 데이터"
+    ],
+    "thumbnail_candidates": [
+      "월간 전략 리포트",
+      "대형주 수급 확인 장세",
+      "검증 섹션 1"
+    ],
+    "title_candidates": [
+      "월간 전략 리포트",
+      "월간 전략 리포트 | 대형주 수급 확인 장세",
+      "월간 전략 리포트 | 검증 섹션 1"
+    ]
+  },
+  "package_hash": "679700de29334484a0199094876e8d90b8747e5a1f20f2e24f34b1d67c9479e0",
+  "schema_version": "youtube_package.v1"
+}

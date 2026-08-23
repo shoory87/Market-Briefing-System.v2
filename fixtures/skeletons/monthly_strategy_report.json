@@ -1,0 +1,39 @@
+{
+  "fixture_id": "monthly_strategy_report_skeleton_v1",
+  "fixture_purpose": "월간 전략 리포트 최소 입력 골격",
+  "as_of_kst": "2026-06-30 19:50",
+  "briefing_type": "monthly_strategy_report",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-30 20:00",
+    "data_cutoff_kst": "2026-06-30 19:50",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "monthly_index_performance": {},
+    "monthly_sector_performance": {},
+    "industry_cycle_inputs": {},
+    "capital_flow": {},
+    "event_performance": {},
+    "one_three_five_day_checks": {}
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [],
+    "confirmed_events": [],
+    "needs_confirmation": [],
+    "unsupported_items": []
+  },
+  "analysis_input": {
+    "market_context": {
+      "monthly_market_regime": "",
+      "industry_cycle_view": "",
+      "capital_flow_view": "",
+      "capex_supply_chain_view": "",
+      "next_month_priority": ""
+    }
+  },
+  "source_health": {}
+}

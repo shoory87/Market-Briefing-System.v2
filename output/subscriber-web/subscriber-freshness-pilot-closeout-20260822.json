@@ -1,0 +1,60 @@
+{
+  "schema_version": "subscriber_freshness_pilot_closeout.v1",
+  "date_kst": "2026-08-22",
+  "status": "CLOSED_VERIFIED",
+  "pilot": {
+    "date_kst": "2026-08-18",
+    "project": "marketsignalnote-v2",
+    "region": "asia-northeast3"
+  },
+  "precondition_evidence": {
+    "project_billing_enabled": true,
+    "legacy_scheduler_count": 9,
+    "pilot_scheduler_exact_contract": true,
+    "pilot_core_invoker_binding_count": 1,
+    "pilot_environment_complete_and_exact": true,
+    "pilot_storage_binding_count": 1,
+    "pilot_prefix_object_count": 0,
+    "pilot_service_account_display_name_exact": true,
+    "pilot_service_account_project_binding_count": 0,
+    "pilot_service_account_own_policy_binding_count": 0
+  },
+  "removed": [
+    "scheduler-subscriber-freshness",
+    "subscriber-core roles/run.invoker binding for subscriber-scheduler",
+    "subscriberFreshnessPilot20260818 storage condition binding",
+    "SUBSCRIBER_SCHEDULER_SERVICE_ACCOUNT",
+    "SUBSCRIBER_FRESHNESS_IDEMPOTENCY_BUCKET",
+    "SUBSCRIBER_FRESHNESS_IDEMPOTENCY_PREFIX",
+    "subscriber-scheduler service account"
+  ],
+  "postcondition_evidence": {
+    "legacy_scheduler_count": 9,
+    "pilot_scheduler_count": 0,
+    "pilot_core_invoker_binding_count": 0,
+    "pilot_environment_setting_count": 0,
+    "pilot_storage_binding_count": 0,
+    "pilot_prefix_object_count": 0,
+    "pilot_service_account_describe_exit_code": 1,
+    "core_ready": true
+  },
+  "local_regression_evidence": {
+    "rollback_contract_fixture": "PASS",
+    "rollback_script_parser": "PASS",
+    "empty_service_account_policy_response": "COVERED",
+    "empty_filtered_scheduler_response": "COVERED",
+    "complete_storage_iam_condition": "COVERED"
+  },
+  "side_effect_boundaries": {
+    "legacy_scheduler_mutation": false,
+    "admin_alert_pubsub_mutation": false,
+    "telegram_or_external_delivery": false,
+    "secret_value_read_or_output": false,
+    "custom_domain_or_edge_mutation": false
+  },
+  "notes": [
+    "The dedicated freshness prefix was already empty before closeout.",
+    "The closeout used only the previously approved 2026-08-18 pilot scope.",
+    "No future pilot is armed by this closeout."
+  ]
+}

@@ -1,0 +1,46 @@
+[project]
+name = "market-briefing-system-v2"
+version = "0.1.0"
+description = "Python CLI scaffold for Investment Briefing System V2"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "google-auth>=2.40,<3",
+  "google-cloud-firestore>=2.20,<3",
+  "google-cloud-secret-manager>=2.20,<3",
+  "google-cloud-storage>=3,<4",
+    "httpx>=0.28,<1",
+    "jinja2>=3.1,<4",
+  "pydantic>=2.10,<3",
+  "python-multipart>=0.0.20,<1",
+  "requests>=2.32,<3",
+  "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+publication-pdf = [
+  "playwright==1.62.0",
+]
+
+[project.scripts]
+market-briefing = "market_briefing.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["market_briefing*"]
+
+[tool.setuptools.package-data]
+market_briefing = [
+    "dashboard_static/*.css",
+    "dashboard_static/*.svg",
+    "dashboard_templates/*.html",
+    "publication_static/*.css",
+    "publication_templates/*.html",
+    "subscriber_static/*.css",
+    "subscriber_static/*.js",
+    "subscriber_static/*.svg",
+    "subscriber_templates/*.html",
+]

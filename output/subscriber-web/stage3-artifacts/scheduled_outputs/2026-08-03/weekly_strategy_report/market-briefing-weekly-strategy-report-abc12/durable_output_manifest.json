@@ -1,0 +1,7 @@
+{
+  "schema_version": "durable_output_manifest.v1",
+  "briefing_type": "weekly_strategy_report",
+  "date_kst": "2026-08-03",
+  "namespace": "market-briefing-weekly-strategy-report-abc12",
+  "status": "completed"
+}

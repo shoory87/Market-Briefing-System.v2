@@ -1,0 +1,69 @@
+{
+  "schema_version": "subscriber_web_stage7_operations_readiness.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "PASS_CORE_OPERATIONS_WITH_READINESS_AND_AUTOMATION_GAPS",
+  "pilot_mode": "runapp_only",
+  "pilot_expiry_at_kst": "2026-08-10T18:00:00+09:00",
+  "owner": "requester",
+  "rollback_owner": "requester",
+  "operations": {
+    "one_time_invite": {"status": "PASS", "evidence": "tests/test_subscriber_core.py"},
+    "session_expiry_and_kst_cookie": {"status": "PASS", "evidence": "tests/test_subscriber_core.py"},
+    "session_revocation": {"status": "PASS", "evidence": "tests/test_subscriber_core.py"},
+    "subscriber_scoped_library_activity": {"status": "PASS", "evidence": "tests/test_subscriber_core.py"},
+    "csrf_and_rate_limits": {"status": "PASS", "evidence": "tests/test_subscriber_web.py"},
+    "html_pdf_checksum_handoff": {"status": "PASS", "evidence": "output/subscriber-web/stage3-tagged-package-qa.json"},
+    "fail_closed_dependency_errors": {"status": "PASS_LOCAL_AND_RUNAPP_ROUTE_SCOPE", "evidence": "output/subscriber-web/stage4-failure-matrix-qa.json"},
+    "runapp_public_web_core_private_pilot": {"status": "PASS", "evidence": "output/subscriber-web/stage6-runapp-pilot-20260803.json"},
+    "dependency_aware_readyz": {
+      "status": "PASS",
+      "evidence": "tests/test_subscriber_readiness.py; tests/test_subscriber_core.py; tests/test_subscriber_web.py; tests/test_subscriber_runtime.py",
+      "cloud_runapp": {
+        "image_digest": "sha256:94944f441f09715cfae17f27f7e7d1ead6bf83ef1429771cc25728b03096347b",
+        "core_revision": "subscriber-core-00020-zc4",
+        "web_revision": "subscriber-web-00024-d6p",
+        "web_readyz_http": 200,
+        "response": {"status": "ok", "failed_checks": []},
+        "root_http": 200,
+        "weekly_http": 200
+      }
+    }
+  },
+  "automation_gaps": {
+    "dependency_aware_readyz": {
+      "status": "PASS",
+      "current_behavior": "Core checks Firestore read access, publication adapter access, and both HMAC key rings; Web checks Core through its IAM-authenticated client",
+      "risk": "readiness is an operator/edge signal; no automatic retry, rollback, or external send is attached"
+    },
+    "weekly_monthly_freshness_monitor": {
+      "status": "PENDING",
+      "current_behavior": "publication reads are verified on request; scheduled freshness/absence alert is not a Subscriber Web contract",
+      "risk": "a missing or stale release may be discovered only when a subscriber visits"
+    },
+    "operator_incident_telemetry": {
+      "status": "PARTIAL",
+      "current_behavior": "structured delivery/runtime contracts exist; a dedicated subscriber pilot alert dashboard is not recorded",
+      "risk": "manual triage is required for expiry, invite failure, and stale publication signals"
+    },
+    "custom_domain_edge": {
+      "status": "DEFERRED",
+      "reason": "run.app-only free pilot is the approved current mode"
+    }
+  },
+  "safety": {
+    "telegram_send_count": 0,
+    "email_payment_social_send_count": 0,
+    "core_public_invoker": false,
+    "raw_token_or_secret_recorded": false,
+    "automatic_rollback_or_retry": false
+  },
+  "next_stage": {
+    "recommended": "publication_freshness_monitor_and_incident_alert_contract",
+    "acceptance": [
+      "readyz returns 200 only when required Core/Web dependencies are available",
+      "readiness failures expose only bounded category names",
+      "weekly and monthly freshness checks produce a redacted evidence record",
+      "stale or missing release does not trigger Telegram or external send"
+    ]
+  }
+}

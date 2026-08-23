@@ -1,0 +1,39 @@
+name: 버그 리포트
+description: 문서, schema, 브리핑 출력, 검수 흐름의 문제를 보고한다.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 요약
+      description: 문제가 무엇인지 간단히 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 절차
+      description: 문제를 재현하는 절차를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 결과
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과
+    validations:
+      required: true
+  - type: textarea
+    id: related_docs
+    attributes:
+      label: 관련 문서 또는 schema
+      placeholder: docs/QUALITY_GATE.md, schemas/structured-briefing.schema.json
+    validations:
+      required: false

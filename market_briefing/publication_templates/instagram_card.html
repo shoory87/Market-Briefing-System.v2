@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width={{ width }}, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{ card.title }}</title>
+  <style>
+{{ card_css | safe }}
+  </style>
+</head>
+<body data-layout="{{ layout }}">
+  <main class="instagram-card" aria-label="{{ card.alt_text }}">
+    <header class="instagram-card-header">
+      <div>
+        <p class="instagram-brand">MARKETSIGNALNOTE</p>
+        <p class="instagram-eyebrow">{{ card.eyebrow }}</p>
+      </div>
+      <p class="instagram-position">{{ '%02d' | format(card.sequence) }} / {{ '%02d' | format(total_cards) }}</p>
+    </header>
+
+    <section class="instagram-content">
+      <h1>{{ card.title }}</h1>
+      <p class="instagram-body">{{ card.body }}</p>
+      {% if card.bullets %}
+      <ul>
+        {% for bullet in card.bullets %}<li>{{ bullet }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <footer class="instagram-footer">
+      <div class="instagram-sources">
+        <strong>FACTS LOCKED</strong>
+        {% if card.source_labels %}<span>{{ card.source_labels | join(' · ') }}</span>{% else %}<span>내부 검증 근거</span>{% endif %}
+      </div>
+      <div class="instagram-disclosure">투자 권유 아님 · {{ width }} × {{ height }}</div>
+    </footer>
+  </main>
+</body>
+</html>

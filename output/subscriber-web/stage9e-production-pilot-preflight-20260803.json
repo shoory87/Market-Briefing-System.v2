@@ -1,0 +1,125 @@
+{
+  "schema_version": "subscriber_scheduler_production_pilot_preflight.v1",
+  "stage": "9E",
+  "goal_status": "PASS_READ_ONLY_PREFLIGHT",
+  "pilot_readiness": "READY_FOR_EXPLICIT_OPERATOR_APPROVAL",
+  "scope": "redacted_read_only_gcp_and_runapp_preflight",
+  "observed": {
+    "project": "marketsignalnote-v2",
+    "region": "asia-northeast3",
+    "project_configured": true,
+    "active_account_present": true,
+    "scheduler": {
+      "probe": "ok",
+      "job_count": 9,
+      "enabled_job_count": 9,
+      "subscriber_core_target_count": 0
+    },
+    "subscriber_core": {
+      "service_probe": "ok",
+      "service_present": true,
+      "ready_revision_present": true,
+      "run_app_uri_present": true,
+      "raw_uri_recorded": false,
+      "iam_probe": "ok",
+      "invoker_binding_count": 2,
+      "invoker_member_classes": ["serviceAccount"],
+      "scheduler_invoker_present": false
+    },
+    "pubsub": {
+      "topics_probe": "ok",
+      "topic_count": 1,
+      "admin_alert_topic_present": true,
+      "subscriber_freshness_topic_present": false,
+      "subscriptions_probe": "ok",
+      "subscription_count": 1,
+      "admin_alert_subscription_present": true,
+      "publish_count": 0
+    },
+    "monitoring": {
+      "probe": "ok",
+      "policy_count": 5,
+      "enabled_policy_count": 5,
+      "notification_channel_listing": "validation_gap",
+      "validation_gap_reason": "gcloud beta monitoring channels component unavailable; absence not inferred"
+    },
+    "storage": {
+      "buckets_probe": "ok",
+      "bucket_count": 2,
+      "production_write_performed": false
+    }
+  },
+  "proposal": {
+    "scheduler_job": {
+      "name": "scheduler-subscriber-freshness",
+      "schedule": "5 8 * * 1-5",
+      "time_zone": "Asia/Seoul",
+      "deadline_seconds": 180,
+      "retry_max_attempts": 3,
+      "target_route": "/core/ops/publication-freshness/scheduled",
+      "schedule_key": "both",
+      "oidc_audience_ref_redacted": true,
+      "scheduler_identity_ref_redacted": true,
+      "creation_executed": false
+    },
+    "core_iam": {
+      "required_role": "roles/run.invoker",
+      "scope": "subscriber-core only",
+      "binding_executed": false
+    },
+    "gcs": {
+      "prefix": "subscriber_freshness_idempotency",
+      "telegram_namespace_reused": false,
+      "production_write_executed": false
+    },
+    "pubsub": {
+      "admin_alert_topic_reused": false,
+      "freshness_publish_enabled": false,
+      "new_topic_executed": false
+    },
+    "pilot": {
+      "subject": "슈리",
+      "rollback_owner": "슈리",
+      "expires_at": "2026-08-10 18:00 KST",
+      "allowed_channels": ["webpage", "pdf", "telegram"],
+      "telegram_enabled_in_this_stage": false
+    }
+  },
+  "final_review": {
+    "verdict": "READY_FOR_EXPLICIT_OPERATOR_APPROVAL",
+    "blocking_observations_before_execution": [
+      "scheduler_invoker_present=false requires the exact new Core binding",
+      "notification channel listing remains a validation gap",
+      "freshness Pub/Sub topic is intentionally absent",
+      "pilot must re-check approved Core revision, audience, identity, and expiry immediately before execution"
+    ],
+    "rollback": [
+      "disable or remove only the new Scheduler job",
+      "remove only the new subscriber-core invoker binding",
+      "remove only the new freshness GCS prefix/IAM configuration",
+      "keep the existing Admin Alert Telegram topic untouched"
+    ],
+    "next_approval_gate": [
+      "Cloud Scheduler job creation",
+      "subscriber-core roles/run.invoker binding",
+      "dedicated GCS freshness prefix and IAM condition",
+      "any Pub/Sub publication or outbound send"
+    ]
+  },
+  "verification": {
+    "read_only_commands_only": true,
+    "mutation_count": 0,
+    "cloud_scheduler_mutation": false,
+    "iam_mutation": false,
+    "gcs_production_write": false,
+    "pubsub_publish_count": 0,
+    "telegram_api_calls": 0,
+    "email_api_calls": 0,
+    "payment_api_calls": 0,
+    "social_api_calls": 0,
+    "raw_accounts_recorded": false,
+    "raw_iam_recorded": false,
+    "raw_urls_recorded": false,
+    "raw_pubsub_payloads_recorded": false
+  }
+}

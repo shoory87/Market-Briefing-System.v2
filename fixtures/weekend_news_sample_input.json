@@ -1,0 +1,286 @@
+{
+  "fixture_id": "weekend_news_sample_input_v1",
+  "fixture_purpose": "주말뉴스 브리핑 Phase 2-5 정상 입력 샘플",
+  "fixture_note": "계약 검증용 합성 데이터이며 실제 시장 기록이 아니다.",
+  "as_of_kst": "2026-06-07 07:30",
+  "briefing_type": "weekend_news_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-07 07:40",
+    "data_cutoff_kst": "2026-06-07 07:30",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "market_snapshot": {
+      "kospi": {
+        "level": 2788.42,
+        "change_pct": 0.62,
+        "trading_value_krw": 7800000000000
+      },
+      "kosdaq": {
+        "level": 881.31,
+        "change_pct": -0.18,
+        "trading_value_krw": 5900000000000
+      },
+      "total_trading_value_krw": 13700000000000,
+      "market_character_candidate": "주말 변수는 완화됐지만 월요일 첫 수급 확인이 더 중요한 장전 관망 우위"
+    },
+    "liquidity_snapshot": {
+      "foreign_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 220000000000,
+        "kosdaq_net_buy_krw": -34000000000,
+        "top_net_buy": [
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 86000000000
+          },
+          {
+            "ticker": "000660",
+            "name": "SK하이닉스",
+            "net_buy_krw": 76000000000
+          }
+        ]
+      },
+      "institution_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 95000000000,
+        "kosdaq_net_buy_krw": 12000000000,
+        "top_net_buy": [
+          {
+            "ticker": "035420",
+            "name": "NAVER",
+            "net_buy_krw": 24000000000
+          },
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 22000000000
+          }
+        ]
+      },
+      "foreign_institution_overlap": [
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "sector": "반도체"
+        }
+      ],
+      "program_trade": {
+        "source_id": "program_trade",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 58000000000,
+        "kosdaq_net_buy_krw": -6000000000,
+        "direction": "net_buy"
+      },
+      "etf_theme_flows": [
+        {
+          "theme": "AI 반도체",
+          "net_flow_krw": 52000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "인터넷 플랫폼",
+          "net_flow_krw": 21000000000,
+          "flow_direction": "inflow"
+        },
+        {
+          "theme": "2차전지",
+          "net_flow_krw": -28000000000,
+          "flow_direction": "outflow"
+        }
+      ]
+    },
+    "events": [
+      {
+        "event_id": "event_501",
+        "headline": "미국 물가 지표 둔화와 빅테크 실적 기대가 주말 위험선호를 지지",
+        "source": "fixture_official_calendar",
+        "source_tier": "B",
+        "verification_status": "confirmed",
+        "event_type": "macro_and_us_market",
+        "sectors": [
+          "반도체",
+          "인터넷 플랫폼"
+        ],
+        "published_at": "2026-06-06 05:30",
+        "collected_at": "2026-06-07 07:10"
+      },
+      {
+        "event_id": "event_502",
+        "headline": "중동 운송 리스크 관련 추가 보도는 공식 확인 전 단계",
+        "source": "fixture_media",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "event_type": "geopolitics",
+        "sectors": [
+          "정유",
+          "해운"
+        ],
+        "published_at": "2026-06-06 22:20",
+        "collected_at": "2026-06-07 07:20"
+      }
+    ]
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [
+      {
+        "fact_id": "fact_001",
+        "text": "KOSPI와 KOSDAQ 합산 거래대금은 13.7조원이다.",
+        "source": "fixtures/weekend_news_sample_input.json",
+        "source_tier": "S",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          13700000000000
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_002",
+        "text": "외국인은 KOSPI에서 2200억원 순매수, KOSDAQ에서 340억원 순매도다.",
+        "source": "fixtures/weekend_news_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          220000000000,
+          -34000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_004",
+        "text": "기관은 KOSPI에서 950억원 순매수다.",
+        "source": "fixtures/weekend_news_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          95000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_003",
+        "text": "KOSPI 프로그램 매매는 580억원 순매수 방향이다.",
+        "source": "fixtures/weekend_news_sample_input.json",
+        "source_tier": "A",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          58000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+        ]
+      }
+    ],
+    "confirmed_events": [
+      {
+        "event_id": "event_501",
+        "headline": "미국 물가 지표 둔화와 빅테크 실적 기대가 주말 위험선호를 지지",
+        "source": "fixtures/weekend_news_sample_input.json",
+        "source_tier": "B",
+        "verification_status": "confirmed",
+        "published_at": "2026-06-06 05:30"
+      }
+    ],
+    "needs_confirmation": [
+      {
+        "event_id": "event_502",
+        "headline": "중동 운송 리스크 관련 추가 보도는 공식 확인 전 단계",
+        "source": "fixtures/weekend_news_sample_input.json",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "published_at": "2026-06-06 22:20"
+      }
+    ],
+    "unsupported_items": []
+  },
+  "expected_analysis_output": {
+    "briefing_type": "weekend_news_briefing",
+    "analyst_take": {
+      "market_character": "주말 변수는 완화됐지만 월요일 첫 수급 확인이 더 중요한 장전 관망 우위",
+      "core_judgment": "주말뉴스의 핵심 판단은 미국 물가 부담 완화와 빅테크 기대가 위험선호를 지지하되, 월요일 한국장은 금요일에 남은 반도체 수급과 거래대금이 첫 30분에 이어지는지로 방향을 정해야 한다는 점이다.",
+      "liquidity_quality": "금요일 외국인과 기관은 KOSPI 대형주에 동행했지만 KOSDAQ 외국인 순매도와 2차전지 ETF 유출이 남아 있어 월요일에는 확산보다 선택 장세의 지속 여부를 먼저 봐야 한다.",
+      "program_trade_view": "KOSPI 프로그램 순매수는 금요일 하단 방어력을 만들었고, 월요일 장전 미국 선물과 환율이 흔들리지 않으면 초반 방어력 확인 대상이다.",
+      "sector_rotation_view": "AI 반도체와 인터넷 플랫폼은 주말 변수와 연결되는 우선 섹터이고, 2차전지는 ETF 자금 이탈이 이어져 반등보다 수급 회복 확인이 먼저다.",
+      "weekend_to_monday_link": "주말 뉴스는 월요일 한국장 첫 30분에 반도체 거래대금, 외국인 KOSPI 순매수, 원/달러 환율 안정 여부로 검증해야 한다.",
+      "global_risk_view": "미국 물가 둔화는 위험선호에 우호적이지만, 지정학 보도는 공식 확인 전 단계이므로 정유·해운보다 환율과 유가 반응을 먼저 확인해야 한다.",
+      "monday_opening_checkpoints": [
+        "반도체 대형주 거래대금이 장 초반 시장 상위권을 유지하는지",
+        "외국인 KOSPI 순매수가 이어지는지",
+        "원/달러 환율과 미국 선물이 위험선호를 훼손하지 않는지"
+      ],
+      "risk_case": "월요일 초반 반도체 거래대금이 줄고 환율이 상승해 선택 장세가 약해지면 주말 호재성 뉴스는 지수 방향보다 단기 기대만 키운 재료로 낮아질 수 있다.",
+      "confidence": "medium"
+    },
+    "narrative_blocks": [
+      {
+        "block_id": "weekend_to_monday",
+        "role": "opening",
+        "title": "주말 변수의 월요일 연결",
+        "text": "이번 주말 뉴스는 미국 물가 부담 완화와 빅테크 기대가 위험선호를 지지했다는 점에서 출발하지만, 월요일 한국장 판단은 뉴스 제목보다 금요일에 남은 반도체 거래대금과 외국인 수급이 장 초반 이어지는지에 달려 있다."
+      },
+      {
+        "block_id": "global_risk_balance",
+        "role": "analysis",
+        "title": "글로벌 리스크 균형",
+        "text": "지정학 보도는 공식 확인 전 단계이므로 정유·해운 테마를 앞세우기보다 환율, 유가, 미국 선물의 동시 반응을 확인해야 한다. 이 셋이 안정적이면 AI 반도체와 인터넷 플랫폼의 선택 장세가 우선이다."
+      }
+    ],
+    "analysis_flags": {
+      "template_like_output": false,
+      "has_liquidity_quality_view": true,
+      "has_program_trade_view": true,
+      "has_monday_opening_checkpoints": true
+    }
+  },
+  "analysis_input": {
+    "market_context": {
+      "weekend_to_monday_link": "미국 물가 둔화와 빅테크 기대를 월요일 한국장 반도체 수급 확인으로 연결",
+      "global_risk_view": "지정학 보도는 환율·유가·미국 선물 반응으로 검증",
+      "monday_opening_checkpoints": [
+        "반도체 대형주 거래대금",
+        "외국인 KOSPI 순매수",
+        "원/달러 환율과 미국 선물"
+      ]
+    },
+    "liquidity_context": {
+      "foreign_flow_view": "금요일 외국인은 KOSPI 대형주에 집중됐고 KOSDAQ은 순매도였다.",
+      "institution_flow_view": "기관은 KOSPI에서 순매수로 동행했다.",
+      "program_trade_view": "프로그램 순매수는 금요일 지수 하단 방어 역할을 했다.",
+      "etf_flow_view": "AI 반도체 ETF 유입과 2차전지 ETF 유출이 갈렸다."
+    },
+    "risk_context": {
+      "global_risks": [
+        "지정학 보도는 공식 확인 전 단계라 월요일 환율과 유가 반응으로 확인한다."
+      ],
+      "source_risks": [
+        "중동 운송 리스크 보도는 공식 확인 전 단계다."
+      ]
+    }
+  },
+  "source_health": {
+    "krx_market_snapshot": "ok",
+    "krx_market_snapshot_source_tier": "S",
+    "investor_flow": "ok",
+    "investor_flow_source_tier": "A",
+    "program_trade": "ok",
+    "program_trade_source_tier": "A",
+    "etf_theme_flow": "ok",
+    "etf_theme_flow_source_tier": "A",
+    "news_events": "partial",
+    "news_events_source_tier": "B"
+  }
+}

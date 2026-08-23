@@ -1,0 +1,36 @@
+{
+  "schema_version": "subscriber_web_stage6_runtime_listener.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "PASS_IMMUTABLE_CLOUD_RUNTIME_LISTENER",
+  "image": "asia-northeast3-docker.pkg.dev/marketsignalnote-v2/market-briefing/subscriber:stage6-runtime-20260803-auth-fix",
+  "image_id": "sha256:fc457745e016fda617a958687c26d543d35cd1386209aa449541de65cbeccc5b",
+  "entrypoint": ["python", "-m", "market_briefing.subscriber_runtime"],
+  "roles": {
+    "smoke-web": {"port": 18080, "health_path": "/healthz", "status_code": 200, "body": "{\"status\":\"ok\"}"},
+    "smoke-core": {"port": 18081, "health_path": "/healthz", "status_code": 200, "body": "{\"status\":\"ok\"}"}
+  },
+  "cloud_roles": {
+    "web": "production composition with IAM ID-token Core client",
+    "core": "production composition with Firestore/GCS/Secret Manager/ADC adapters"
+  },
+  "verification": {
+    "docker_build_exit_code": 0,
+    "registry_push_exit_code": 0,
+    "listener_smoke_exit_code": 0,
+    "provider_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_email_payment_social_send_count": 0
+  },
+  "cloud_deployment": {
+    "project": "marketsignalnote-v2",
+    "region": "asia-northeast3",
+    "core_revision": "subscriber-core-00014-5hh",
+    "web_revision": "subscriber-web-00017-8gc",
+    "core_traffic_percent": 100,
+    "web_traffic_percent": 100,
+    "core_iam_private": true,
+    "web_all_users_invoker": false,
+    "same_immutable_digest": true
+  },
+  "scope": "local exact-image listener plus approved cloud immutable deployment; final custom-domain edge remains pending"
+}

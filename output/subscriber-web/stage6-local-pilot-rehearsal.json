@@ -1,0 +1,14 @@
+{
+  "schema_version": "subscriber_web_stage6_local_pilot_rehearsal.v1",
+  "status": "PASS_LOCAL_REHEARSAL",
+  "test_command": "python tests/subscriber_web_container_smoke.py",
+  "browser_tooling": "fallback_in_process_testclient",
+  "gcp_mutation_count": 0,
+  "external_publication_count": 0,
+  "telegram_api_call_count": 0,
+  "email_api_call_count": 0,
+  "payment_api_call_count": 0,
+  "real_subscriber_or_invite": false,
+  "public_rollout": false,
+  "scope_note": "This is a deterministic local rehearsal, not a production pilot."
+}

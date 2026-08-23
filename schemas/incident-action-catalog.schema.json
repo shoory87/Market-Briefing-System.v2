@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "incident-action-catalog.schema.json",
+  "title": "Incident Action Catalog",
+  "type": "object",
+  "required": ["schema_version", "locale", "actions"],
+  "properties": {
+    "schema_version": {"const": "incident_action_catalog.v1"},
+    "locale": {"const": "ko-KR"},
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "action_id",
+          "trigger_codes",
+          "severity",
+          "title_ko",
+          "cause_ko",
+          "impact_ko",
+          "operator_checks",
+          "recovery_steps",
+          "automation_policy",
+          "user_approval_required",
+          "forbidden_actions",
+          "applies_to"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{2,63}$"
+          },
+          "trigger_codes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["info", "warning", "error", "critical"]
+          },
+          "title_ko": {"type": "string", "minLength": 2, "maxLength": 80},
+          "cause_ko": {"type": "string", "minLength": 2, "maxLength": 300},
+          "impact_ko": {"type": "string", "minLength": 2, "maxLength": 300},
+          "operator_checks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 2, "maxLength": 200}
+          },
+          "recovery_steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 2, "maxLength": 200}
+          },
+          "automation_policy": {
+            "type": "string",
+            "enum": ["read_only", "dry_run_only", "operator_approval"]
+          },
+          "user_approval_required": {"type": "boolean"},
+          "forbidden_actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 2, "maxLength": 160}
+          },
+          "applies_to": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "all",
+                "morning_briefing",
+                "morning_intraday_briefing",
+                "afternoon_briefing",
+                "afternoon_intraday_briefing",
+                "closing_briefing",
+                "weekend_news_briefing",
+                "weekly_strategy_report",
+                "monthly_strategy_report",
+                "after_hours_briefing"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

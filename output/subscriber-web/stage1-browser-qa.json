@@ -1,0 +1,18 @@
+{
+  "schema_version": "subscriber_web_stage1_real_chromium_qa.v1",
+  "status": "PASS",
+  "browser": "Chromium 1234",
+  "scenario": "Dashboard-generated invite fragment to clean app navigation",
+  "final_url": "http://127.0.0.1:8765/app",
+  "token_in_final_url": false,
+  "exchange_request": {
+    "token_present": true,
+    "consent_present": true,
+    "same_origin": true,
+    "redirect_status": 303
+  },
+  "page_errors": 0,
+  "temporary_listener": "started_and_closed",
+  "external_operations": false,
+  "cloud_or_public_rollout": "DEFERRED"
+}

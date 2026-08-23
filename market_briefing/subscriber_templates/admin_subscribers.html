@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Subscriber invitations</title></head>
+<body><main><h1>Subscriber invitations</h1>
+{% if message %}<p role="status">{{ message }}</p>{% endif %}
+{% if invite %}<section aria-labelledby="invite-link"><h2 id="invite-link">One-time invite link</h2><p>This link is shown once. Copy and deliver it manually.</p><input id="invite-link-value" value="{{ invite.invite_link }}" readonly aria-label="One-time invite link"><button type="button" data-copy-target="invite-link-value">Copy invite link</button><p>Expires: {{ invite.expires_at.isoformat() }}</p></section>{% endif %}
+<form method="post" action="/subscribers/invites"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Subscriber label <input name="label" maxlength="200" required></label><label>Expiry (within 24 hours) <input name="expires_at" type="datetime-local" required></label><button type="submit">Create one-time invite</button></form>
+</main></body></html>

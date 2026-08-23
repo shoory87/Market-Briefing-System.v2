@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}브리핑 라이브러리 · MarketSignalNote{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">검증 발행물</p>
+    <h1>브리핑 라이브러리</h1>
+    <p class="page-subtitle">완료 manifest와 checksum을 통과한 관리자용 발행물입니다.</p>
+  </div>
+  <form class="date-form" method="get" action="/library">
+    <label for="library-date">조회일</label>
+    <div class="date-form-controls">
+      <input id="library-date" name="date_kst" type="date" value="{{ selected_date.isoformat() }}">
+      <button type="submit">조회</button>
+    </div>
+  </form>
+</header>
+
+{% if load_issues %}
+<section class="system-notice" role="status">
+  <strong>일부 발행물을 표시하지 않았습니다.</strong>
+  <span>{{ load_issues|length }}개의 항목을 안전하게 다시 확인해야 합니다.</span>
+</section>
+{% endif %}
+
+<section class="publication-library" aria-labelledby="publication-list-title">
+  <div class="section-heading">
+    <h2 id="publication-list-title">{{ selected_date.isoformat() }} 발행물</h2>
+    <span>{{ publications|length }}개</span>
+  </div>
+  {% if publications %}
+  <div class="publication-list">
+    {% for publication in publications %}
+    <a class="publication-row" href="/publications/{{ publication.identity.date_kst.isoformat() }}/{{ publication.identity.briefing_type }}/{{ publication.identity.namespace }}/{{ publication.identity.content_hash }}">
+      <div class="publication-title">
+        <span class="status-badge publication-status-{{ publication.status|lower }}">{{ publication_status_labels[publication.status] }}</span>
+        <div>
+          <h3>{{ publication.title }}</h3>
+          <p>{{ briefing_labels.get(publication.identity.briefing_type, publication.identity.briefing_type) }} · {{ publication.created_at.isoformat() }}</p>
+        </div>
+      </div>
+      <div class="publication-summary">
+        <p>{{ publication.summary }}</p>
+        <span>품질 {{ publication.safety.quality_score }} · 전문가 {{ publication.safety.professional_score }} · 검수 {{ publication.safety.analyst_score }}</span>
+      </div>
+      <div class="publication-formats" aria-label="사용 가능한 형식">
+        {% for asset in publication.assets %}
+          {% if asset.asset_id == 'report_html' %}<span>HTML</span>{% endif %}
+          {% if asset.asset_id == 'report_pdf' %}<span>PDF</span>{% endif %}
+        {% endfor %}
+        {% if publication.is_latest_verified %}<strong>최신 검증본</strong>{% endif %}
+        {% if release_enabled and publication.release_snapshot %}
+          {% if publication.release_snapshot.current %}
+          <span class="release-status release-status-{{ publication.release_snapshot.current.state.value|lower }}">Release · {{ release_state_labels[publication.release_snapshot.current.state] }}</span>
+          {% else %}
+          <span class="release-status">Release · 미요청</span>
+          {% endif %}
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>검증된 발행물이 없습니다.</h3>
+    <p>완료 manifest가 생성되면 이 목록에 표시됩니다.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

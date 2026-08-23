@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}YouTube 검토 패키지 · MarketSignalNote{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ publication_path }}">← 발행 상세</a>
+<header class="publication-detail-header">
+  <div>
+    <p class="eyebrow">검토 전용 · 영상 생성 및 외부 게시 없음</p>
+    <h1>YouTube 검토 패키지</h1>
+    <p class="page-subtitle">사실 잠금 스크립트와 장면 프롬프트를 관리자 검토용으로만 제공합니다.</p>
+  </div>
+  <span class="status-badge publication-status-qa_pass">검수 통과</span>
+</header>
+
+<section class="publication-actions-section" aria-labelledby="youtube-download-title">
+  <div class="section-heading"><h2 id="youtube-download-title">검토 파일 저장</h2></div>
+  <div class="publication-actions">
+    <a class="publication-action publication-action-primary" href="{{ publication_path }}/youtube/download/package">전체 ZIP 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/youtube/download/package-json">Package JSON 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/youtube/download/long-script">Long script 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/youtube/download/shorts-script">Shorts script 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/youtube/download/video-prompt">Video prompt 저장</a>
+  </div>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-candidates-title">
+  <div class="section-heading"><h2 id="youtube-candidates-title">제목과 썸네일 후보</h2></div>
+  <div class="youtube-candidate-grid">
+    <article>
+      <h3>제목 후보 3개</h3>
+      <ol>
+        {% for candidate in bundle.package.editorial.title_candidates %}
+        <li class="youtube-title-candidate">{{ candidate }}</li>
+        {% endfor %}
+      </ol>
+    </article>
+    <article>
+      <h3>썸네일 문구 {{ bundle.package.editorial.thumbnail_candidates|length }}개</h3>
+      <ol>
+        {% for candidate in bundle.package.editorial.thumbnail_candidates %}
+        <li class="youtube-thumbnail-candidate">{{ candidate }}</li>
+        {% endfor %}
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-duration-title">
+  <div class="section-heading"><h2 id="youtube-duration-title">재생 시간과 챕터</h2></div>
+  <dl class="youtube-duration-grid">
+    <div><dt>Long-form 예상</dt><dd>{{ bundle.package.editorial.long_script.estimated_seconds }}초</dd></div>
+    <div><dt>Shorts 예상</dt><dd>{{ bundle.package.editorial.shorts_script.estimated_seconds }}초</dd></div>
+  </dl>
+  <ol class="youtube-chapter-list">
+    {% for chapter in bundle.package.editorial.chapters %}
+    <li><time>{{ chapter.timecode }}</time><span>{{ chapter.title }}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-description-title">
+  <div class="section-heading"><h2 id="youtube-description-title">설명과 고정 댓글</h2></div>
+  <div class="youtube-copy-grid">
+    <article><h3>Description</h3><p>{{ bundle.package.editorial.description }}</p></article>
+    <article><h3>Pinned comment</h3><p>{{ bundle.package.editorial.pinned_comment }}</p></article>
+  </div>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-long-title">
+  <div class="section-heading"><h2 id="youtube-long-title">Long-form script</h2></div>
+  <pre class="youtube-review-text">{{ long_script }}</pre>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-shorts-title">
+  <div class="section-heading"><h2 id="youtube-shorts-title">Shorts script</h2></div>
+  <pre class="youtube-review-text">{{ shorts_script }}</pre>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-prompt-title">
+  <div class="section-heading"><h2 id="youtube-prompt-title">Video prompt</h2></div>
+  <pre class="youtube-review-text">{{ video_prompt }}</pre>
+</section>
+
+<section class="youtube-review-section" aria-labelledby="youtube-sources-title">
+  <div class="section-heading"><h2 id="youtube-sources-title">검증 출처</h2></div>
+  <ul class="youtube-source-list">
+    {% for source in bundle.package.editorial.source_labels %}<li>{{ source }}</li>{% endfor %}
+  </ul>
+  <p class="locked-notice">검토 전용 패키지입니다. 영상 생성, 업로드, 게시, 예약 기능은 제공하지 않습니다.</p>
+</section>
+{% endblock %}

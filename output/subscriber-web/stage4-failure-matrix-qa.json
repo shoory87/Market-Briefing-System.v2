@@ -1,0 +1,29 @@
+{
+  "schema_version": "subscriber_web_stage4_failure_matrix_qa.v1",
+  "status": "PASS_LOCAL_SCOPE",
+  "scope": "local production-shaped failure and state-preservation matrix",
+  "test_command": "python -m unittest tests.test_subscriber_failure_injection tests.test_subscriber_publication tests.test_publication_storage tests.test_publication_worker tests.test_dashboard_subscriber_routes tests.test_dashboard_publication_routes tests.test_dashboard_publication_audit tests.test_subscriber_failure_campaign -v",
+  "tests_passed": 60,
+  "tests_failed": 0,
+  "scenarios": [
+    "invite audit pending and terminal failure do not mint a second token",
+    "same-key concurrent invite requests create one secret",
+    "audit failures do not return protected bytes",
+    "network and external-call mutation counters remain zero",
+    "publication approval rejects contract, identity, checksum, prefix, and asset-read failures",
+    "publish, withdrawal, correction, idempotency, and current-pointer conflicts preserve release state",
+    "storage provider failures and generation conflicts are normalized without raw details",
+    "PDF generation failure never writes a completed manifest; retry accepts only identical partial HTML",
+    "CSRF, IAP actor, hash confirmation, and safe HTTP error boundaries fail closed",
+    "verified publication asset access rejects audit/IAP failures before returning bytes",
+    "local Core timeout, coordinator recreation withdrawal, and managed-HMAC outage campaign passes"
+  ],
+  "local_failure_campaign_evidence": "output/subscriber-web/stage4-local-failure-campaign-qa.json",
+  "external_mutation_count": 0,
+  "telegram_send_count": 0,
+  "email_send_count": 0,
+  "payment_call_count": 0,
+  "cloud_fire_store_gcs_process_restart_matrix": "DEFERRED",
+  "cloud_or_public_rollout": "DEFERRED",
+  "reason_for_deferred_boundary": "Real Firestore/GCS, process-restart, managed-HMAC, and distributed/cloud failure behavior require separately authorized credentials and production-shaped infrastructure."
+}

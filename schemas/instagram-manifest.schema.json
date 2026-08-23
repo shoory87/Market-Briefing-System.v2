@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketsignalnote.local/schemas/instagram-manifest.schema.json",
+  "title": "Instagram Manifest",
+  "type": "object",
+  "required": ["schema_version", "base_identity", "status", "immutable_prefix", "package_checksum", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "const": "instagram_manifest.v1"},
+    "base_identity": {"$ref": "publication-package.schema.json#/$defs/identity"},
+    "status": {"type": "string", "enum": ["QA_PASS", "NEEDS_REVIEW", "FAILED"]},
+    "immutable_prefix": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\\/$).+$"
+    },
+    "package_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "x-uniqueBy": ["asset_id"],
+      "items": {"$ref": "#/$defs/asset"}
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {"const": "QA_PASS"}
+    }
+  },
+  "then": {
+    "properties": {
+      "assets": {
+        "items": {
+          "properties": {
+            "generation_status": {"const": "GENERATED"},
+            "qa_status": {"const": "QA_PASS"}
+          }
+        }
+      }
+    }
+  },
+  "x-instagramPrefixMatchesIdentity": true,
+  "$defs": {
+    "assetShape": {
+      "type": "object",
+      "required": ["asset_id", "kind", "object_key", "mime_type", "checksum", "generation_status", "qa_status", "layout", "sequence", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$"},
+        "kind": {"type": "string", "enum": ["card_png", "caption", "hashtags", "alt_text", "package_zip", "package_json"]},
+        "object_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\\/$).+$"
+        },
+        "mime_type": {"type": "string", "minLength": 1, "maxLength": 120},
+        "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "generation_status": {"type": "string", "enum": ["GENERATED", "FAILED"]},
+        "qa_status": {"type": "string", "enum": ["QA_PASS", "NEEDS_REVIEW", "FAILED"]},
+        "layout": {"anyOf": [{"type": "string", "enum": ["4x5", "1x1", "9x16"]}, {"type": "null"}]},
+        "sequence": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 5}, {"type": "null"}]},
+        "width": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 10000}, {"type": "null"}]},
+        "height": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 10000}, {"type": "null"}]}
+      }
+    },
+    "asset": {
+      "oneOf": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/assetShape"},
+            {"properties": {"kind": {"const": "card_png"}, "layout": {"const": "4x5"}, "width": {"const": 1080}, "height": {"const": 1350}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/assetShape"},
+            {"properties": {"kind": {"const": "card_png"}, "layout": {"const": "1x1"}, "width": {"const": 1080}, "height": {"const": 1080}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/assetShape"},
+            {"properties": {"kind": {"const": "card_png"}, "layout": {"const": "9x16"}, "width": {"const": 1080}, "height": {"const": 1920}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/assetShape"},
+            {
+              "properties": {
+                "kind": {"enum": ["caption", "hashtags", "alt_text", "package_zip", "package_json"]},
+                "layout": {"const": null},
+                "sequence": {"const": null},
+                "width": {"const": null},
+                "height": {"const": null}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

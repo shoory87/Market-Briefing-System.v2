@@ -1,0 +1,36 @@
+{
+  "fixture_id": "weekend_news_briefing_skeleton_v1",
+  "fixture_purpose": "주말뉴스 브리핑 최소 입력 골격",
+  "as_of_kst": "2026-06-07 07:30",
+  "briefing_type": "weekend_news_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-07 07:40",
+    "data_cutoff_kst": "2026-06-07 07:30",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "weekend_news": [],
+    "global_market_context": {},
+    "geopolitics": {},
+    "macro_events": {},
+    "monday_opening_candidates": []
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [],
+    "confirmed_events": [],
+    "needs_confirmation": [],
+    "unsupported_items": []
+  },
+  "analysis_input": {
+    "market_context": {
+      "weekend_news_to_korea_link": "",
+      "global_risk_view": "",
+      "monday_opening_checkpoints": []
+    }
+  },
+  "source_health": {}
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketsignalnote.local/schemas/youtube-manifest.schema.json",
+  "title": "YouTube Manifest",
+  "type": "object",
+  "required": ["schema_version", "base_identity", "status", "immutable_prefix", "package_checksum", "assets"],
+  "additionalProperties": false,
+  "x-pydanticContract": "youtube_manifest.v1",
+  "properties": {
+    "schema_version": {"type": "string", "const": "youtube_manifest.v1"},
+    "base_identity": {"$ref": "publication-package.schema.json#/$defs/identity"},
+    "status": {"type": "string", "enum": ["QA_PASS", "NEEDS_REVIEW", "FAILED"]},
+    "immutable_prefix": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\\/$).+$"},
+    "package_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "assets": {"type": "array", "minItems": 5, "maxItems": 5, "x-uniqueBy": ["asset_id"], "items": {"$ref": "#/$defs/asset"}}
+  },
+  "if": {"properties": {"status": {"const": "QA_PASS"}}},
+  "then": {
+    "properties": {
+      "assets": {
+        "items": {
+          "properties": {
+            "generation_status": {"const": "GENERATED"},
+            "qa_status": {"const": "QA_PASS"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": ["asset_id", "kind", "object_key", "mime_type", "checksum", "generation_status", "qa_status"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {"type": "string", "enum": ["youtube-package-json", "long-script", "shorts-script", "video-prompt", "youtube-package-zip"]},
+        "kind": {"type": "string", "enum": ["package_json", "long_script", "shorts_script", "video_prompt", "package_zip"]},
+        "object_key": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\\/$).+$"},
+        "mime_type": {"type": "string", "minLength": 1, "maxLength": 120},
+        "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "generation_status": {"type": "string", "enum": ["GENERATED", "FAILED"]},
+        "qa_status": {"type": "string", "enum": ["QA_PASS", "NEEDS_REVIEW", "FAILED"]}
+      }
+    }
+  }
+}

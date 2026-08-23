@@ -1,0 +1,41 @@
+{
+  "schema_version": "subscriber_web_stage3_semantic_accessibility_qa.v1",
+  "status": "PASS_STRUCTURAL_AUDIT",
+  "artifact_pdf_sha256": "4843f614f6f2b0f2897f7f4d5de4a2e00e85c970d07dcfce530cc4df464c71a5",
+  "artifact_package_checksum": "6f7b51bdfbce6f84e7c4ba468feee78abaa9cbccdd980dcd069cf765e4396b73",
+  "pdf_structure": {
+    "header": "%PDF-1.4",
+    "struct_tree_root_count": 2,
+    "mark_info_count": 2,
+    "marked_true_count": 1,
+    "parent_tree_count": 3,
+    "lang_count": 2,
+    "title_count": 1,
+    "tagged": true,
+    "pages": 3,
+    "page_size": "A4"
+  },
+  "html_semantics": {
+    "lang": "ko",
+    "title_count": 1,
+    "main_count": 1,
+    "header_count": 1,
+    "footer_count": 1,
+    "article_count": 1,
+    "section_count": 7,
+    "heading_count": 10,
+    "image_count": 0,
+    "images_missing_alt": 0
+  },
+  "render_smoke": {
+    "tool": "pdftoppm",
+    "pages_rendered": 3,
+    "render_directory": "output/subscriber-web/stage3-tagged-pdf-render"
+  },
+  "limitations": [
+    "Raw-marker audit does not replace a full PDF/UA conformance checker.",
+    "No image exists in this approved fixture, so image-alt semantics are vacuously satisfied.",
+    "Credentialed cloud/public rollout remains outside this local audit."
+  ],
+  "cloud_or_public_rollout": "DEFERRED"
+}

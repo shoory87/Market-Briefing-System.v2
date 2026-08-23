@@ -1,0 +1,50 @@
+name: 브리핑 스펙
+description: 브리핑 유형별 목적, 입력, 출력, 필수 해석 기준을 정의한다.
+title: "[Briefing Spec] "
+labels:
+  - briefing
+body:
+  - type: dropdown
+    id: briefing_type
+    attributes:
+      label: 브리핑 유형
+      options:
+        - 오전
+        - 오전장중
+        - 오후
+        - 오후장중
+        - 장마감
+        - 주말뉴스
+        - 시간외
+        - 주간 전략 리포트
+        - 월간 전략 리포트
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 목적
+      description: 구독자가 이 브리핑에서 얻어야 하는 판단을 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: 필수 입력
+      description: 필요한 데이터와 출처를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 출력 기준
+      description: Telegram/PDF/Web 형식과 max_parts를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: 품질 기준
+      description: analyst_take, narrative_blocks, Quality Gate 기준을 적는다.
+    validations:
+      required: true

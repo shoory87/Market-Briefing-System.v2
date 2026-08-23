@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/analyst-memo.schema.json",
+  "title": "Analyst Memo",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of_kst",
+    "briefing_type",
+    "facts_locked",
+    "market_read",
+    "liquidity_read",
+    "event_cluster_read",
+    "scenario_notes",
+    "risk_notes",
+    "final_writer_instructions",
+    "evidence_constraints"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_kst": {
+      "type": "string",
+      "minLength": 1
+    },
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facts_locked": {
+      "type": "boolean"
+    },
+    "market_read": {
+      "type": "string",
+      "minLength": 1
+    },
+    "liquidity_read": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_cluster_read": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "final_writer_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "referenced_cluster_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "referenced_judgment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

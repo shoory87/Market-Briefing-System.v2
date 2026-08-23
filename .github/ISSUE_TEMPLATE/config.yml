@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 보안 이슈
+    url: https://github.com/
+    about: 민감 정보가 포함된 보안 이슈는 공개 Issue에 올리지 않는다. SECURITY.md를 먼저 확인한다.

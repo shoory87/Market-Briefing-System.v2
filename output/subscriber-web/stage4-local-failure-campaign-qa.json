@@ -1,0 +1,23 @@
+{
+  "schema_version": "subscriber_web_stage4_local_failure_campaign_qa.v1",
+  "status": "PASS_LOCAL_FAILURE_CAMPAIGN",
+  "scope": "local production-shaped seams only; no provider or external mutation",
+  "test_command": "python -m unittest tests.test_subscriber_failure_campaign -v",
+  "tests_passed": 3,
+  "scenarios": [
+    "Core transport timeout becomes a generic Web failure without timeout detail",
+    "Withdrawal state survives coordinator recreation with shared storage",
+    "Managed HMAC key outage fails closed without echoing the presented token"
+  ],
+  "boundaries": {
+    "real_process_restart": "DEFERRED",
+    "real_firestore_gcs_audit_hmac_provider": "DEFERRED",
+    "cloud_armor_and_distributed_edge": "DEFERRED",
+    "unrelated_system_counters": "ZERO_LOCAL"
+  },
+  "execution": {
+    "provider_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_email_payment_social_send_count": 0
+  }
+}

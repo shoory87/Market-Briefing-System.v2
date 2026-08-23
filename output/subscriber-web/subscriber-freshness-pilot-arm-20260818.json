@@ -1,0 +1,54 @@
+{
+  "schema_version": "subscriber_freshness_pilot_arm.v1",
+  "date_kst": "2026-08-18",
+  "status": "ARMED_WAITING_FOR_0805_KST_WINDOW",
+  "scope": {
+    "project": "marketsignalnote-v2",
+    "region": "asia-northeast3",
+    "scheduler_count_added": 1,
+    "core_invoker_bindings_added": 1,
+    "core_runner_env_values_added": 3,
+    "gcs_prefix_condition_bindings_added": 1,
+    "dedicated_scheduler_service_account_created": true
+  },
+  "observed_post_arm": {
+    "scheduler_total": 10,
+    "legacy_scheduler_count": 9,
+    "pilot_scheduler_enabled": true,
+    "pilot_scheduler_contract": true,
+    "core_runner_env_contract": true,
+    "core_scheduler_invoker_count": 1,
+    "prefix_binding_count": 1,
+    "core_image_changed": false,
+    "pubsub_topic_count": 1,
+    "pubsub_subscription_count": 1,
+    "pubsub_mutation": false,
+    "telegram_or_external_api_call_performed": false,
+    "external_delivery_enabled": false
+  },
+  "execution_contract": {
+    "schedule": "5 8 * * 1-5",
+    "time_zone": "Asia/Seoul",
+    "attempt_deadline_seconds": 180,
+    "max_retry_attempts": 3,
+    "schedule_key": "both",
+    "idempotency_key_recorded": false,
+    "idempotency_key_digest_only": true
+  },
+  "safety_automation": {
+    "verification_task": "SubscriberFreshnessPilot-20260818-0810-Verify",
+    "verification_task_state": "Ready",
+    "rollback_task": "SubscriberFreshnessPilot-20260818-1800-Rollback",
+    "rollback_task_state": "Ready",
+    "rollback_owner": "슈리",
+    "expires_at": "2026-08-18 18:00 KST",
+    "service_account_deletion": "out_of_scope"
+  },
+  "prohibitions_retained": [
+    "Pub/Sub creation or publish",
+    "Telegram or other external delivery",
+    "Secret or image change",
+    "DNS, SSL, URL-map, Cloud Armor, or custom-domain change",
+    "legacy Scheduler or Admin Alert mutation"
+  ]
+}

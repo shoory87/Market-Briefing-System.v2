@@ -1,0 +1,102 @@
+{
+  "channel_assets": [
+    {
+      "asset_id": "report_html",
+      "channel": "html",
+      "checksum": "f4f69f7582e203e21b138f96690deae73b4b88a803769020086564739e2feac6",
+      "format": "html",
+      "generation_status": "GENERATED",
+      "height": null,
+      "mime_type": "text/html; charset=utf-8",
+      "object_key": "publications/2026-08-03/weekly_strategy_report/market-briefing-weekly-strategy-report-abc12/6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa/report.html",
+      "page_count": null,
+      "qa_status": "QA_PASS",
+      "width": null
+    },
+    {
+      "asset_id": "report_pdf",
+      "channel": "pdf",
+      "checksum": "cdd02f8cfdca505b9b300a0842e7db3149fec633fb6feb05285958bd645a635c",
+      "format": "pdf",
+      "generation_status": "GENERATED",
+      "height": null,
+      "mime_type": "application/pdf",
+      "object_key": "publications/2026-08-03/weekly_strategy_report/market-briefing-weekly-strategy-report-abc12/6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa/report.pdf",
+      "page_count": null,
+      "qa_status": "QA_PASS",
+      "width": null
+    }
+  ],
+  "editorial": {
+    "base_case": "수급이 유지되면 선별 흐름이 이어질 수 있습니다.",
+    "checkpoints": [
+      "외국인 현물 순매수",
+      "프로그램 매매 방향"
+    ],
+    "core_judgment": "외국인 현물 수급의 지속성이 핵심입니다.",
+    "disclosure": "이 자료는 투자 판단을 위한 정보이며 투자 권유가 아닙니다.",
+    "liquidity_quality": "거래대금은 대형주에 집중됐습니다.",
+    "market_character": "대형주 수급 확인 장세",
+    "risk_case": "프로그램 매도가 확대되면 흐름이 약해질 수 있습니다.",
+    "sections": [
+      {
+        "analyst_comment": "뉴스보다 수급을 우선합니다.",
+        "data_refs": [
+          "market_snapshot"
+        ],
+        "lines": [
+          "대형주 중심의 선별 장세입니다."
+        ],
+        "section_id": "market_structure",
+        "title": "시장 구조"
+      },
+      {
+        "analyst_comment": "수급의 폭을 함께 봅니다.",
+        "data_refs": [
+          "foreign_flow"
+        ],
+        "lines": [
+          "외국인 수급의 지속성을 확인합니다."
+        ],
+        "section_id": "liquidity",
+        "title": "수급과 거래대금"
+      }
+    ],
+    "sources": [
+      {
+        "label": "KRX 공식 데이터",
+        "source_tier": "S",
+        "title": "KRX 공식 데이터",
+        "url": "https://data.krx.co.kr/example",
+        "verification_status": "confirmed"
+      }
+    ],
+    "summary": "수급과 거래대금의 지속성을 확인할 구간입니다.",
+    "title": "주간 전략 리포트"
+  },
+  "identity": {
+    "briefing_type": "weekly_strategy_report",
+    "content_hash": "6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa",
+    "created_at": "2026-08-03T20:05:00+09:00",
+    "date_kst": "2026-08-03",
+    "namespace": "market-briefing-weekly-strategy-report-abc12",
+    "package_version": "publication-renderer.v1",
+    "schema_version": "publication_package.v1",
+    "source_artifact_hashes": {
+      "analyst_review.json": "563550a1bc160737e2af3144b6a2cc7e79d75314a3d131a0ed03a531d3f7851d",
+      "durable_output_manifest.json": "6ec128f71ee94b5331d95f97d006a94015d0bd0a7b9b360e1495f496d8da2091",
+      "final_briefing.json": "01021b4b08b6f299cabb456e799dfac831dc7f58ac31a77317cba78a850f4682",
+      "quality_review.json": "56ee60b17284f0e158b7a7d647d0f1c13952cbd708bd7327f8cf158d44e43306",
+      "scheduled_job_run_manifest.json": "bee6edd885496937a7058ff5b7e1db19353c24775d617b04a160b3056a2fbef8",
+      "structured_briefing.json": "e92794d446977b9ff4d848ac2c5bf80d6c4d9d8263f0f70c8e0192645e735977"
+    }
+  },
+  "safety": {
+    "analyst_score": 92,
+    "facts_locked": true,
+    "professional_score": 97,
+    "publish_eligible": true,
+    "quality_score": 97,
+    "unresolved_blocks": []
+  }
+}

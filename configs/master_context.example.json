@@ -1,0 +1,76 @@
+{
+  "schema_version": "master_context.v1",
+  "language": "ko-KR",
+  "timezone": "Asia/Seoul",
+  "project_principles": [
+    "JSON is an internal structure, not the final subscriber briefing.",
+    "Subscriber-facing copy must read like professional analyst commentary.",
+    "Liquidity, turnover, ETF flow, and program trading come before news summary.",
+    "Event clustering is more important than scoring individual news items.",
+    "Analyst memo must be created before final writing."
+  ],
+  "source_policy": {
+    "official_first": true,
+    "preferred_sources": [
+      "DART",
+      "KRX",
+      "SEC",
+      "company_ir",
+      "central_bank",
+      "government",
+      "official_rss"
+    ],
+    "unconfirmed_handling": "Preserve confirmation state internally; rewrite subscriber copy as analyst limitations and watchpoints."
+  },
+  "analyst_style": {
+    "tone": "professional_market_commentary",
+    "density": "high_signal_low_noise",
+    "avoid_template_like_phrases": true,
+    "first_screen_rule": "Show market character and core judgment in the first 10 lines."
+  },
+  "forbidden_outputs": [
+    "buy_or_sell_recommendation",
+    "price_target",
+    "stop_loss",
+    "unsupported_number",
+    "unverified_assertion",
+    "raw_needs_confirmation_label",
+    "raw_data_gap_label"
+  ],
+  "final_writer_rules": {
+    "facts_locked": true,
+    "numbers_from_evidence_only": true,
+    "require_analyst_memo": true,
+    "require_event_clusters": true,
+    "telegram_parts_source": "final_briefing.parts"
+  },
+  "briefing_profiles": {
+    "morning_briefing": {
+      "final_prompt_focus": "전일 장마감 후 변화와 한국장 출발 방향"
+    },
+    "morning_intraday_briefing": {
+      "final_prompt_focus": "장 초반 실제 수급·거래대금·프로그램 매매"
+    },
+    "afternoon_briefing": {
+      "final_prompt_focus": "오전 시나리오 검증과 장마감 전 확인 조건"
+    },
+    "afternoon_intraday_briefing": {
+      "final_prompt_focus": "장마감 전 수급 지속성과 변곡 가능성"
+    },
+    "closing_briefing": {
+      "final_prompt_focus": "오늘 시장 구조와 다음 거래일 체크포인트"
+    },
+    "weekend_news_briefing": {
+      "final_prompt_focus": "주말 사건을 월요일 장전 관점으로 압축"
+    },
+    "weekly_strategy_report": {
+      "final_prompt_focus": "주간 구조와 다음 주 지속 가능 흐름"
+    },
+    "monthly_strategy_report": {
+      "final_prompt_focus": "월간 구조와 다음 달 우선순위 재정렬"
+    },
+    "after_hours_briefing": {
+      "final_prompt_focus": "정규장 이후 변화가 내일 전략을 바꿀 정도인지 판단"
+    }
+  }
+}

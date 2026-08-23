@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+.git
+.github
+outputs
+logs
+build
+dist
+.cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.secret
+*.key
+*service-account*.json
+*oauth_credentials*.json
+필수 키.txt
+GCP프로젝트.txt

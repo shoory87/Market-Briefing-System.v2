@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/final-briefing.schema.json",
+  "title": "Final Briefing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of_kst",
+    "briefing_type",
+    "title",
+    "prompt_profile",
+    "facts_locked",
+    "max_parts",
+    "parts",
+    "source_refs",
+    "derived_from"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_kst": {
+      "type": "string",
+      "minLength": 1
+    },
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facts_locked": {
+      "type": "boolean"
+    },
+    "max_parts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "derived_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "master_context",
+        "evidence_pack",
+        "event_clusters",
+        "analysis_output",
+        "structured_briefing",
+        "analyst_memo"
+      ],
+      "properties": {
+        "master_context": {
+          "type": "string"
+        },
+        "evidence_pack": {
+          "type": "string"
+        },
+        "event_clusters": {
+          "type": "string"
+        },
+        "analysis_output": {
+          "type": "string"
+        },
+        "structured_briefing": {
+          "type": "string"
+        },
+        "analyst_memo": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

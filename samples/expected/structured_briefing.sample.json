@@ -1,0 +1,177 @@
+{
+  "briefing_type": "morning_intraday_briefing",
+  "title": "오전장중 브리핑 2026-06-03",
+  "datetime_kst": "2026-06-03 10:40",
+  "purpose": "장 초반 실제 수급과 거래대금으로 오전 시나리오의 유효성을 점검한다.",
+  "reader_question": "오전장에서는 실제 돈이 어디로 들어가고 있나?",
+  "one_line": "지수 상승률보다 반도체 대형주에 붙은 외국인 수급과 프로그램 순매수가 오전 흐름의 핵심이다.",
+  "market_character": "반도체 대형주 중심 수급 확인 장세",
+  "delivery_policy": {
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "conditional_trigger": null,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "analyst_take": {
+    "market_character": "반도체 대형주 중심 수급 확인 장세",
+    "core_judgment": "지수 상승률보다 반도체 대형주에 붙은 외국인 수급과 프로그램 순매수가 오전 흐름의 핵심이다.",
+    "liquidity_quality": "거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.",
+    "sector_rotation_view": "AI 반도체와 전력 인프라에는 자금이 남아 있고 2차전지는 상대적으로 힘이 약하다.",
+    "program_trade_view": "프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.",
+    "next_1h_checkpoints": [
+      "반도체 대형주의 거래대금 유지 여부",
+      "외국인과 기관의 동반 순매수 지속 여부",
+      "프로그램 순매수가 11시 이후에도 유지되는지"
+    ],
+    "risk_case": "프로그램 매수가 약해지고 거래대금이 대형주에만 갇히면 장중 탄력은 둔화될 수 있다.",
+    "confidence": "medium"
+  },
+  "narrative_blocks": [
+    {
+      "block_id": "opening_view",
+      "role": "opening",
+      "title": "장중 판단",
+      "text": "오전장은 뉴스보다 실제 돈이 어디에 붙는지가 더 중요하다. 현재는 반도체 대형주 중심으로 거래대금과 외국인 수급이 동시에 확인되는 흐름이다."
+    },
+    {
+      "block_id": "liquidity_quality",
+      "role": "analysis",
+      "title": "수급의 질",
+      "text": "외국인 수급이 KOSPI 반도체에 집중되고 기관도 일부 동행하고 있어 수급의 질은 나쁘지 않다. 다만 확산이 전력 인프라 일부에 그치면 오후로 갈수록 주도력은 선별적으로 남을 가능성이 크다."
+    }
+  ],
+  "summary_bullets": [
+    "지수 상승률보다 반도체 대형주에 붙은 외국인 수급과 프로그램 순매수가 오전 흐름의 핵심이다.",
+    "거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.",
+    "프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.",
+    "AI 반도체와 전력 인프라에는 자금이 남아 있고 2차전지는 상대적으로 힘이 약하다."
+  ],
+  "sections": [
+    {
+      "section_id": "liquidity_check",
+      "title": "수급 현황",
+      "importance": 92,
+      "lines": [
+        "외국인은 KOSPI에서 1850억원 순매수, KOSDAQ에서 280억원 순매도다.",
+        "기관은 KOSPI에서 920억원 순매수다."
+      ],
+      "analyst_comment": "거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.",
+      "data_refs": [
+        "foreign_flow",
+        "institution_flow"
+      ]
+    },
+    {
+      "section_id": "program_trade",
+      "title": "프로그램 매매",
+      "importance": 88,
+      "lines": [
+        "KOSPI 프로그램 매매는 1280억원 순매수 방향이다."
+      ],
+      "analyst_comment": "프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.",
+      "data_refs": [
+        "program_trade"
+      ]
+    }
+  ],
+  "source_refs": [
+    {
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "unrated",
+      "verification_status": "confirmed",
+      "title": "오전장중 입력 근거",
+      "published_at": "2026-06-03 10:30",
+      "retrieved_at": "2026-06-03 10:30",
+      "notes": "Evidence Pack에서 생성한 출처 참조"
+    }
+  ],
+  "judgment_refs": [
+    {
+      "judgment_id": "market_character",
+      "path": "analyst_take.market_character",
+      "statement": "반도체 대형주 중심 수급 확인 장세",
+      "source_refs": [
+        "fixtures/intraday_sample_input.json"
+      ],
+      "data_refs": [
+        "raw_data.market_snapshot.total_trading_value_krw",
+        "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+        "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw",
+        "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+      ],
+      "rationale": "시장 성격은 거래대금, 외국인·기관 수급, 프로그램 매매의 방향을 함께 묶어 판단한다."
+    },
+    {
+      "judgment_id": "liquidity_quality",
+      "path": "analyst_take.liquidity_quality",
+      "statement": "거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.",
+      "source_refs": [
+        "fixtures/intraday_sample_input.json"
+      ],
+      "data_refs": [
+        "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+        "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw",
+        "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+      ],
+      "rationale": "수급의 질은 투자자별 순매수 동행 여부와 거래대금 집중도를 함께 본다."
+    },
+    {
+      "judgment_id": "program_trade_view",
+      "path": "analyst_take.program_trade_view",
+      "statement": "프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.",
+      "source_refs": [
+        "fixtures/intraday_sample_input.json"
+      ],
+      "data_refs": [
+        "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+      ],
+      "rationale": "프로그램 매매는 장중 지수 하단과 변곡 가능성 판단의 핵심 근거다."
+    },
+    {
+      "judgment_id": "risk_case",
+      "path": "analyst_take.risk_case",
+      "statement": "프로그램 매수가 약해지고 거래대금이 대형주에만 갇히면 장중 탄력은 둔화될 수 있다.",
+      "source_refs": [
+        "fixtures/intraday_sample_input.json"
+      ],
+      "data_refs": [
+        "raw_data.market_snapshot.total_trading_value_krw",
+        "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+        "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw",
+        "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+      ],
+      "rationale": "리스크는 기존 판단을 약화시킬 수 있는 수급·거래대금 조건으로 제시한다."
+    }
+  ],
+  "risk_notes": [
+    "프로그램 매수가 약해지고 거래대금이 대형주에만 갇히면 장중 탄력은 둔화될 수 있다.",
+    "공식 확인 전 단계의 재료는 후속 공시와 거래대금 반응을 함께 보며 해석한다."
+  ],
+  "quality_flags": {
+    "has_html_tags": false,
+    "has_buy_sell_recommendation": false,
+    "has_unsupported_numbers": false,
+    "has_unverified_assertion": false,
+    "template_like_output": false,
+    "needs_human_review": false,
+    "has_raw_data_gap_label": false,
+    "has_raw_needs_confirmation_label": false
+  },
+  "style_directives": {
+    "tone": "professional_market_commentary",
+    "avoid_template_like_phrases": true,
+    "telegram_density": "high_signal_low_noise",
+    "allow_analyst_metaphor": true
+  },
+  "telegram": {
+    "max_parts": 2,
+    "target_parts": 1,
+    "parts": [
+      "[오전장중] 현재 시장은 반도체 대형주 중심 수급 확인 장세입니다.\n\n오전장은 뉴스보다 실제 돈이 어디에 붙는지가 더 중요하다. 현재는 반도체 대형주 중심으로 거래대금과 외국인 수급이 동시에 확인되는 흐름이다. 거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.\n\n프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.\n\n체크포인트는 반도체 대형주의 거래대금 유지 여부, 외국인과 기관의 동반 순매수 지속 여부, 프로그램 순매수가 11시 이후에도 유지되는지입니다.\n\n프로그램 매수가 약해지고 거래대금이 대형주에만 갇히면 장중 탄력은 둔화될 수 있다."
+    ]
+  },
+  "pdf": {
+    "enabled": false,
+    "sections": []
+  }
+}

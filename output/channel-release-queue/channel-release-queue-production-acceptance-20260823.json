@@ -1,0 +1,41 @@
+{
+  "schema_version": "channel_release_queue_production_acceptance.v1",
+  "date_kst": "2026-08-23",
+  "project": "marketsignalnote-v2",
+  "region": "asia-northeast3",
+  "publication": {
+    "date_kst": "2026-08-03",
+    "briefing_type": "weekly_strategy_report",
+    "asset_count": 2,
+    "asset_checksums_unchanged": true
+  },
+  "browser_flow": {
+    "iap_authenticated": true,
+    "release_states": [
+      "NEEDS_REVIEW",
+      "APPROVED",
+      "REVIEW_RESET"
+    ],
+    "final_state": "REVIEW_RESET",
+    "external_publish_action_submitted": false
+  },
+  "gcs_records": {
+    "release_record_count": 3,
+    "release_checksum_count": 1,
+    "audit_record_count": 3,
+    "audit_transitions": [
+      "REQUEST_REVIEW",
+      "APPROVE",
+      "RESET"
+    ],
+    "audit_status": "accepted",
+    "audit_recovery_record_count": 0
+  },
+  "side_effect_boundaries": {
+    "telegram_or_external_channel_publish": false,
+    "scheduler_count_before": 9,
+    "scheduler_count_after": 9,
+    "goal_related_pubsub_topic_count": 0,
+    "secret_value_read_or_output": false
+  }
+}

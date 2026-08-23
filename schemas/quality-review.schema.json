@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/quality-review.schema.json",
+  "title": "Quality Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "briefing_type",
+    "schedule_type",
+    "quality_score",
+    "professional_quality",
+    "status",
+    "delivery_decision",
+    "block_issues",
+    "warn_issues",
+    "quality_flags",
+    "repair_actions",
+    "needs_human_review",
+    "review_summary"
+  ],
+  "properties": {
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schedule_type": {
+      "type": "string",
+      "enum": [
+        "regular",
+        "non_regular"
+      ]
+    },
+    "quality_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "professional_quality": {
+      "$ref": "#/$defs/professional_quality"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "auto_send_possible",
+        "send_with_review_recommended",
+        "review_needed",
+        "blocked"
+      ]
+    },
+    "delivery_decision": {
+      "type": "string",
+      "enum": [
+        "send",
+        "repair_then_send",
+        "hold",
+        "do_not_send"
+      ]
+    },
+    "block_issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "warn_issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "quality_flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "repair_actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repair_action"
+      }
+    },
+    "needs_human_review": {
+      "type": "boolean"
+    },
+    "review_summary": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "severity"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "block",
+            "warn"
+          ]
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    },
+    "repair_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "reason"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "professional_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rubric_version",
+        "threshold",
+        "score",
+        "passed",
+        "dimensions",
+        "issue_codes",
+        "rewrite_targets",
+        "evidence_trace",
+        "reviewer_contract"
+      ],
+      "properties": {
+        "rubric_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/professional_dimension"
+          }
+        },
+        "issue_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rewrite_targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rewrite_target"
+          }
+        },
+        "evidence_trace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_trace"
+          }
+        },
+        "reviewer_contract": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "professional_dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label",
+        "max_points",
+        "score",
+        "rationale"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue_code": {
+          "type": "string"
+        }
+      }
+    },
+    "rewrite_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_code",
+        "fields",
+        "instruction",
+        "facts_locked"
+      ],
+      "properties": {
+        "issue_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts_locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence_trace": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "judgment_id",
+        "path",
+        "statement"
+      ],
+      "properties": {
+        "judgment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

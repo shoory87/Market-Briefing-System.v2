@@ -1,0 +1,166 @@
+{
+  "schema_version": "model_routing.v1",
+  "default_runtime": {
+    "max_retries": 1,
+    "timeout_seconds": 60,
+    "cross_review_enabled": true
+  },
+  "providers": {
+    "github_models_gpt": {
+      "token_env": "GITHUB_MODELS_TOKEN",
+      "model_envs": {
+        "strategist": "MODEL_GPT_STRATEGIST",
+        "mini": "MODEL_GPT_MINI"
+      }
+    },
+    "gemini": {
+      "api_key_env": "GEMINI_API_KEY",
+      "model_envs": {
+        "flash": "MODEL_GEMINI_FLASH",
+        "lite": "MODEL_GEMINI_LITE"
+      }
+    }
+  },
+  "routes": {
+    "morning_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "morning_intraday_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "afternoon_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "afternoon_intraday_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "closing_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "weekend_news_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "weekly_strategy_report": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "monthly_strategy_report": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "after_hours_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    },
+    "urgent_news_briefing": {
+      "primary": {
+        "provider": "gemini",
+        "model_alias": "flash"
+      },
+      "fallback": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      },
+      "review": {
+        "provider": "gemini",
+        "model_alias": "lite"
+      }
+    }
+  }
+}

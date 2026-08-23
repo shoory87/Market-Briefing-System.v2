@@ -1,0 +1,37 @@
+{
+  "briefing_type": "morning_intraday_briefing",
+  "analyst_take": {
+    "market_character": "반도체 대형주 중심 수급 확인 장세",
+    "core_judgment": "지수 상승률보다 반도체 대형주에 붙은 외국인 수급과 프로그램 순매수가 오전 흐름의 핵심이다.",
+    "liquidity_quality": "거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.",
+    "sector_rotation_view": "AI 반도체와 전력 인프라에는 자금이 남아 있고 2차전지는 상대적으로 힘이 약하다.",
+    "program_trade_view": "프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.",
+    "next_1h_checkpoints": [
+      "반도체 대형주의 거래대금 유지 여부",
+      "외국인과 기관의 동반 순매수 지속 여부",
+      "프로그램 순매수가 11시 이후에도 유지되는지"
+    ],
+    "risk_case": "프로그램 매수가 약해지고 거래대금이 대형주에만 갇히면 장중 탄력은 둔화될 수 있다.",
+    "confidence": "medium"
+  },
+  "narrative_blocks": [
+    {
+      "block_id": "opening_view",
+      "role": "opening",
+      "title": "장중 판단",
+      "text": "오전장은 뉴스보다 실제 돈이 어디에 붙는지가 더 중요하다. 현재는 반도체 대형주 중심으로 거래대금과 외국인 수급이 동시에 확인되는 흐름이다."
+    },
+    {
+      "block_id": "liquidity_quality",
+      "role": "analysis",
+      "title": "수급의 질",
+      "text": "외국인 수급이 KOSPI 반도체에 집중되고 기관도 일부 동행하고 있어 수급의 질은 나쁘지 않다. 다만 확산이 전력 인프라 일부에 그치면 오후로 갈수록 주도력은 선별적으로 남을 가능성이 크다."
+    }
+  ],
+  "analysis_flags": {
+    "template_like_output": false,
+    "has_liquidity_quality_view": true,
+    "has_program_trade_view": true
+  }
+}
+

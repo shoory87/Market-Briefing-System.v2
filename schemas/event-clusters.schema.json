@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/event-clusters.schema.json",
+  "title": "Event Clusters",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of_kst",
+    "briefing_type",
+    "clusters",
+    "dedupe_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_kst": {
+      "type": "string",
+      "minLength": 1
+    },
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cluster"
+      }
+    },
+    "dedupe_summary": {
+      "$ref": "#/$defs/dedupe_summary"
+    }
+  },
+  "$defs": {
+    "cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cluster_id",
+        "cluster_title",
+        "event_ids",
+        "verification_status",
+        "investment_impact_score",
+        "impact_rationale",
+        "source_refs",
+        "data_refs"
+      ],
+      "properties": {
+        "cluster_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cluster_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dominant_theme": {
+          "type": "string"
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "needs_confirmation",
+            "mixed",
+            "unsupported"
+          ]
+        },
+        "investment_impact_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "impact_rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dedupe_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_event_count",
+        "cluster_count",
+        "duplicates_removed"
+      ],
+      "properties": {
+        "input_event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cluster_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicates_removed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

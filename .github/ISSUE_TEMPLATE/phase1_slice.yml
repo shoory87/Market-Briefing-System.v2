@@ -1,0 +1,89 @@
+name: Phase 1 작은 개발 Slice
+description: Phase 1 장중 MVP를 작은 PR 단위로 개발하기 위한 Issue다.
+title: "[Phase 1 Slice] "
+labels:
+  - phase-1
+  - slice
+body:
+  - type: dropdown
+    id: slice_type
+    attributes:
+      label: Slice 유형
+      options:
+        - CLI 골격
+        - 설정 로딩
+        - Fixture 로딩
+        - Schema 검증
+        - Evidence Pack
+        - Quality Gate
+        - Telegram Preview
+        - LLM 라우팅
+        - Eval 리포트
+        - 문서/테스트 보강
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: 이 slice가 해결하는 문제를 한 문장으로 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: appetite
+    attributes:
+      label: Appetite
+      description: 이번 Issue에서 허용할 최대 작업 범위를 적는다.
+      value: "작은 PR 1개로 리뷰 가능한 범위"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 포함 범위
+      description: 이번 PR에 포함할 파일, 기능, 테스트를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: 제외 범위
+      description: 이번 PR에서 하지 않을 것을 명확히 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: contracts
+    attributes:
+      label: 관련 계약 문서
+      description: 확인해야 하는 문서와 schema를 적는다.
+      value: |
+        - docs/PHASE1_DEVELOPMENT_START.md
+        - docs/MVP_VERTICAL_SLICE.md
+        - docs/DATA_CONTRACT.md
+        - docs/BRIEFING_OUTPUT_CONTRACT.md
+        - docs/QUALITY_GATE.md
+        - docs/TEST_PLAN.md
+        - schemas/
+    validations:
+      required: true
+  - type: textarea
+    id: tests_eval
+    attributes:
+      label: Test/Eval 기준
+      description: 먼저 실패해야 할 테스트, 통과해야 할 fixture, 평가 케이스를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: quality_gate
+    attributes:
+      label: Quality Gate 영향
+      description: BLOCK/WARN, max_parts, 금지 표현, 숫자 생성 금지와 관련된 영향을 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 기준
+      description: PR이 완료되었다고 판단할 검증 가능한 조건을 적는다.
+    validations:
+      required: true

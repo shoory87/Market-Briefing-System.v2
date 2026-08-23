@@ -1,0 +1,9 @@
+{
+  "schema_version": "final_briefing.v1",
+  "briefing_type": "weekly_strategy_report",
+  "title": "주간 전략 리포트",
+  "facts_locked": true,
+  "parts": [
+    "Telegram용 최종 요약"
+  ]
+}

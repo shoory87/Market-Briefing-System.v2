@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/analysis-output.schema.json",
+  "title": "Analysis Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "briefing_type",
+    "analyst_take",
+    "narrative_blocks"
+  ],
+  "properties": {
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analyst_take": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "market_character",
+        "core_judgment"
+      ],
+      "properties": {
+        "market_character": {
+          "type": "string",
+          "minLength": 1
+        },
+        "core_judgment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "liquidity_quality": {
+          "type": "string"
+        },
+        "sector_rotation_view": {
+          "type": "string"
+        },
+        "program_trade_view": {
+          "type": "string"
+        },
+        "what_to_watch": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_case": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "narrative_blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/narrative_block"
+      }
+    },
+    "analysis_flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "string",
+          "number",
+          "null"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "narrative_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_id",
+        "role",
+        "title",
+        "text"
+      ],
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

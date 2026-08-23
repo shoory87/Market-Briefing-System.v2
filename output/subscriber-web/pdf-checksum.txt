@@ -1,0 +1,9 @@
+﻿
+
+Algorithm : SHA256
+Hash      : 467F6324A6E510F0F67FAF6467BC8C982BB6D0CD3BFBE3F9947A51B17D948EEE
+Path      : C:\Users\kimse\Documents\Codex\market-briefing-system.v2\output\pdf\phase20-dashboard-publication-foundatio
+            n\weekly-strategy-report.pdf
+
+
+

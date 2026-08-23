@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ publication.editorial.title }}</title>
+  <style>
+{{ report_css | safe }}
+  </style>
+</head>
+<body data-report-layout="{{ 'strategy' if strategy_layout else 'daily' }}">
+{% if strategy_layout %}
+  <header class="publication-cover">
+    <p class="publication-kicker">MARKETSIGNALNOTE · STRATEGY REPORT</p>
+    <h1>{{ publication.editorial.title }}</h1>
+    <p class="publication-summary">{{ publication.editorial.summary }}</p>
+    <dl class="publication-cover-meta">
+      <div><dt>기준일</dt><dd>{{ publication.identity.date_kst.isoformat() }}</dd></div>
+      <div><dt>브리핑</dt><dd>{{ publication.identity.briefing_type }}</dd></div>
+      <div><dt>검수</dt><dd>Facts locked · QA {{ publication.safety.quality_score }}</dd></div>
+    </dl>
+  </header>
+  <div class="publication-page-break" aria-hidden="true"></div>
+{% endif %}
+  <main class="publication-main">
+    <article aria-labelledby="publication-title">
+      {% if not strategy_layout %}
+      <header class="publication-daily-header">
+        <p class="publication-kicker">MARKETSIGNALNOTE · BRIEFING</p>
+        <h1 id="publication-title">{{ publication.editorial.title }}</h1>
+        <p class="publication-summary">{{ publication.editorial.summary }}</p>
+        <p class="publication-date">{{ publication.identity.date_kst.isoformat() }}</p>
+      </header>
+      {% else %}
+      <h2 id="publication-title" class="publication-visually-hidden">{{ publication.editorial.title }}</h2>
+      <nav class="publication-toc" aria-label="리포트 목차">
+        <strong>목차</strong>
+        <a href="#core-judgment">핵심 판단</a>
+        {% if publication.editorial.liquidity_quality %}<a href="#liquidity-quality">수급의 질</a>{% endif %}
+        {% for section in publication.editorial.sections %}<a href="#section-{{ section.section_id }}">{{ section.title }}</a>{% endfor %}
+        {% if publication.editorial.checkpoints %}<a href="#checkpoints">다음 체크포인트</a>{% endif %}
+        <a href="#sources">출처</a>
+      </nav>
+      {% endif %}
+
+      <section id="core-judgment" class="publication-section publication-lead">
+        <p class="publication-section-label">MARKET CHARACTER</p>
+        <h2>{{ publication.editorial.market_character }}</h2>
+        <p>{{ publication.editorial.core_judgment }}</p>
+      </section>
+
+      {% if publication.editorial.liquidity_quality %}
+      <section id="liquidity-quality" class="publication-section">
+        <h2>수급의 질</h2>
+        <p>{{ publication.editorial.liquidity_quality }}</p>
+      </section>
+      {% endif %}
+
+      {% for section in publication.editorial.sections %}
+      <section id="section-{{ section.section_id }}" class="publication-section">
+        <h2>{{ section.title }}</h2>
+        {% for line in section.lines %}<p>{{ line }}</p>{% endfor %}
+        {% if section.analyst_comment %}<p class="publication-analyst-comment">{{ section.analyst_comment }}</p>{% endif %}
+      </section>
+      {% endfor %}
+
+      {% if publication.editorial.base_case or publication.editorial.risk_case %}
+      <section class="publication-section publication-scenarios" aria-label="시장 시나리오">
+        {% if publication.editorial.base_case %}<div><h2>기본 시나리오</h2><p>{{ publication.editorial.base_case }}</p></div>{% endif %}
+        {% if publication.editorial.risk_case %}<div><h2>위험 시나리오</h2><p>{{ publication.editorial.risk_case }}</p></div>{% endif %}
+      </section>
+      {% endif %}
+
+      {% if publication.editorial.checkpoints %}
+      <section id="checkpoints" class="publication-section">
+        <h2>다음 체크포인트</h2>
+        <ol class="publication-checkpoints">
+          {% for checkpoint in publication.editorial.checkpoints %}<li>{{ checkpoint }}</li>{% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      <section id="sources" class="publication-section publication-sources">
+        <h2>출처와 검증 상태</h2>
+        {% if publication.editorial.sources %}
+        <ul>
+          {% for source in publication.editorial.sources %}
+          <li>
+            {% if source.url %}<a href="{{ source.url }}" rel="noopener noreferrer">{{ source.label }}</a>{% else %}<span>{{ source.label }}</span>{% endif %}
+            <span>{{ source.title }}</span>
+            <small>{{ verification_labels.get(source.verification_status, source.verification_status) }}</small>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>발행 패키지에 기록된 내부 검증 근거를 사용했습니다.</p>
+        {% endif %}
+      </section>
+    </article>
+  </main>
+  <footer class="publication-footer">
+    <p>{{ publication.editorial.disclosure }}</p>
+    <dl>
+      <div><dt>Namespace</dt><dd>{{ publication.identity.namespace }}</dd></div>
+      <div><dt>Content hash</dt><dd>{{ publication.identity.content_hash }}</dd></div>
+      <div><dt>Generated</dt><dd>{{ publication.identity.created_at.isoformat() }}</dd></div>
+    </dl>
+  </footer>
+</body>
+</html>

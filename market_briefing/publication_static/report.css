@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  --report-ink: #172426;
+  --report-muted: #607174;
+  --report-border: #d7e0df;
+  --report-paper: #ffffff;
+  --report-soft: #f3f7f6;
+  --report-accent: #0f7479;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--report-soft); color: var(--report-ink); }
+body { max-width: 940px; margin: 0 auto; background: var(--report-paper); }
+a { color: var(--report-accent); text-underline-offset: 3px; }
+h1, h2, p { overflow-wrap: anywhere; }
+h1 { margin: 0; font-size: clamp(32px, 6vw, 58px); line-height: 1.16; letter-spacing: -.035em; }
+h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.35; }
+p, li, dd { line-height: 1.75; }
+.publication-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.publication-cover { min-height: 620px; display: grid; align-content: end; gap: 18px; padding: 72px 8vw; border-top: 10px solid var(--report-accent); }
+.publication-kicker, .publication-section-label { margin: 0; color: var(--report-accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.publication-summary { max-width: 760px; margin: 0; color: var(--report-muted); font-size: 18px; }
+.publication-cover-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--report-border); }
+.publication-cover-meta div { min-width: 0; }
+.publication-cover-meta dt { color: var(--report-muted); font-size: 12px; }
+.publication-cover-meta dd { margin: 4px 0 0; font-weight: 700; }
+.publication-main { padding: 54px clamp(24px, 8vw, 88px); }
+.publication-daily-header { padding-bottom: 32px; border-bottom: 1px solid var(--report-border); }
+.publication-daily-header h1 { margin-top: 10px; font-size: clamp(30px, 5vw, 48px); }
+.publication-date { margin: 18px 0 0; color: var(--report-muted); font-size: 13px; }
+.publication-toc { display: grid; grid-template-columns: 120px repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-bottom: 54px; padding: 20px 0; border-block: 1px solid var(--report-border); }
+.publication-toc strong { grid-row: 1 / span 4; color: var(--report-muted); }
+.publication-section { padding: 34px 0; border-bottom: 1px solid var(--report-border); }
+.publication-section > p { margin: 0; }
+.publication-section > p + p { margin-top: 14px; }
+.publication-lead h2 { margin-top: 10px; color: var(--report-accent); font-size: clamp(26px, 4vw, 38px); }
+.publication-analyst-comment { padding: 18px 20px; border-left: 4px solid var(--report-accent); background: var(--report-soft); }
+.publication-scenarios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.publication-scenarios div { min-width: 0; }
+.publication-checkpoints { margin: 0; padding-left: 24px; }
+.publication-checkpoints li + li { margin-top: 8px; }
+.publication-sources ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.publication-sources li { display: grid; grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr) auto; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--report-border); }
+.publication-sources small { color: var(--report-muted); }
+.publication-footer { padding: 28px clamp(24px, 8vw, 88px) 44px; background: var(--report-soft); }
+.publication-footer > p { margin: 0; font-weight: 700; }
+.publication-footer dl { display: grid; gap: 6px; margin: 22px 0 0; color: var(--report-muted); font-size: 11px; }
+.publication-footer dl div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; }
+.publication-footer dd { margin: 0; font-family: Consolas, monospace; overflow-wrap: anywhere; }
+.publication-page-break { height: 0; }
+
+@media (max-width: 640px) {
+  .publication-cover { min-height: 500px; padding: 48px 24px; }
+  .publication-cover-meta { grid-template-columns: 1fr; }
+  .publication-main { padding: 36px 22px; }
+  .publication-toc { grid-template-columns: 1fr; }
+  .publication-toc strong { grid-row: auto; }
+  .publication-scenarios { grid-template-columns: 1fr; }
+  .publication-sources li { grid-template-columns: 1fr; gap: 3px; }
+  .publication-footer { padding-inline: 22px; }
+}
+
+@page { size: A4; margin: 15mm 14mm 17mm; }
+
+@media print {
+  :root { --report-ink: #111111; --report-muted: #4a4a4a; --report-border: #cccccc; --report-paper: #ffffff; --report-soft: #f5f5f5; --report-accent: #155f63; }
+  html, body { max-width: none; background: #ffffff; }
+  .publication-cover { min-height: 245mm; break-after: page; }
+  .publication-page-break { display: none; }
+  .publication-section { break-inside: avoid; }
+  .publication-footer { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

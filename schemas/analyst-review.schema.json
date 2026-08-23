@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/analyst-review.schema.json",
+  "title": "Analyst Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "briefing_type",
+    "reviewer_step",
+    "professional_quality_score",
+    "passed",
+    "issue_codes",
+    "dimension_scores",
+    "rewrite_instructions",
+    "facts_locked",
+    "reviewer_summary"
+  ],
+  "properties": {
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_step": {
+      "type": "string",
+      "minLength": 1
+    },
+    "professional_quality_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "issue_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dimension_scores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dimension_score"
+      }
+    },
+    "rewrite_instructions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rewrite_instruction"
+      }
+    },
+    "facts_locked": {
+      "type": "boolean"
+    },
+    "reviewer_summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "dimension_score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "score",
+        "max_points",
+        "rationale"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rewrite_instruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_code",
+        "fields",
+        "instruction",
+        "facts_locked"
+      ],
+      "properties": {
+        "issue_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts_locked": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

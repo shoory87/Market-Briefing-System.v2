@@ -1,0 +1,16 @@
+# CODEOWNERS template
+#
+# 실제 GitHub 사용자 또는 팀이 정해지면 아래 @owner-handle 값을 교체한다.
+# GitHub는 .github/CODEOWNERS를 우선 인식한다.
+
+# 전체 저장소
+# * @owner-handle
+
+# GitHub 운영 파일
+# /.github/ @owner-handle
+
+# 프로젝트 기준 문서
+# /docs/ @owner-handle
+
+# JSON Schema 계약
+# /schemas/ @owner-handle

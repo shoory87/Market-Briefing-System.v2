@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/source-ref.schema.json",
+  "title": "Source Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "source_tier",
+    "verification_status",
+    "title"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_tier": {
+      "type": "string",
+      "enum": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "unrated"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "needs_confirmation",
+        "unsupported",
+        "conflicting"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string"
+    },
+    "retrieved_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

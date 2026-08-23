@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}MarketSignalNote{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg?v={{ dashboard_asset_version }}" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/dashboard.css?v={{ dashboard_asset_version }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="주요 메뉴">
+      <a class="brand" href="/" aria-label="MarketSignalNote 운영 홈">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MarketSignalNote</span>
+      </a>
+      <nav class="nav-list">
+        <a class="nav-link{% if active_nav == 'overview' %} is-current{% endif %}" href="/"{% if active_nav == 'overview' %} aria-current="page"{% endif %}>오늘의 운영</a>
+        <a class="nav-link{% if active_nav == 'history' %} is-current{% endif %}" href="/history"{% if active_nav == 'history' %} aria-current="page"{% endif %}>브리핑 이력</a>
+        <a class="nav-link{% if active_nav == 'actions' %} is-current{% endif %}" href="/actions"{% if active_nav == 'actions' %} aria-current="page"{% endif %}>조치 센터</a>
+        {% if operations_available %}<a class="nav-link{% if active_nav == 'operations' %} is-current{% endif %}" href="/operations"{% if active_nav == 'operations' %} aria-current="page"{% endif %}>운영 제어</a>{% endif %}
+        {% if publications_available %}<a class="nav-link{% if active_nav == 'library' %} is-current{% endif %}" href="/library"{% if active_nav == 'library' %} aria-current="page"{% endif %}>브리핑 라이브러리</a>{% endif %}
+      </nav>
+      <p class="environment-label">V2 · 운영 조회</p>
+    </aside>
+    <main class="main-content" id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="모바일 주요 메뉴">
+    <a class="mobile-nav-link{% if active_nav == 'overview' %} is-current{% endif %}" href="/"{% if active_nav == 'overview' %} aria-current="page"{% endif %}>오늘의 운영</a>
+    <a class="mobile-nav-link{% if active_nav == 'history' %} is-current{% endif %}" href="/history"{% if active_nav == 'history' %} aria-current="page"{% endif %}>브리핑 이력</a>
+    <a class="mobile-nav-link{% if active_nav == 'actions' %} is-current{% endif %}" href="/actions"{% if active_nav == 'actions' %} aria-current="page"{% endif %}>조치 센터</a>
+    {% if operations_available %}<a class="mobile-nav-link{% if active_nav == 'operations' %} is-current{% endif %}" href="/operations"{% if active_nav == 'operations' %} aria-current="page"{% endif %}>운영 제어</a>{% endif %}
+    {% if publications_available %}<a class="mobile-nav-link{% if active_nav == 'library' %} is-current{% endif %}" href="/library"{% if active_nav == 'library' %} aria-current="page"{% endif %}>라이브러리</a>{% endif %}
+  </nav>
+</body>
+</html>

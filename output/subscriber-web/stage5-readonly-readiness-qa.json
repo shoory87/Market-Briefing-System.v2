@@ -1,0 +1,49 @@
+{
+  "schema_version": "subscriber_web_stage5_readonly_readiness_qa.v1",
+  "status": "PASS_READ_ONLY_BUNDLE",
+  "scope": "Cloud Run/IAP/IAM/DNS/TLS/Cloud Armor readiness contracts without provider mutation",
+  "test_command": "python -m unittest tests.test_subscriber_deployment_plan tests.test_dashboard_deployment_plan tests.test_dashboard_deployment_external_iap_guard tests.test_dashboard_iap_access_plan tests.test_dashboard_iap tests.test_dashboard_app -v",
+  "tests_passed": 39,
+  "tests_failed": 0,
+  "verified": [
+    "web and core services/runtime identities are separated",
+    "default URL is disabled and public core/direct data grants are rejected",
+    "IAM is exact-allowlist and mutable image/unsafe host/secret/counter inputs are rejected",
+    "operator bundle is review-only and gcloud lines are comments",
+    "deploy/precheck/verify scripts are approval-gated and create-only/read-only by default",
+    "IAP signed assertion, issuer, audience, and external-admin OAuth guards",
+    "cloud factory requires publication audit and IAP audience",
+    "safe headers, health behavior, storage-failure state, and static asset cache bounds"
+  ],
+  "local_rate_limiter": "PASS",
+  "local_rate_limit_test_command": "python -m unittest tests.test_subscriber_security_headers tests.test_subscriber_core tests.test_subscriber_web -v",
+  "local_rate_limit_tests_passed": 40,
+  "distributed_rate_limiter": "PASS_FAKE_FIRESTORE_CONTRACT",
+  "distributed_rate_limiter_tests_passed": 6,
+  "distributed_rate_limiter_evidence": "output/subscriber-web/stage5-distributed-rate-limit-qa.json",
+  "edge_policy_design_contract": "PASS_DESIGN_CONTRACT_RECORDED",
+  "edge_policy_evidence": "output/subscriber-web/stage5-edge-policy-readiness.json",
+  "cloud_armor_policy": "DEFERRED",
+  "cloud_provider_read_only_probe": "PASS_PROJECT_DESCRIBE_REDACTED",
+  "cloud_probe_observations": {
+    "active_auth_present": true,
+    "project_configured": true,
+    "project_describe_exit": 0,
+    "raw_identity_output": "REDACTED",
+    "resource_listing": {
+      "cloud_run_services": {"exit": 0, "count": 2},
+      "cloud_run_jobs": {"exit": 0, "count": 9},
+      "subscriber_web_service": {"exit": 1, "present": false},
+      "subscriber_core_service": {"exit": 1, "present": false},
+      "storage_buckets": {"exit": 0, "count": 2},
+      "url_maps": {"exit": 1, "count": 0, "status": "UNAVAILABLE_OR_NOT_AUTHORIZED"},
+      "ssl_certificates": {"exit": 1, "count": 0, "status": "UNAVAILABLE_OR_NOT_AUTHORIZED"},
+      "resource_names": "REDACTED"
+    }
+  },
+  "provider_mutation_count": 0,
+  "external_publication_count": 0,
+  "telegram_send_count": 0,
+  "cloud_or_public_rollout": "DEFERRED",
+  "approval_required_for_next_stage": true
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "subscriber_freshness_scheduled_stage9a_evidence.v1",
+  "stage": "9A",
+  "goal_status": "PASS",
+  "scope": "channel-neutral scheduled freshness execution and private operator route",
+  "first_run": {
+    "status": "completed",
+    "freshness_status": "attention_required",
+    "external_delivery": "disabled",
+    "api_call_performed": false,
+    "monitor_calls": 1
+  },
+  "duplicate_replay": {
+    "status": "duplicate",
+    "same_execution_digest": true,
+    "same_report_digest": true,
+    "additional_monitor_calls": 0
+  },
+  "private_route": {
+    "path": "/core/ops/publication-freshness/scheduled",
+    "dashboard_admin_status": 200,
+    "subscriber_web_status": 403,
+    "runner_unavailable_status": 503,
+    "malformed_request_status": 400,
+    "raw_input_reflected": false
+  },
+  "manual_route_smoke": {
+    "first_http_status": 200,
+    "first_result_status": "completed",
+    "duplicate_http_status": 200,
+    "duplicate_result_status": "duplicate",
+    "external_delivery": "disabled",
+    "api_call_performed": false
+  },
+  "verification": {
+    "focused_tests": 37,
+    "full_tests": 1160,
+    "compileall": "PASS",
+    "secret_scan_changed_surface": "PASS",
+    "telegram_api_calls": 0,
+    "email_api_calls": 0,
+    "payment_api_calls": 0,
+    "social_api_calls": 0
+  },
+  "cloud_mutations": {
+    "cloud_scheduler": false,
+    "pubsub": false,
+    "iam": false,
+    "secret_manager": false,
+    "dns": false,
+    "load_balancer": false,
+    "ssl": false,
+    "cloud_armor": false
+  },
+  "next_gate": "Stage 9B requires separate approval for Cloud Scheduler/Pub/Sub resources, service-account IAM, durable GCS idempotency, and any external delivery channel."
+}

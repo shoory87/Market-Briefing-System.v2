@@ -1,0 +1,58 @@
+{
+  "schema_version": "subscriber_scheduler_caller_wiring_stage9b_local.v1",
+  "stage": "9B-local",
+  "goal_status": "PASS",
+  "scope": "dedicated subscriber_scheduler identity and optional durable freshness-runner wiring",
+  "authorization": {
+    "scheduler_kind": "subscriber_scheduler",
+    "scheduled_route_accepts": ["dashboard_admin", "subscriber_scheduler"],
+    "subscriber_web_scheduled_route": "403",
+    "scheduler_lifecycle_mutation": "403",
+    "dashboard_admin_behavior": "preserved",
+    "subscriber_web_behavior": "preserved"
+  },
+  "runtime_wiring": {
+    "optional_scheduler_service_account": true,
+    "optional_freshness_idempotency_bucket": true,
+    "default_prefix": "subscriber_freshness_idempotency",
+    "missing_optional_settings_runner": null,
+    "complete_optional_settings_runner": "GcsIdempotencyStore + SubscriberFreshnessScheduledRunner"
+  },
+  "manual_route_smoke": {
+    "scheduler_first_status": 200,
+    "scheduler_first_result": "completed",
+    "scheduler_duplicate_status": 200,
+    "scheduler_duplicate_result": "duplicate",
+    "scheduler_lifecycle_mutation_status": 403,
+    "external_delivery": "disabled",
+    "api_call_performed": false
+  },
+  "verification": {
+    "targeted_tests": 39,
+    "targeted_status": "PASS",
+    "full_tests": 1163,
+    "full_status": "PASS",
+    "compileall": "PASS",
+    "json_validation": "PASS",
+    "changed_boundary_side_effect_scan": "PASS",
+    "basedpyright": "unavailable_by_prior_decision",
+    "ruff": "unavailable",
+    "uv": "unavailable"
+  },
+  "side_effects": {
+    "cloud_run_deploy": false,
+    "cloud_scheduler_mutation": false,
+    "iam_mutation": false,
+    "gcs_production_write": false,
+    "pubsub_publish": false,
+    "telegram_api_calls": 0,
+    "email_api_calls": 0,
+    "payment_api_calls": 0,
+    "social_api_calls": 0
+  },
+  "warnings": [
+    "FastAPI/Starlette emitted existing Python 3.14 deprecation warnings.",
+    "Touched runtime modules retain pre-existing Any/object/oversized-file findings outside this focused change."
+  ],
+  "next_gate": "Local wiring PASS; production Cloud Run configuration, Scheduler creation, IAM binding, GCS write, Pub/Sub publication, and Telegram send remain separate approvals."
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "subscriber_web_stage6_edge_discovery.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "INPUT_REQUIRED_NO_EXISTING_EDGE_RESOURCES",
+  "project": "marketsignalnote-v2",
+  "region": "asia-northeast3",
+  "discovery_scope": [
+    "repository host and edge references",
+    "Cloud Run domain mappings",
+    "global forwarding rules",
+    "URL maps",
+    "SSL certificates",
+    "Cloud Armor policies",
+    "Cloud DNS managed zones",
+    "enabled service APIs"
+  ],
+  "repository_hosts": {
+    "public": "briefings.example.com",
+    "app": "app.briefings.example.com",
+    "classification": "placeholder_reserved_domain",
+    "safe_to_deploy": false
+  },
+  "provider_discovery": {
+    "cloud_run_domain_mappings": "not_available_in_installed_gcloud_track",
+    "compute_api": "ENABLED",
+    "dns_api": "ENABLED",
+    "forwarding_rules": "EMPTY",
+    "url_maps": "EMPTY",
+    "ssl_certificates": "EMPTY",
+    "cloud_armor_policies": "EMPTY",
+    "cloud_dns_zones": "EMPTY"
+  },
+  "cloudflare_discovery": {
+    "connector": "NOT_AVAILABLE_IN_CURRENT_SESSION",
+    "wrangler_cli": "NOT_INSTALLED",
+    "cloudflared_cli": "NOT_INSTALLED",
+    "local_api_credentials": false,
+    "status": "REQUIRES_CLOUDFLARE_CONNECTION_OR_READ_ONLY_TOKEN"
+  },
+  "domainless_run_app_option": {
+    "status": "PASS_CONTROLLED_PILOT_CUSTOM_EDGE_PENDING",
+    "custom_domain_required": false,
+    "web_host_candidates": [
+      "subscriber-web-492797937833.asia-northeast3.run.app",
+      "subscriber-web-hxzxky4odq-du.a.run.app"
+    ],
+    "core_host": "subscriber-core-hxzxky4odq-du.a.run.app",
+    "requires_web_public_ingress": true,
+    "requires_web_public_invoker_or_invoker_check_disabled": true,
+    "core_iam_private_can_remain": true,
+    "load_balancer_dns_ssl_cloud_armor_required": false,
+    "not_production_custom_domain_equivalent": true
+  },
+  "enabled_relevant_apis": [
+    "artifactregistry.googleapis.com",
+    "compute.googleapis.com",
+    "dns.googleapis.com",
+    "firestore.googleapis.com",
+    "run.googleapis.com",
+    "secretmanager.googleapis.com",
+    "storage.googleapis.com"
+  ],
+  "required_input_before_edge_mutation": [
+    "actual public hostname",
+    "actual app hostname",
+    "DNS authority: Cloud DNS zone name/project or external DNS provider"
+  ],
+  "approved_prerequisite_mutation": {
+    "compute_api_enabled": true,
+    "dns_api_enabled": true
+  },
+  "deployment_plan_contract": {
+    "custom_host_override": "PASS",
+    "dns_name_validation": "PASS",
+    "app_host_subdomain_boundary": "PASS",
+    "evidence": "tests/test_subscriber_deployment_plan.py"
+  },
+  "safety_boundary": {
+    "placeholder_domain_deployment": false,
+    "edge_resource_mutation_performed": false,
+    "telegram_send_count": 0
+  }
+}

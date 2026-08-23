@@ -1,0 +1,39 @@
+{
+  "fixture_id": "weekly_strategy_report_skeleton_v1",
+  "fixture_purpose": "주간 전략 리포트 최소 입력 골격",
+  "as_of_kst": "2026-06-07 19:50",
+  "briefing_type": "weekly_strategy_report",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-07 20:00",
+    "data_cutoff_kst": "2026-06-07 19:50",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "weekly_index_performance": {},
+    "weekly_turnover_change": {},
+    "sector_rankings": {},
+    "foreign_institution_overlap": [],
+    "etf_flows": [],
+    "top_bottom_stocks": {}
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [],
+    "confirmed_events": [],
+    "needs_confirmation": [],
+    "unsupported_items": []
+  },
+  "analysis_input": {
+    "market_context": {
+      "weekly_market_character": "",
+      "sector_rotation_view": "",
+      "liquidity_persistence": "",
+      "what_carries_next_week": "",
+      "what_fades_next_week": ""
+    }
+  },
+  "source_health": {}
+}

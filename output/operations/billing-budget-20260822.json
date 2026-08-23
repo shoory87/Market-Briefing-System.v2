@@ -1,0 +1,28 @@
+{
+  "schema_version": "billing_budget_evidence.v1",
+  "date_kst": "2026-08-22",
+  "project": "marketsignalnote-v2",
+  "status": "ACTIVE_VERIFIED",
+  "budget": {
+    "display_name": "marketsignalnote-v2 monthly 5000 KRW",
+    "calendar_period": "MONTH",
+    "amount": {
+      "currency": "KRW",
+      "units": 5000
+    },
+    "project_filter_count": 1,
+    "thresholds": [
+      "50% current spend",
+      "90% current spend",
+      "100% current spend"
+    ],
+    "default_billing_iam_recipients_enabled": true,
+    "automatic_spend_stop": false
+  },
+  "boundaries": {
+    "billing_budget_api_enabled": true,
+    "telegram_or_external_delivery": false,
+    "secret_value_read_or_output": false,
+    "runtime_or_scheduler_mutation": false
+  }
+}

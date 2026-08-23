@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ briefing_label }} 실행 상세 · MarketSignalNote{% endblock %}
+{% block content %}
+<header class="page-header detail-header">
+  <div>
+    <a class="back-link" href="/?date_kst={{ run.date_kst.isoformat() }}">오늘의 운영</a>
+    <p class="eyebrow">실행 상세</p>
+    <h1>{{ briefing_label }}</h1>
+    <p class="page-subtitle">{{ run.as_of_kst }} 기준</p>
+  </div>
+  <span class="status-badge status-{{ run.status.value }}">
+    <span class="status-icon" aria-hidden="true"></span>
+    {{ status_label }}
+  </span>
+</header>
+
+<section class="detail-band" aria-labelledby="score-title">
+  <h2 id="score-title">품질 결과</h2>
+  <dl class="detail-grid">
+    <div><dt>품질 점수</dt><dd>{{ run.quality_score if run.quality_score is not none else '—' }}</dd></div>
+    <div><dt>전문성 점수</dt><dd>{{ run.professional_score if run.professional_score is not none else '—' }}</dd></div>
+    <div><dt>애널리스트 검수</dt><dd>{{ run.analyst_score if run.analyst_score is not none else '—' }}</dd></div>
+    <div><dt>파이프라인</dt><dd>{{ pipeline_label }}</dd></div>
+  </dl>
+</section>
+
+<section class="detail-band" aria-labelledby="briefing-content-title">
+  <h2 id="briefing-content-title">브리핑 문장</h2>
+  {% if content %}
+  <div class="artifact-comparison" role="radiogroup" aria-label="브리핑 문장 단계">
+    <input class="comparison-radio" type="radio" name="artifact-stage" id="artifact-generated" checked>
+    <label class="artifact-tab" id="artifact-generated-label" for="artifact-generated">생성문</label>
+    <input class="comparison-radio" type="radio" name="artifact-stage" id="artifact-repaired">
+    <label class="artifact-tab" id="artifact-repaired-label" for="artifact-repaired">보정문</label>
+    <input class="comparison-radio" type="radio" name="artifact-stage" id="artifact-final">
+    <label class="artifact-tab" id="artifact-final-label" for="artifact-final">최종 발송문</label>
+    <div class="comparison-panels">
+      <article class="comparison-panel panel-generated" id="panel-generated" aria-labelledby="artifact-generated-label">
+        {% if content.generated_one_line %}
+        <span class="content-label">한 줄 판단</span>
+        <p>{{ content.generated_one_line }}</p>
+        {% if content.generated_core_judgment %}
+        <span class="content-label">핵심 판단</span>
+        <p>{{ content.generated_core_judgment }}</p>
+        {% endif %}
+        {% else %}
+        <p class="comparison-state">보정 전 생성문이 보존되지 않은 이전 실행입니다.</p>
+        {% endif %}
+      </article>
+      <article class="comparison-panel panel-repaired" id="panel-repaired" aria-labelledby="artifact-repaired-label">
+        {% if content.repaired_one_line %}
+        <span class="content-label">한 줄 판단</span>
+        <p>{{ content.repaired_one_line }}</p>
+        {% if content.repaired_core_judgment %}
+        <span class="content-label">핵심 판단</span>
+        <p>{{ content.repaired_core_judgment }}</p>
+        {% endif %}
+        {% else %}
+        <p class="comparison-state">이 실행에는 보정 과정이 적용되지 않았습니다.</p>
+        {% endif %}
+      </article>
+      <article class="comparison-panel panel-final" id="panel-final" aria-labelledby="artifact-final-label">
+        <div class="content-heading">
+          <h3>{{ content.final_title }}</h3>
+          <span class="facts-lock">{% if content.facts_locked %}사실 고정{% else %}검수 필요{% endif %}</span>
+        </div>
+        {% for part in content.final_parts %}
+        <div class="final-part"><span>{{ loop.index }}</span><p>{{ part }}</p></div>
+        {% endfor %}
+      </article>
+    </div>
+  </div>
+  {% else %}
+  <p class="content-unavailable">이 실행의 안전한 문장 비교를 불러오지 못했습니다.</p>
+  {% endif %}
+</section>
+
+<section class="detail-band" aria-labelledby="delivery-title">
+  <h2 id="delivery-title">발송 상태</h2>
+  <dl class="detail-list">
+    <div><dt>발송 결정</dt><dd>{{ delivery_label }}</dd></div>
+    <div><dt>Telegram</dt><dd>{{ telegram_label }}</dd></div>
+    <div><dt>API</dt><dd>{% if run.telegram_api_call_performed %}호출됨{% else %}Telegram API 호출 없음{% endif %}</dd></div>
+    <div><dt>영구 저장</dt><dd>{{ durable_label }}</dd></div>
+  </dl>
+</section>
+
+<section class="detail-band" aria-labelledby="issue-title">
+  <h2 id="issue-title">검수 항목</h2>
+  {% if run.issue_codes %}
+  <ul class="issue-list">
+    {% for issue in run.issue_codes %}<li><code>{{ issue }}</code></li>{% endfor %}
+  </ul>
+  {% else %}
+  <p class="quiet-success">차단되거나 보완이 필요한 항목이 없습니다.</p>
+  {% endif %}
+</section>
+
+<footer class="run-metadata">
+  <span>Execution</span>
+  <code>{{ run.namespace }}</code>
+</footer>
+{% endblock %}

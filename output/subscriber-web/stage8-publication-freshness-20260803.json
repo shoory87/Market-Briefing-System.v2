@@ -1,0 +1,89 @@
+{
+  "schema_version": "subscriber_web_stage8_publication_freshness.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "PASS_READ_ONLY_CONTRACT",
+  "policy": {
+    "weekly_max_age_days": 14,
+    "monthly_max_age_days": 45,
+    "statuses": ["fresh", "stale", "missing", "future", "dependency_error"],
+    "aggregate_statuses": ["fresh", "attention_required"]
+  },
+  "operator_surface": {
+    "path": "/core/ops/publication-freshness",
+    "host": "subscriber-core",
+    "authorization": "verified_dashboard_admin_only",
+    "subscriber_web_or_public_route": "not_installed",
+    "no_monitor_status": 503,
+    "subscriber_web_caller_status": 403
+  },
+  "cloud_runapp_verification": {
+    "image_digest": "sha256:941c7c420f512e2536de8252916a3e7af600386eb45541038356857af0b95bac",
+    "core_revision": "subscriber-core-00021-bq5",
+    "web_revision": "subscriber-web-00025-bp8",
+    "web_readyz_http": 200,
+    "web_root_http": 200,
+    "web_weekly_http": 200,
+    "web_invite_http": 200,
+    "core_operator_route_without_identity_http": 403,
+    "web_operator_route_http": 404
+  },
+  "redaction": {
+    "allowed_fields": [
+      "schema_version",
+      "evaluated_date",
+      "status",
+      "briefing_type",
+      "max_age_days",
+      "latest_issue_date",
+      "age_days",
+      "release_count",
+      "event_digest",
+      "severity",
+      "reason"
+    ],
+    "excluded_fields": [
+      "title",
+      "summary",
+      "public_version_id",
+      "url",
+      "checksum",
+      "token",
+      "secret",
+      "raw_adapter_error"
+    ]
+  },
+  "test_evidence": {
+    "command": "python -m unittest tests.test_subscriber_freshness tests.test_subscriber_core tests.test_subscriber_runtime",
+    "tests_passed": 36,
+    "compileall": "PASS",
+    "no_external_transport": true
+  },
+  "sample_reports": {
+    "fresh": {
+      "status": "fresh",
+      "weekly": {"status": "fresh", "age_days": 6, "max_age_days": 14},
+      "monthly": {"status": "fresh", "age_days": 33, "max_age_days": 45}
+    },
+    "attention_required": {
+      "status": "attention_required",
+      "weekly": {"status": "future", "age_days": -1, "max_age_days": 14},
+      "monthly": {"status": "missing", "age_days": null, "max_age_days": 45}
+    }
+  },
+  "safety": {
+    "telegram_send_count": 0,
+    "email_payment_social_send_count": 0,
+    "scheduler_pubsub_mutation_count": 0,
+    "iam_dns_lb_ssl_cloud_armor_mutation_count": 0,
+    "raw_release_metadata_recorded": false
+  },
+  "next_stage": {
+    "recommended": "scheduler_and_alert_policy_wiring",
+    "acceptance": [
+      "invoke this contract on an approved schedule",
+      "persist redacted evidence with bounded retention",
+      "route incidents to an approved private operator channel only after separate approval",
+      "duplicate incident states remain idempotent"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "subscriber_web_stage6_provider_readonly_refresh.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "PASS_READ_ONLY_UNCHANGED",
+  "scope": "configured project with existing Cloud Run service region; no mutation",
+  "project_value_recorded": false,
+  "region_used": "asia-northeast3",
+  "operator_artifact": "output/subscriber-web/subscriber-readonly-provider-probe.operator_run.ps1",
+  "operator_artifact_sha256": "b85a6ddc8508209c4480e2154580a01e87a24ecf3cca67a15ea67b20ebe12d64",
+  "observations": [
+    {"name": "project", "exit_code": 0, "observed_count": 1},
+    {"name": "web_service", "exit_code": 1, "observed_count": 1},
+    {"name": "core_service", "exit_code": 1, "observed_count": 1},
+    {"name": "web_iam", "exit_code": 0, "observed_count": 3},
+    {"name": "core_iam", "exit_code": 0, "observed_count": 3},
+    {"name": "iap", "exit_code": 0, "observed_count": 3}
+  ],
+  "state_comparison": {
+    "previous_evidence": "output/subscriber-web/stage6-provider-readonly-qa.json",
+    "changed": false,
+    "subscriber_services_deployed": false,
+    "optional_edge_resources_probed": false
+  },
+  "execution": {
+    "provider_probe_executed": true,
+    "provider_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_email_payment_social_send_count": 0
+  },
+  "remaining_gate": "Explicit target-resource and controlled-pilot authority is still required."
+}

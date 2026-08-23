@@ -1,0 +1,1046 @@
+{
+  "schema_version": "source_registry.v1",
+  "timezone": "Asia/Seoul",
+  "default_cutoff_rule": "send_at_kst - 10m",
+  "sources": [
+    {
+      "source_id": "dart_disclosures",
+      "name": "OpenDART disclosures",
+      "source_tier": "S",
+      "access_method": "official_api",
+      "url": "https://opendart.fss.or.kr",
+      "collector_stage": "phase6_live_ready",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "lookback_days": 1,
+      "page_count": 20,
+      "enabled": true
+    },
+    {
+      "source_id": "naver_news_search",
+      "name": "Naver Search News API",
+      "source_tier": "B",
+      "access_method": "official_api",
+      "url": "https://openapi.naver.com/v1/search/news.json",
+      "collector_stage": "phase6_live_ready",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "query": "증시 OR 코스피 OR 코스닥 OR 반도체 OR 환율",
+      "display": 10,
+      "sort": "date",
+      "recency_window_hours_by_briefing": {
+        "morning_briefing": 20,
+        "morning_intraday_briefing": 4,
+        "afternoon_briefing": 8,
+        "closing_briefing": 12,
+        "after_hours_briefing": 6,
+        "weekend_news_briefing": 96,
+        "weekly_strategy_report": 240,
+        "monthly_strategy_report": 1080
+      },
+      "enabled": true
+    },
+    {
+      "source_id": "official_news_rss",
+      "name": "Official news and institution RSS feeds",
+      "source_tier": "A",
+      "access_method": "rss",
+      "url": "official_rss_feeds",
+      "collector_stage": "phase6_live_ready_config_required",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "verification_policy": "confirmed",
+      "feed_urls": [
+        {
+          "url": "https://www.bok.or.kr/portal/bbs/B0000552/news.rss?menuNo=200690",
+          "publisher": "Bank of Korea",
+          "country": "KR",
+          "category": "central_bank_press",
+          "source_tier": "A",
+          "verification_policy": "confirmed",
+          "content_policy": "headline_summary_link_only"
+        },
+        {
+          "url": "https://www.bok.or.kr/portal/bbs/P0000559/news.rss?menuNo=200690",
+          "publisher": "Bank of Korea",
+          "country": "KR",
+          "category": "monetary_policy",
+          "source_tier": "A",
+          "verification_policy": "confirmed",
+          "content_policy": "headline_summary_link_only"
+        },
+        {
+          "url": "https://www.bok.or.kr/portal/bbs/B0000501/news.rss?menuNo=201264",
+          "publisher": "Bank of Korea",
+          "country": "KR",
+          "category": "economic_statistics",
+          "source_tier": "A",
+          "verification_policy": "confirmed",
+          "content_policy": "headline_summary_link_only"
+        },
+        {
+          "url": "http://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111",
+          "publisher": "Financial Services Commission",
+          "country": "KR",
+          "category": "financial_policy_press",
+          "source_tier": "A",
+          "verification_policy": "confirmed",
+          "content_policy": "headline_summary_link_only"
+        },
+        {
+          "url": "http://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0112",
+          "publisher": "Financial Services Commission",
+          "country": "KR",
+          "category": "financial_policy_explanation",
+          "source_tier": "A",
+          "verification_policy": "confirmed",
+          "content_policy": "headline_summary_link_only"
+        }
+      ],
+      "max_items": 20,
+      "recency_window_hours_by_briefing": {
+        "morning_briefing": 20,
+        "after_hours_briefing": 6,
+        "weekend_news_briefing": 96,
+        "weekly_strategy_report": 240,
+        "monthly_strategy_report": 1080
+      },
+      "enabled": true
+    },
+    {
+      "source_id": "domestic_major_news_rss",
+      "name": "Domestic major news RSS feeds",
+      "source_tier": "B",
+      "access_method": "rss",
+      "url": "domestic_major_news_rss_feeds",
+      "collector_stage": "phase9a_live_ready_high_trust_news",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "verification_policy": "needs_confirmation",
+      "max_items": 12,
+      "recency_window_hours_by_briefing": {
+        "morning_briefing": 20,
+        "closing_briefing": 12,
+        "after_hours_briefing": 6,
+        "weekend_news_briefing": 96,
+        "weekly_strategy_report": 240,
+        "monthly_strategy_report": 1080
+      },
+      "publisher_allowlist": [
+        "연합뉴스",
+        "뉴스1",
+        "뉴시스",
+        "한국경제",
+        "매일경제",
+        "서울경제",
+        "이데일리",
+        "머니투데이",
+        "아시아경제",
+        "조선비즈",
+        "조선일보",
+        "중앙일보",
+        "동아일보",
+        "한겨레",
+        "경향신문",
+        "한국일보",
+        "KBS",
+        "MBC",
+        "SBS",
+        "YTN",
+        "JTBC"
+      ],
+      "feed_urls": [
+        {
+          "url": "https://www.hankyung.com/feed/finance",
+          "publisher": "한국경제",
+          "country": "KR",
+          "category": "finance",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.hankyung.com/feed/economy",
+          "publisher": "한국경제",
+          "country": "KR",
+          "category": "economy",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.hankyung.com/feed/international",
+          "publisher": "한국경제",
+          "country": "KR",
+          "category": "global",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.mk.co.kr/rss/50200011/",
+          "publisher": "매일경제",
+          "country": "KR",
+          "category": "securities",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.mk.co.kr/rss/30100041/",
+          "publisher": "매일경제",
+          "country": "KR",
+          "category": "economy",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.mk.co.kr/rss/30300018/",
+          "publisher": "매일경제",
+          "country": "KR",
+          "category": "global",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.mk.co.kr/rss/50100032/",
+          "publisher": "매일경제",
+          "country": "KR",
+          "category": "company",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "global_high_trust_news_rss",
+      "name": "Global high-trust public RSS feeds",
+      "source_tier": "B",
+      "access_method": "rss",
+      "url": "global_high_trust_public_rss_feeds",
+      "collector_stage": "phase9a_live_ready_high_trust_news",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "verification_policy": "needs_confirmation",
+      "max_items": 12,
+      "recency_window_hours_by_briefing": {
+        "morning_briefing": 20,
+        "closing_briefing": 12,
+        "after_hours_briefing": 6,
+        "weekend_news_briefing": 96,
+        "weekly_strategy_report": 240,
+        "monthly_strategy_report": 1080
+      },
+      "publisher_allowlist": [
+        "Reuters",
+        "Bloomberg",
+        "CNBC",
+        "The Wall Street Journal",
+        "Financial Times",
+        "Nikkei Asia",
+        "AP",
+        "BBC",
+        "The Economist"
+      ],
+      "feed_urls": [
+        {
+          "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+          "publisher": "CNBC",
+          "country": "US",
+          "category": "finance",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+          "publisher": "CNBC",
+          "country": "US",
+          "category": "economy",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+          "publisher": "CNBC",
+          "country": "US",
+          "category": "global",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        },
+        {
+          "url": "https://asia.nikkei.com/rss/feed/nar",
+          "publisher": "Nikkei Asia",
+          "country": "JP",
+          "category": "asia_business",
+          "source_tier": "B",
+          "verification_policy": "needs_confirmation"
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "google_news_rss",
+      "name": "Google News RSS high-trust media discovery",
+      "source_tier": "B",
+      "access_method": "rss",
+      "url": "https://news.google.com/rss/search",
+      "collector_stage": "phase9a_live_ready_discovery_only",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "verification_policy": "needs_confirmation",
+      "max_items": 10,
+      "recency_window_hours_by_briefing": {
+        "morning_briefing": 20,
+        "morning_intraday_briefing": 4,
+        "afternoon_briefing": 8,
+        "closing_briefing": 12,
+        "after_hours_briefing": 6,
+        "weekend_news_briefing": 96,
+        "weekly_strategy_report": 240,
+        "monthly_strategy_report": 1080
+      },
+      "publisher_allowlist": [
+        "Reuters",
+        "Bloomberg",
+        "CNBC",
+        "The Wall Street Journal",
+        "Financial Times",
+        "Nikkei Asia",
+        "AP News",
+        "BBC",
+        "The Economist",
+        "연합뉴스",
+        "뉴스1",
+        "뉴시스",
+        "한국경제",
+        "매일경제",
+        "서울경제",
+        "이데일리",
+        "머니투데이",
+        "아시아경제",
+        "조선비즈",
+        "조선일보",
+        "중앙일보",
+        "동아일보",
+        "한겨레",
+        "경향신문",
+        "한국일보",
+        "KBS",
+        "MBC",
+        "SBS",
+        "YTN",
+        "JTBC"
+      ],
+      "search_queries": [
+        {
+          "query": "source:Reuters (stocks OR markets OR economy OR Fed OR rates OR semiconductor OR AI)",
+          "publisher": "Reuters",
+          "country": "US",
+          "category": "global_market",
+          "source_tier": "B"
+        },
+        {
+          "query": "source:Bloomberg (stocks OR markets OR economy OR Fed OR rates OR semiconductor OR AI)",
+          "publisher": "Bloomberg",
+          "country": "US",
+          "category": "global_market",
+          "source_tier": "B"
+        },
+        {
+          "query": "source:CNBC (stocks OR markets OR economy OR Fed OR rates OR semiconductor OR AI)",
+          "publisher": "CNBC",
+          "country": "US",
+          "category": "global_market",
+          "source_tier": "B"
+        },
+        {
+          "query": "source:\"The Wall Street Journal\" (stocks OR markets OR economy OR Fed OR rates OR semiconductor OR AI)",
+          "publisher": "The Wall Street Journal",
+          "country": "US",
+          "category": "global_market",
+          "source_tier": "B"
+        },
+        {
+          "query": "source:\"Financial Times\" (stocks OR markets OR economy OR Fed OR rates OR semiconductor OR AI)",
+          "publisher": "Financial Times",
+          "country": "GB",
+          "category": "global_market",
+          "source_tier": "B"
+        },
+        {
+          "query": "source:\"Nikkei Asia\" (Korea OR China OR Japan OR semiconductor OR markets OR economy)",
+          "publisher": "Nikkei Asia",
+          "country": "JP",
+          "category": "asia_market",
+          "source_tier": "B"
+        },
+        {
+          "query": "(source:연합뉴스 OR source:뉴스1 OR source:뉴시스) (증시 OR 코스피 OR 환율 OR 금리 OR 반도체)",
+          "publisher": "domestic_wire",
+          "country": "KR",
+          "category": "korea_market",
+          "source_tier": "B",
+          "hl": "ko",
+          "gl": "KR",
+          "ceid": "KR:ko"
+        },
+        {
+          "query": "(source:한국경제 OR source:매일경제 OR source:서울경제 OR source:이데일리 OR source:머니투데이 OR source:아시아경제 OR source:조선비즈) (증시 OR 코스피 OR 환율 OR 금리 OR 반도체)",
+          "publisher": "domestic_business",
+          "country": "KR",
+          "category": "korea_market",
+          "source_tier": "B",
+          "hl": "ko",
+          "gl": "KR",
+          "ceid": "KR:ko"
+        },
+        {
+          "query": "(source:조선일보 OR source:중앙일보 OR source:동아일보 OR source:한겨레 OR source:경향신문 OR source:한국일보 OR source:KBS OR source:MBC OR source:SBS OR source:YTN OR source:JTBC) (경제 OR 정책 OR 산업 OR 국제)",
+          "publisher": "domestic_general",
+          "country": "KR",
+          "category": "korea_policy_global",
+          "source_tier": "B",
+          "hl": "ko",
+          "gl": "KR",
+          "ceid": "KR:ko"
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "licensed_news_feeds",
+      "name": "Licensed premium news feeds",
+      "source_tier": "A",
+      "access_method": "licensed_api",
+      "url": "licensed_reuters_bloomberg_ft_wsj_feeds",
+      "collector_stage": "phase9a_licensed_required_placeholder",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "licensed_sources": [
+        "Reuters Connect",
+        "Bloomberg Event-Driven Feeds",
+        "Financial Times Content API",
+        "Wall Street Journal licensed feeds"
+      ],
+      "license_status_policy": "non_blocking_until_contract",
+      "required_for_default_operation": false,
+      "blocks_phase_reports": false,
+      "contract_required_before_collection": true,
+      "content_policy": "metadata_only_after_contract",
+      "enabled": true
+    },
+    {
+      "source_id": "krx_market_snapshot",
+      "name": "KRX market index and trading value",
+      "source_tier": "S",
+      "access_method": "official_webpage",
+      "url": "https://openapi.krx.co.kr/contents/OPP/MAIN/main/index.cmd",
+      "collector_stage": "phase6_live_ready_webpage_snapshot",
+      "output_keys": ["market_snapshot"],
+      "briefing_types": [
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "afternoon_intraday_briefing",
+        "closing_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "krx_investor_flow",
+      "name": "KRX investor trading flow",
+      "source_tier": "S",
+      "access_method": "official_webpage",
+      "url": "https://openapi.krx.co.kr/contents/OPP/MAIN/main/index.cmd",
+      "collector_stage": "phase6_live_ready_webpage_snapshot",
+      "output_keys": [
+        "liquidity_snapshot.foreign_flow",
+        "liquidity_snapshot.institution_flow"
+      ],
+      "briefing_types": [
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "afternoon_intraday_briefing",
+        "closing_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "krx_program_trade",
+      "name": "KRX program trading flow",
+      "source_tier": "S",
+      "access_method": "official_webpage",
+      "url": "https://openapi.krx.co.kr/contents/OPP/MAIN/main/index.cmd",
+      "collector_stage": "phase6_live_ready_webpage_snapshot",
+      "output_keys": ["liquidity_snapshot.program_trade"],
+      "briefing_types": [
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "afternoon_intraday_briefing",
+        "closing_briefing"
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "krx_etf_theme_flow",
+      "name": "KRX ETF and theme flow proxy",
+      "source_tier": "A",
+      "access_method": "official_webpage",
+      "url": "https://openapi.krx.co.kr/contents/OPP/MAIN/main/index.cmd",
+      "collector_stage": "phase6_live_ready_webpage_snapshot",
+      "output_keys": ["liquidity_snapshot.etf_theme_flows"],
+      "briefing_types": [
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "afternoon_intraday_briefing",
+        "closing_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "nxt_after_hours_delayed",
+      "name": "Nextrade delayed after-hours market page",
+      "source_tier": "S",
+      "access_method": "official_webpage",
+      "url": "https://www.nextrade.co.kr/en/main.do",
+      "collector_stage": "phase6_live_ready_webpage_snapshot",
+      "output_keys": ["after_hours_snapshot"],
+      "briefing_types": ["after_hours_briefing"],
+      "enabled": true
+    },
+    {
+      "source_id": "kis_market_quote",
+      "name": "Korea Investment Securities read-only market quote",
+      "source_tier": "A",
+      "access_method": "official_api",
+      "url": "https://apiportal.koreainvestment.com/docs",
+      "collector_stage": "phase6_live_ready_read_only",
+      "output_keys": ["market_snapshot"],
+      "briefing_types": [
+        "morning_intraday_briefing",
+        "afternoon_briefing",
+        "afternoon_intraday_briefing",
+        "closing_briefing",
+        "after_hours_briefing"
+      ],
+      "symbols": ["005930", "000660"],
+      "read_only_only": true,
+      "excluded_endpoint_classes": ["orders", "accounts", "auto_trading"],
+      "enabled": true
+    },
+    {
+      "source_id": "kis_market_liquidity",
+      "name": "Korea Investment Securities read-only market liquidity",
+      "source_tier": "A",
+      "access_method": "official_api",
+      "url": "https://apiportal.koreainvestment.com/docs",
+      "collector_stage": "phase15au_live_ready_read_only",
+      "output_keys": [
+        "liquidity_snapshot.foreign_flow",
+        "liquidity_snapshot.institution_flow",
+        "liquidity_snapshot.individual_flow",
+        "liquidity_snapshot.financial_investment_flow",
+        "liquidity_snapshot.fund_flow",
+        "liquidity_snapshot.program_trade"
+      ],
+      "briefing_types": ["closing_briefing"],
+      "amount_multiplier_krw": 1000000,
+      "markets": [
+        {
+          "market": "KOSPI",
+          "investor_params": {
+            "FID_COND_MRKT_DIV_CODE": "U",
+            "FID_INPUT_ISCD": "0001",
+            "FID_INPUT_ISCD_1": "KSP",
+            "FID_INPUT_ISCD_2": "0001"
+          },
+          "program_params": {
+            "FID_COND_MRKT_DIV_CODE": "J",
+            "FID_MRKT_CLS_CODE": "K",
+            "FID_SCTN_CLS_CODE": "",
+            "FID_INPUT_ISCD": "",
+            "FID_COND_MRKT_DIV_CODE1": "",
+            "FID_INPUT_HOUR_1": ""
+          }
+        },
+        {
+          "market": "KOSDAQ",
+          "investor_params": {
+            "FID_COND_MRKT_DIV_CODE": "U",
+            "FID_INPUT_ISCD": "1001",
+            "FID_INPUT_ISCD_1": "KSQ",
+            "FID_INPUT_ISCD_2": "1001"
+          },
+          "program_params": {
+            "FID_COND_MRKT_DIV_CODE": "J",
+            "FID_MRKT_CLS_CODE": "Q",
+            "FID_SCTN_CLS_CODE": "",
+            "FID_INPUT_ISCD": "",
+            "FID_COND_MRKT_DIV_CODE1": "",
+            "FID_INPUT_HOUR_1": ""
+          }
+        }
+      ],
+      "read_only_only": true,
+      "excluded_endpoint_classes": ["orders", "accounts", "auto_trading"],
+      "enabled": true
+    },
+    {
+      "source_id": "fred_macro",
+      "name": "FRED macro observations",
+      "source_tier": "S",
+      "access_method": "official_api",
+      "url": "https://api.stlouisfed.org/fred/series/observations",
+      "collector_stage": "phase6_live_ready",
+      "output_keys": ["macro_snapshot"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "series_ids": ["DGS10", "DFF", "DEXKOUS", "DCOILWTICO"],
+      "enabled": true
+    },
+    {
+      "source_id": "bls_macro",
+      "name": "BLS public macro time series",
+      "source_tier": "S",
+      "access_method": "official_api",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "collector_stage": "phase6_live_ready_optional_key",
+      "output_keys": ["macro_snapshot"],
+      "briefing_types": [
+        "morning_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "series_ids": ["LNS14000000", "CES0500000003"],
+      "enabled": true
+    },
+    {
+      "source_id": "alpha_vantage_global",
+      "name": "Alpha Vantage global market data",
+      "source_tier": "A",
+      "access_method": "official_api",
+      "url": "https://www.alphavantage.co/documentation/",
+      "collector_stage": "phase6_live_ready",
+      "output_keys": ["macro_snapshot"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "symbols": ["SPY", "QQQ", "SOXX"],
+      "fx_pairs": [
+        {
+          "from_symbol": "USD",
+          "to_symbol": "KRW"
+        }
+      ],
+      "request_interval_seconds": 1.1,
+      "alpha_cache_ttl_seconds": 3600,
+      "max_requests_per_run": 2,
+      "enabled": true
+    },
+    {
+      "source_id": "bok_ecos",
+      "name": "Bank of Korea ECOS",
+      "source_tier": "S",
+      "access_method": "official_api",
+      "url": "https://ecos.bok.or.kr",
+      "collector_stage": "phase6_live_ready_config_required",
+      "output_keys": ["macro_snapshot"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "series": [
+        {
+          "metric_id": "ecos_base_rate",
+          "label": "Bank of Korea base rate",
+          "stat_code": "722Y001",
+          "cycle": "D",
+          "item_code1": "0101000",
+          "unit": "percent",
+          "lookback_days": 14
+        },
+        {
+          "metric_id": "ecos_call_rate_1d_all",
+          "label": "Korea call rate, 1 day, all trades",
+          "stat_code": "817Y002",
+          "cycle": "D",
+          "item_code1": "010101000",
+          "unit": "percent",
+          "lookback_days": 14
+        },
+        {
+          "metric_id": "ecos_korea_gov_bond_5y",
+          "label": "Korea Treasury bond yield, 5 year",
+          "stat_code": "817Y002",
+          "cycle": "D",
+          "item_code1": "010200001",
+          "unit": "percent",
+          "lookback_days": 14
+        },
+        {
+          "metric_id": "ecos_usdkrw_reference",
+          "label": "USD/KRW reference exchange rate",
+          "stat_code": "731Y001",
+          "cycle": "D",
+          "item_code1": "0000001",
+          "unit": "KRW per USD",
+          "lookback_days": 14
+        },
+        {
+          "metric_id": "ecos_usdkrw_close_1530",
+          "label": "USD/KRW close at 15:30",
+          "stat_code": "731Y003",
+          "cycle": "D",
+          "item_code1": "0000003",
+          "unit": "KRW per USD",
+          "lookback_days": 14
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "data_go_kr_market_data",
+      "name": "data.go.kr public market data",
+      "source_tier": "A",
+      "access_method": "official_api",
+      "url": "https://www.data.go.kr",
+      "collector_stage": "phase6_live_ready_config_required",
+      "output_keys": ["market_snapshot", "events"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "endpoints": [
+        {
+          "name": "FSC stock price information",
+          "url": "https://apis.data.go.kr/1160100/service/GetStockSecuritiesInfoService/getStockPriceInfo",
+          "record_type": "stock_price_info",
+          "params": {
+            "resultType": "json"
+          },
+          "num_of_rows": 50,
+          "max_items": 50
+        },
+        {
+          "name": "FSC KRX listed item information",
+          "url": "https://apis.data.go.kr/1160100/service/GetKrxListedInfoService/getItemInfo",
+          "record_type": "listed_company_info",
+          "params": {
+            "resultType": "json"
+          },
+          "num_of_rows": 50,
+          "max_items": 50
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "company_ir",
+      "name": "Company IR and earnings materials",
+      "source_tier": "S",
+      "access_method": "official_webpage",
+      "url": "company_official_ir_pages",
+      "collector_stage": "phase12_live_ready_official_page_registry",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "closing_briefing",
+        "after_hours_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "urls": [
+        {
+          "url": "https://www.samsung.com/global/ir/",
+          "name": "Samsung Electronics IR",
+          "company": "Samsung Electronics",
+          "category": "ir_home",
+          "event_type": "company_ir"
+        },
+        {
+          "url": "https://www.skhynix.com/ir/UI-FR-IR01",
+          "name": "SK hynix IR",
+          "company": "SK hynix",
+          "category": "ir_home",
+          "event_type": "company_ir"
+        },
+        {
+          "url": "https://www.navercorp.com/investment/financial",
+          "name": "NAVER IR financial information",
+          "company": "NAVER",
+          "category": "ir_financials",
+          "event_type": "company_ir"
+        },
+        {
+          "url": "https://www.hyundai.com/worldwide/en/company/ir",
+          "name": "Hyundai Motor IR",
+          "company": "Hyundai Motor",
+          "category": "ir_home",
+          "event_type": "company_ir"
+        },
+        {
+          "url": "https://www.lgensol.com/en/investors",
+          "name": "LG Energy Solution IR",
+          "company": "LG Energy Solution",
+          "category": "ir_home",
+          "event_type": "company_ir"
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "sec_filings",
+      "name": "SEC company filings",
+      "source_tier": "S",
+      "access_method": "official_api",
+      "url": "https://data.sec.gov/submissions/",
+      "collector_stage": "phase12_live_ready_sec_submissions",
+      "output_keys": ["events"],
+      "briefing_types": [
+        "morning_briefing",
+        "weekend_news_briefing",
+        "weekly_strategy_report",
+        "monthly_strategy_report"
+      ],
+      "forms": ["8-K", "10-K", "10-Q", "6-K", "20-F"],
+      "lookback_days_by_briefing": {
+        "morning_briefing": 3,
+        "weekend_news_briefing": 7,
+        "weekly_strategy_report": 14,
+        "monthly_strategy_report": 45
+      },
+      "max_filings_per_cik": 3,
+      "ciks": [
+        {
+          "ticker": "AAPL",
+          "name": "Apple Inc.",
+          "cik": "0000320193"
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft Corporation",
+          "cik": "0000789019"
+        },
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corporation",
+          "cik": "0001045810"
+        },
+        {
+          "ticker": "TSLA",
+          "name": "Tesla, Inc.",
+          "cik": "0001318605"
+        },
+        {
+          "ticker": "TSM",
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "cik": "0001046179"
+        }
+      ],
+      "enabled": true
+    }
+  ],
+  "briefing_requirements": {
+    "morning_briefing": [
+      "dart_disclosures",
+      "naver_news_search",
+      "official_news_rss",
+      "domestic_major_news_rss",
+      "global_high_trust_news_rss",
+      "google_news_rss",
+      "licensed_news_feeds",
+      "fred_macro",
+      "bls_macro",
+      "alpha_vantage_global",
+      "bok_ecos",
+      "data_go_kr_market_data",
+      "company_ir",
+      "sec_filings"
+    ],
+    "morning_intraday_briefing": [
+      "krx_market_snapshot",
+      "krx_investor_flow",
+      "krx_program_trade",
+      "krx_etf_theme_flow",
+      "kis_market_quote",
+      "naver_news_search",
+      "google_news_rss"
+    ],
+    "afternoon_briefing": [
+      "krx_market_snapshot",
+      "krx_investor_flow",
+      "krx_program_trade",
+      "krx_etf_theme_flow",
+      "kis_market_quote",
+      "naver_news_search",
+      "google_news_rss"
+    ],
+    "afternoon_intraday_briefing": [
+      "krx_market_snapshot",
+      "krx_investor_flow",
+      "krx_program_trade",
+      "krx_etf_theme_flow",
+      "kis_market_quote"
+    ],
+    "closing_briefing": [
+      "krx_market_snapshot",
+      "krx_investor_flow",
+      "krx_program_trade",
+      "krx_etf_theme_flow",
+      "kis_market_quote",
+      "kis_market_liquidity",
+      "dart_disclosures",
+      "naver_news_search",
+      "domestic_major_news_rss",
+      "global_high_trust_news_rss",
+      "google_news_rss",
+      "licensed_news_feeds",
+      "fred_macro",
+      "alpha_vantage_global",
+      "bok_ecos",
+      "data_go_kr_market_data",
+      "company_ir"
+    ],
+    "weekend_news_briefing": [
+      "dart_disclosures",
+      "naver_news_search",
+      "official_news_rss",
+      "domestic_major_news_rss",
+      "global_high_trust_news_rss",
+      "google_news_rss",
+      "licensed_news_feeds",
+      "fred_macro",
+      "bls_macro",
+      "alpha_vantage_global",
+      "data_go_kr_market_data",
+      "company_ir",
+      "sec_filings"
+    ],
+    "weekly_strategy_report": [
+      "krx_market_snapshot",
+      "krx_investor_flow",
+      "krx_etf_theme_flow",
+      "dart_disclosures",
+      "naver_news_search",
+      "official_news_rss",
+      "domestic_major_news_rss",
+      "global_high_trust_news_rss",
+      "google_news_rss",
+      "licensed_news_feeds",
+      "fred_macro",
+      "bls_macro",
+      "alpha_vantage_global",
+      "bok_ecos",
+      "data_go_kr_market_data",
+      "company_ir",
+      "sec_filings"
+    ],
+    "monthly_strategy_report": [
+      "krx_market_snapshot",
+      "krx_investor_flow",
+      "krx_etf_theme_flow",
+      "dart_disclosures",
+      "naver_news_search",
+      "official_news_rss",
+      "domestic_major_news_rss",
+      "global_high_trust_news_rss",
+      "google_news_rss",
+      "licensed_news_feeds",
+      "fred_macro",
+      "bls_macro",
+      "alpha_vantage_global",
+      "bok_ecos",
+      "data_go_kr_market_data",
+      "company_ir",
+      "sec_filings"
+    ],
+    "after_hours_briefing": [
+      "dart_disclosures",
+      "naver_news_search",
+      "official_news_rss",
+      "domestic_major_news_rss",
+      "global_high_trust_news_rss",
+      "google_news_rss",
+      "licensed_news_feeds",
+      "nxt_after_hours_delayed",
+      "kis_market_quote",
+      "fred_macro",
+      "alpha_vantage_global",
+      "bok_ecos",
+      "company_ir"
+    ]
+  }
+}

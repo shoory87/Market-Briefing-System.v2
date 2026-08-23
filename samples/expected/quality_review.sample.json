@@ -1,0 +1,170 @@
+{
+  "briefing_type": "morning_intraday_briefing",
+  "schedule_type": "regular",
+  "quality_score": 94,
+  "professional_quality": {
+    "rubric_version": "professional_quality.v1",
+    "threshold": 88,
+    "score": 98,
+    "passed": true,
+    "dimensions": [
+      {
+        "code": "purpose_fit",
+        "label": "목적 적합성",
+        "max_points": 10,
+        "score": 10,
+        "rationale": "장중 브리핑 목적과 수급·거래대금 초점을 확인했다."
+      },
+      {
+        "code": "conclusion_clarity",
+        "label": "핵심 결론 선명도",
+        "max_points": 10,
+        "score": 10,
+        "rationale": "one_line과 analyst_take.core_judgment의 판단 밀도를 확인했다."
+      },
+      {
+        "code": "liquidity_interpretation",
+        "label": "수급 해석",
+        "max_points": 15,
+        "score": 15,
+        "rationale": "외국인·기관 수급과 수급의 질 평가 여부를 확인했다."
+      },
+      {
+        "code": "turnover_etf_program",
+        "label": "거래대금·ETF·프로그램 반영",
+        "max_points": 10,
+        "score": 8,
+        "rationale": "거래대금 위치, ETF 흐름, 프로그램 매매 반영 여부를 확인했다."
+      },
+      {
+        "code": "industry_linkage",
+        "label": "산업·공급망·CAPEX 연결",
+        "max_points": 10,
+        "score": 10,
+        "rationale": "섹터 흐름이 단순 테마가 아니라 산업 맥락과 연결되는지 확인했다."
+      },
+      {
+        "code": "market_character",
+        "label": "전문가 해석과 시장 성격 규정",
+        "max_points": 15,
+        "score": 15,
+        "rationale": "오늘 시장을 구체적인 성격으로 규정했는지 확인했다."
+      },
+      {
+        "code": "risk_balance",
+        "label": "리스크 균형",
+        "max_points": 10,
+        "score": 10,
+        "rationale": "상방 판단과 반대 시나리오가 함께 제시되는지 확인했다."
+      },
+      {
+        "code": "source_handling",
+        "label": "출처·확인 상태 처리",
+        "max_points": 8,
+        "score": 8,
+        "rationale": "핵심 판단과 근거 참조가 연결되어 있는지 확인했다."
+      },
+      {
+        "code": "telegram_readability",
+        "label": "Telegram 가독성",
+        "max_points": 7,
+        "score": 7,
+        "rationale": "분할 제한, 문단 밀도, 첫 화면 판단 노출 여부를 확인했다."
+      },
+      {
+        "code": "prohibited_language_absent",
+        "label": "금지 표현 없음",
+        "max_points": 5,
+        "score": 5,
+        "rationale": "투자 추천으로 오해될 수 있는 직접 표현을 확인했다."
+      }
+    ],
+    "issue_codes": [],
+    "rewrite_targets": [],
+    "evidence_trace": [
+      {
+        "judgment_id": "market_character",
+        "path": "analyst_take.market_character",
+        "statement": "반도체 대형주 중심 수급 확인 장세",
+        "source_refs": [
+          "fixtures/intraday_sample_input.json"
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw",
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ],
+        "rationale": "시장 성격은 거래대금, 외국인·기관 수급, 프로그램 매매의 방향을 함께 묶어 판단한다."
+      },
+      {
+        "judgment_id": "liquidity_quality",
+        "path": "analyst_take.liquidity_quality",
+        "statement": "거래대금은 대형 반도체에 집중되어 질은 양호하지만, 후속 섹터 확산은 아직 제한적이다.",
+        "source_refs": [
+          "fixtures/intraday_sample_input.json"
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw",
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ],
+        "rationale": "수급의 질은 투자자별 순매수 동행 여부와 거래대금 집중도를 함께 본다."
+      },
+      {
+        "judgment_id": "program_trade_view",
+        "path": "analyst_take.program_trade_view",
+        "statement": "프로그램 매매가 KOSPI 하단을 지지하고 있어 장 초반 흐름은 방어적 상승에 가깝다.",
+        "source_refs": [
+          "fixtures/intraday_sample_input.json"
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+        ],
+        "rationale": "프로그램 매매는 장중 지수 하단과 변곡 가능성 판단의 핵심 근거다."
+      },
+      {
+        "judgment_id": "risk_case",
+        "path": "analyst_take.risk_case",
+        "statement": "프로그램 매수가 약해지고 거래대금이 대형주에만 갇히면 장중 탄력은 둔화될 수 있다.",
+        "source_refs": [
+          "fixtures/intraday_sample_input.json"
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw",
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ],
+        "rationale": "리스크는 기존 판단을 약화시킬 수 있는 수급·거래대금 조건으로 제시한다."
+      }
+    ],
+    "reviewer_contract": "schemas/analyst-review.schema.json"
+  },
+  "status": "send_with_review_recommended",
+  "delivery_decision": "send",
+  "block_issues": [],
+  "warn_issues": [
+    {
+      "code": "source_tier_unrated_fixture",
+      "message": "샘플 fixture 소스는 실제 운영 소스 등급이 아니다.",
+      "severity": "warn",
+      "path": "source_refs"
+    }
+  ],
+  "quality_flags": {
+    "has_html_tags": false,
+    "has_buy_sell_recommendation": false,
+    "has_unsupported_numbers": false,
+    "has_unverified_assertion": false,
+    "template_like_output": false,
+    "needs_human_review": false,
+    "has_raw_data_gap_label": false,
+    "has_raw_needs_confirmation_label": false,
+    "professional_quality_below_threshold": false,
+    "needs_professional_rewrite": false
+  },
+  "repair_actions": [],
+  "needs_human_review": false,
+  "review_summary": "발송 가능하지만 리뷰 권장 경고가 있다."
+}

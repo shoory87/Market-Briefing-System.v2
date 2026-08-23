@@ -1,0 +1,320 @@
+{
+  "fixture_id": "closing_sample_input_v1",
+  "fixture_purpose": "장마감 브리핑 Phase 2-4 정상 입력 샘플",
+  "fixture_note": "계약 검증용 합성 데이터이며 실제 시장 기록이 아니다.",
+  "as_of_kst": "2026-06-04 16:10",
+  "briefing_type": "closing_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-04 16:20",
+    "data_cutoff_kst": "2026-06-04 16:10",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "market_snapshot": {
+      "kospi": {
+        "level": 2779.64,
+        "change_pct": 1.14,
+        "trading_value_krw": 9300000000000
+      },
+      "kosdaq": {
+        "level": 879.02,
+        "change_pct": -0.09,
+        "trading_value_krw": 7500000000000
+      },
+      "total_trading_value_krw": 16800000000000,
+      "market_character_candidate": "반도체 수급은 살아남고 2차전지 확산은 약했던 장마감 선택 장세"
+    },
+    "liquidity_snapshot": {
+      "foreign_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 310000000000,
+        "kosdaq_net_buy_krw": -60000000000,
+        "top_net_buy": [
+          {
+            "ticker": "000660",
+            "name": "SK하이닉스",
+            "net_buy_krw": 132000000000
+          },
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 98000000000
+          }
+        ]
+      },
+      "institution_flow": {
+        "source_id": "investor_flow",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 180000000000,
+        "kosdaq_net_buy_krw": 7000000000,
+        "top_net_buy": [
+          {
+            "ticker": "005930",
+            "name": "삼성전자",
+            "net_buy_krw": 64000000000
+          },
+          {
+            "ticker": "010120",
+            "name": "LS ELECTRIC",
+            "net_buy_krw": 29000000000
+          }
+        ]
+      },
+      "foreign_institution_overlap": [
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "sector": "반도체"
+        }
+      ],
+      "program_trade": {
+        "source_id": "program_trade",
+        "verification_status": "confirmed",
+        "kospi_net_buy_krw": 125000000000,
+        "kosdaq_net_buy_krw": 3000000000,
+        "direction": "net_buy"
+      },
+      "etf_theme_flows": [
+        {
+          "theme": "AI 반도체",
+          "net_flow_krw": 96000000000,
+          "flow_direction": "inflow",
+          "source_id": "fixture_etf_theme_flow",
+          "verification_status": "confirmed"
+        },
+        {
+          "theme": "전력 인프라",
+          "net_flow_krw": 18000000000,
+          "flow_direction": "inflow",
+          "source_id": "fixture_etf_theme_flow",
+          "verification_status": "confirmed"
+        },
+        {
+          "theme": "2차전지",
+          "net_flow_krw": -52000000000,
+          "flow_direction": "outflow",
+          "source_id": "fixture_etf_theme_flow",
+          "verification_status": "confirmed"
+        }
+      ]
+    },
+    "events": [
+      {
+        "event_id": "event_401",
+        "headline": "장마감 기준 반도체 대형주 거래대금과 외국인 순매수 집중",
+        "source": "fixture_exchange_feed",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "event_type": "closing_market_flow",
+        "sectors": [
+          "반도체"
+        ],
+        "published_at": "2026-06-04 15:45",
+        "collected_at": "2026-06-04 16:00"
+      },
+      {
+        "event_id": "event_402",
+        "headline": "일부 전력 인프라 종목 장마감 후 공시 가능성 보도",
+        "source": "fixture_media",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "event_type": "media_report",
+        "sectors": [
+          "전력기기"
+        ],
+        "published_at": "2026-06-04 15:55",
+        "collected_at": "2026-06-04 16:05"
+      }
+    ]
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [
+      {
+        "fact_id": "fact_001",
+        "text": "KOSPI와 KOSDAQ 합산 거래대금은 16.8조원이다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          16800000000000
+        ],
+        "data_refs": [
+          "raw_data.market_snapshot.total_trading_value_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_002",
+        "text": "외국인은 KOSPI에서 3100억원 순매수, KOSDAQ에서 600억원 순매도다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          310000000000,
+          -60000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+          "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_004",
+        "text": "기관은 KOSPI에서 1800억원 순매수다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          180000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_003",
+        "text": "KOSPI 프로그램 매매는 1250억원 순매수 방향이다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          125000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_etf_theme_flow_001",
+        "text": "AI 반도체 흐름은 960억원 순매수다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          96000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.etf_theme_flows.0.net_flow_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_etf_theme_flow_002",
+        "text": "전력 인프라 흐름은 180억원 순매수다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          18000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.etf_theme_flows.1.net_flow_krw"
+        ]
+      },
+      {
+        "fact_id": "fact_etf_theme_flow_003",
+        "text": "2차전지 흐름은 520억원 순매도다.",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "numeric_values": [
+          -52000000000
+        ],
+        "data_refs": [
+          "raw_data.liquidity_snapshot.etf_theme_flows.2.net_flow_krw"
+        ]
+      }
+    ],
+    "confirmed_events": [
+      {
+        "event_id": "event_401",
+        "headline": "장마감 기준 반도체 대형주 거래대금과 외국인 순매수 집중",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "unrated",
+        "verification_status": "confirmed",
+        "published_at": "2026-06-04 15:45"
+      }
+    ],
+    "needs_confirmation": [
+      {
+        "event_id": "event_402",
+        "headline": "일부 전력 인프라 종목 장마감 후 공시 가능성 보도",
+        "source": "fixtures/closing_sample_input.json",
+        "source_tier": "C",
+        "verification_status": "needs_confirmation",
+        "published_at": "2026-06-04 15:55"
+      }
+    ],
+    "unsupported_items": []
+  },
+  "expected_analysis_output": {
+    "briefing_type": "closing_briefing",
+    "analyst_take": {
+      "market_character": "반도체 수급은 살아남고 2차전지 확산은 약했던 장마감 선택 장세",
+      "core_judgment": "장마감 핵심 판단은 지수 상승보다 외국인·기관 수급과 거래대금이 반도체 대형주에 남았다는 점이며, 다음 거래일도 이 수급이 이어지는지가 우선 체크포인트다.",
+      "liquidity_quality": "외국인과 기관이 KOSPI 대형주에서 동행해 수급의 질은 양호했지만, KOSDAQ 순매도와 2차전지 ETF 유출은 확산의 한계를 남겼다.",
+      "program_trade_view": "KOSPI 프로그램 순매수는 장마감까지 지수 하단을 방어했고, 다음 거래일 초반에도 방어력 확인이 필요하다.",
+      "sector_rotation_view": "AI 반도체는 거래대금과 ETF 유입이 함께 남았고 전력 인프라는 보조 흐름, 2차전지는 상대적으로 약한 구조다.",
+      "what_matters_tomorrow": "다음 거래일에는 반도체 대형주의 거래대금 유지, 외국인 KOSPI 순매수 지속, 프로그램 매매 방어력이 핵심이다.",
+      "base_case": "기본 시나리오는 반도체 중심 수급이 이어지되 확산은 제한적인 선택 장세가 한 번 더 이어지는 흐름이다.",
+      "tomorrow_checkpoints": [
+        "반도체 대형주 거래대금이 장 초반에도 시장 상위권을 유지하는지",
+        "외국인 KOSPI 순매수가 이어지는지",
+        "프로그램 매매가 지수 하단을 방어하는지"
+      ],
+      "risk_case": "반도체 거래대금이 줄고 프로그램 매매가 약해지면 오늘의 상승 구조는 다음 거래일 초반에 흔들릴 수 있다.",
+      "confidence": "medium"
+    },
+    "narrative_blocks": [
+      {
+        "block_id": "closing_market_structure",
+        "role": "opening",
+        "title": "오늘 시장 구조",
+        "text": "오늘 장마감의 핵심은 지수보다 수급의 위치다. 외국인과 기관 수급은 KOSPI 반도체 대형주에 남았고 거래대금도 그쪽에 집중됐지만, KOSDAQ과 2차전지로 확산되는 힘은 약했다."
+      },
+      {
+        "block_id": "tomorrow_strategy",
+        "role": "analysis",
+        "title": "다음 거래일 전략 포인트",
+        "text": "다음 거래일에는 반도체 거래대금이 유지되는지, 프로그램 매매가 하단을 방어하는지, ETF 자금이 AI 반도체에서 이탈하지 않는지를 우선 확인해야 한다."
+      }
+    ],
+    "analysis_flags": {
+      "template_like_output": false,
+      "has_liquidity_quality_view": true,
+      "has_program_trade_view": true,
+      "has_tomorrow_checkpoints": true
+    }
+  },
+  "analysis_input": {
+    "market_context": {
+      "market_character_candidate": "반도체 수급은 살아남고 2차전지 확산은 약했던 장마감 선택 장세",
+      "what_matters_tomorrow": "반도체 거래대금과 외국인 순매수 지속 여부",
+      "base_case": "반도체 중심 선택 장세"
+    },
+    "liquidity_context": {
+      "foreign_flow_view": "외국인은 KOSPI 반도체 대형주에 집중됐다.",
+      "institution_flow_view": "기관도 KOSPI 대형주에 동행했다.",
+      "program_trade_view": "프로그램 매매는 장마감까지 지수 하단을 방어했다.",
+      "etf_flow_view": "AI 반도체 ETF 유입과 2차전지 ETF 유출이 갈렸다."
+    },
+    "risk_context": {
+      "sector_risks": [
+        "반도체 거래대금이 약해지면 다음 거래일 선택 장세도 흔들릴 수 있다."
+      ],
+      "source_risks": [
+        "전력 인프라 장마감 후 공시 가능성 보도는 공식 확인 전이다."
+      ]
+    }
+  },
+  "source_health": {
+    "krx_market_snapshot": "ok",
+    "investor_flow": "ok",
+    "program_trade": "ok",
+    "etf_theme_flow": "ok",
+    "news_events": "partial"
+  }
+}

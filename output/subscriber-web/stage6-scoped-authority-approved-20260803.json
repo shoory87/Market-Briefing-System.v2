@@ -1,0 +1,78 @@
+{
+  "schema_version": "subscriber_web_stage6_scoped_authority_approved.v1",
+  "recorded_at_kst": "2026-08-03",
+  "status": "AUTHORIZED_SCOPE_CLOUD_RUNTIME_READY_PILOT_PENDING",
+  "authority_source": "latest_user_message",
+  "runtime_remediation_approval": {
+    "recorded_at_kst": "2026-08-03",
+    "firestore_api_enablement": true,
+    "firestore_database_location": "asia-northeast3",
+    "core_endpoint_strategy": "iam_private_run_app",
+    "core_default_url_enabled": true,
+    "core_public_all_users_invoker": false
+  },
+  "target": {
+    "gcp_project": "marketsignalnote-v2",
+    "gcp_region": "asia-northeast3"
+  },
+  "read_only_scope": {
+    "credentialed_provider_probe": true,
+    "resource_level_cloud_run_iap_iam": true,
+    "resource_level_url_map_ssl_dns_tls": true,
+    "firestore_gcs_audit_hmac_validation": true,
+    "cloud_armor_policy_read": true
+  },
+  "mutation_scope": {
+    "registry_push": true,
+    "cloud_run_create_or_deploy": true,
+    "iam_binding_change": true,
+    "secret_manager_change": true,
+    "load_balancer_url_map_tls_change": true,
+    "cloud_armor_change": true,
+    "dns_change": true,
+    "rollback_change": true
+  },
+  "pilot_scope": {
+    "audience_description": "single-person pilot: requester only",
+    "maximum_cohort": 1,
+    "expiry_at_kst": "2026-08-10T18:00:00+09:00",
+    "pilot_owner": "requester",
+    "rollback_owner": "requester",
+    "allowed_channels": ["webpage", "pdf", "telegram"],
+    "real_invite_delivery_approved": true,
+    "telegram_email_payment_social_send_approved": false
+  },
+  "preflight_evidence": {
+    "provider_readonly": "output/subscriber-web/stage6-provider-readonly-20260803.json",
+    "provider_readonly_status": "PASS_READ_ONLY_UNCHANGED",
+    "subscriber_services_present": true,
+    "artifact_registry_repository_present": true,
+    "runtime_service_accounts_present": true,
+    "subscriber_hmac_secrets_present": true,
+    "url_map_present": false,
+    "ssl_certificate_present": false,
+    "cloud_armor_policy_present": false,
+    "dns_zone_present": false,
+    "firestore_api_enabled": true,
+    "firestore_database_present": true,
+    "firestore_database_location": "asia-northeast3"
+  },
+  "mutation_boundary": {
+    "provider_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_email_payment_social_send_count": 0,
+    "approved_cloud_mutations_recorded": true,
+    "approved_cloud_mutation_evidence": "output/subscriber-web/stage6-cloud-runtime-pilot-20260803.json"
+  },
+  "current_gate": {
+    "status": "CUSTOM_EDGE_PENDING_RUNAPP_PILOT_PASS",
+    "reason": "Run.app-only controlled pilot passed with Web public access, real Chromium at three viewports, and IAM-private Core. Final custom-domain pilot remains pending a purchased domain, DNS authority, load balancer, SSL, and Cloud Armor evidence.",
+    "evidence": "output/subscriber-web/stage6-runapp-pilot-20260803.json",
+    "edge_discovery_evidence": "output/subscriber-web/stage6-edge-discovery-20260803.json",
+    "required_before_final_edge_pilot": [
+      "actual public and app hostnames plus DNS zone authority",
+      "URL-map, SSL certificate, DNS, and Cloud Armor resource evidence",
+      "final custom-host browser pilot with rollback observation"
+    ]
+  }
+}

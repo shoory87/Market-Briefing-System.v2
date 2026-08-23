@@ -1,0 +1,38 @@
+{
+  "schema_version": "subscriber_web_stage6_readonly_probe_contract.v1",
+  "status": "PASS_READ_ONLY_SCRIPT_CONTRACT",
+  "artifact": "output/subscriber-web/subscriber-readonly-provider-probe.operator_run.ps1",
+  "artifact_sha256": "b85a6ddc8508209c4480e2154580a01e87a24ecf3cca67a15ea67b20ebe12d64",
+  "renderer": "market_briefing.subscriber_deployment_scripts.render_readonly_probe",
+  "guard": "-ConfirmReadOnly is mandatory",
+  "observed_surfaces": [
+    "gcloud config project",
+    "Cloud Run service descriptions",
+    "Cloud Run IAM policy reads",
+    "IAP settings read",
+    "Cloud Armor policy description when supplied",
+    "URL map description when supplied",
+    "SSL certificate description when supplied"
+  ],
+  "mutation_tokens_absent": true,
+  "artifact_matches_renderer": true,
+  "tests": {
+    "probe_contract_and_deployment_plan": 8,
+    "behavioral_missing_resource_probe": 1,
+    "distributed_rate_limiter": 7,
+    "subscriber_core_and_store": 43,
+    "combined_targeted": 59,
+    "full_repository_suite": 1126,
+    "compileall": "PASS"
+  },
+  "execution": {
+    "provider_probe_executed": true,
+    "provider_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_email_payment_social_send_count": 0
+  },
+  "limitations": [
+    "Resource-level provider reads remain deferred until scoped project and region are confirmed.",
+    "This contract does not authorize registry push, deployment, IAM, Secret Manager, DNS, load balancer, or Cloud Armor changes."
+  ]
+}

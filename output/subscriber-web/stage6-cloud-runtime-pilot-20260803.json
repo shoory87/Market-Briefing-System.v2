@@ -1,0 +1,67 @@
+{
+  "schema_version": "subscriber_web_stage6_cloud_runtime_pilot.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "PASS_RUNTIME_EDGE_PENDING",
+  "project": "marketsignalnote-v2",
+  "region": "asia-northeast3",
+  "image": {
+    "ref": "asia-northeast3-docker.pkg.dev/marketsignalnote-v2/market-briefing/subscriber:stage6-runtime-20260803-auth-fix",
+    "digest": "sha256:fc457745e016fda617a958687c26d543d35cd1386209aa449541de65cbeccc5b"
+  },
+  "services": {
+    "core": {
+      "name": "subscriber-core",
+      "revision": "subscriber-core-00014-5hh",
+      "traffic_percent": 100,
+      "ingress": "all",
+      "iam_private": true,
+      "all_users_invoker": false
+    },
+    "web": {
+      "name": "subscriber-web",
+      "revision": "subscriber-web-00017-8gc",
+      "traffic_percent": 100,
+      "ingress": "internal-and-cloud-load-balancing",
+      "all_users_invoker": false
+    }
+  },
+  "runtime_prerequisites": {
+    "firestore_api_enabled": true,
+    "firestore_database_location": "asia-northeast3",
+    "secret_manager_sdk_image_dependency": true,
+    "hmac_secret_names_configured": true,
+    "service_identity_invoker_grants": true
+  },
+  "observed": {
+    "core_healthz": 200,
+    "real_invite_created_once": true,
+    "real_invite_consumed_once": true,
+    "session_expiry_timezone": "+09:00",
+    "core_public_sitemap_status": 200,
+    "core_public_sitemap_items": 1,
+    "issue_id": "weekly-2026-08-03",
+    "public_version_id": "release-980107a086c906e6bb5b2802b60afee308c15c5563324b666fad39726a41104b",
+    "core_html_status": 200,
+    "core_html_bytes": 8613,
+    "core_html_metadata": true,
+    "core_pdf_status": 200,
+    "core_pdf_bytes": 251102,
+    "core_pdf_metadata": true,
+    "web_home_status": 200,
+    "web_weekly_status": 200,
+    "web_sitemap_status": 200
+  },
+  "mutation_safety": {
+    "telegram_send_count": 0,
+    "email_payment_social_send_count": 0,
+    "temporary_test_iam_removed": true,
+    "web_ingress_restored": "internal-and-cloud-load-balancing",
+    "web_hosts_restored": ["briefings.example.com", "app.briefings.example.com"]
+  },
+  "remaining_gate": [
+    "actual public/app host and DNS zone",
+    "load-balancer URL-map/SSL/DNS",
+    "Cloud Armor",
+    "final edge browser pilot"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "as_of_kst": "2026-06-03 10:30",
+  "briefing_type": "morning_intraday_briefing",
+  "verified_facts": [
+    {
+      "fact_id": "fact_001",
+      "text": "KOSPI와 KOSDAQ 합산 거래대금은 7.8조원이다.",
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "unrated",
+      "verification_status": "confirmed",
+      "numeric_values": [
+        7800000000000
+      ],
+      "data_refs": [
+        "raw_data.market_snapshot.total_trading_value_krw"
+      ]
+    },
+    {
+      "fact_id": "fact_002",
+      "text": "외국인은 KOSPI에서 1850억원 순매수, KOSDAQ에서 280억원 순매도다.",
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "unrated",
+      "verification_status": "confirmed",
+      "numeric_values": [
+        185000000000,
+        -28000000000
+      ],
+      "data_refs": [
+        "raw_data.liquidity_snapshot.foreign_flow.kospi_net_buy_krw",
+        "raw_data.liquidity_snapshot.foreign_flow.kosdaq_net_buy_krw"
+      ]
+    },
+    {
+      "fact_id": "fact_003",
+      "text": "KOSPI 프로그램 매매는 1280억원 순매수 방향이다.",
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "unrated",
+      "verification_status": "confirmed",
+      "numeric_values": [
+        128000000000
+      ],
+      "data_refs": [
+        "raw_data.liquidity_snapshot.program_trade.kospi_net_buy_krw"
+      ]
+    },
+    {
+      "fact_id": "fact_004",
+      "text": "기관은 KOSPI에서 920억원 순매수다.",
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "unrated",
+      "verification_status": "confirmed",
+      "numeric_values": [
+        92000000000
+      ],
+      "data_refs": [
+        "raw_data.liquidity_snapshot.institution_flow.kospi_net_buy_krw"
+      ]
+    }
+  ],
+  "confirmed_events": [
+    {
+      "event_id": "event_001",
+      "headline": "AI 서버 투자 확대 기대가 반도체 장비와 메모리 수급에 반영",
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "unrated",
+      "verification_status": "confirmed",
+      "published_at": "2026-06-03 09:20"
+    }
+  ],
+  "needs_confirmation": [
+    {
+      "event_id": "event_002",
+      "headline": "전력기기 수주 확대 가능성 보도",
+      "source": "fixtures/intraday_sample_input.json",
+      "source_tier": "C",
+      "verification_status": "needs_confirmation",
+      "published_at": "2026-06-03 10:05"
+    }
+  ],
+  "unsupported_items": [],
+  "source_health": {
+    "krx_market_snapshot": "ok",
+    "investor_flow": "ok",
+    "program_trade": "ok",
+    "etf_theme_flow": "ok",
+    "news_events": "partial"
+  }
+}

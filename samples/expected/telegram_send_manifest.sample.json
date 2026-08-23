@@ -1,0 +1,53 @@
+{
+  "schema_version": "telegram_send_manifest.v1",
+  "created_at_kst": "2026-06-12 20:00",
+  "briefing_type": "afternoon_briefing",
+  "as_of_kst": "2026-06-12 12:20",
+  "run_dir": "outputs/phase13_sample/2026-06-12/afternoon_briefing",
+  "send_mode": "dry_run",
+  "dispatch_decision": "ready_to_send",
+  "dispatch_status": "ready",
+  "idempotency_key": "afternoon_briefing:2026-06-12T12:20:sample_hash:chat_hash",
+  "api_call_performed": false,
+  "live_send_confirmed": false,
+  "delivery_policy": {
+    "schedule_type": "regular",
+    "delivery_mode": "fixed_send",
+    "send_time_kst": "12:30",
+    "data_cutoff_kst": "12:20",
+    "quality_gate_decision": "send",
+    "quality_score": 94,
+    "professional_quality_score": 98,
+    "trigger_required": false,
+    "trigger_present": true,
+    "max_parts": 3
+  },
+  "input_artifacts": {
+    "final_briefing": "final_briefing.json",
+    "structured_briefing": "structured_briefing.json",
+    "quality_review": "quality_review.json",
+    "analyst_review": "analyst_review.json",
+    "telegram_preview": "telegram_preview.txt"
+  },
+  "payload": {
+    "parse_mode": "none",
+    "disable_web_page_preview": true,
+    "bot_token_env": "TELEGRAM_BOT_TOKEN",
+    "chat_id_env": "TELEGRAM_CHAT_ID",
+    "message_thread_id_env": "",
+    "parts": [
+      {
+        "part_index": 1,
+        "source_final_part_index": 1,
+        "text": "오후장은 오전 시나리오가 아직 훼손되지 않았는지 수급과 거래대금으로 확인하는 구간입니다.",
+        "char_count": 55
+      }
+    ]
+  },
+  "attempts": [],
+  "error_summary": [],
+  "notes": [
+    "dry_run mode does not call Telegram API.",
+    "payload text is copied from final_briefing.parts without rewriting."
+  ]
+}

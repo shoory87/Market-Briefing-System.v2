@@ -1,0 +1,51 @@
+{
+  "assets": [
+    {
+      "asset_id": "report_html",
+      "channel": "html",
+      "checksum": "f4f69f7582e203e21b138f96690deae73b4b88a803769020086564739e2feac6",
+      "format": "html",
+      "generation_status": "GENERATED",
+      "height": null,
+      "mime_type": "text/html; charset=utf-8",
+      "object_key": "publications/2026-08-03/weekly_strategy_report/market-briefing-weekly-strategy-report-abc12/6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa/report.html",
+      "page_count": null,
+      "qa_status": "QA_PASS",
+      "width": null
+    },
+    {
+      "asset_id": "report_pdf",
+      "channel": "pdf",
+      "checksum": "4843f614f6f2b0f2897f7f4d5de4a2e00e85c970d07dcfce530cc4df464c71a5",
+      "format": "pdf",
+      "generation_status": "GENERATED",
+      "height": null,
+      "mime_type": "application/pdf",
+      "object_key": "publications/2026-08-03/weekly_strategy_report/market-briefing-weekly-strategy-report-abc12/6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa/report.pdf",
+      "page_count": null,
+      "qa_status": "QA_PASS",
+      "width": null
+    }
+  ],
+  "identity": {
+    "briefing_type": "weekly_strategy_report",
+    "content_hash": "6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa",
+    "created_at": "2026-08-03T20:05:00+09:00",
+    "date_kst": "2026-08-03",
+    "namespace": "market-briefing-weekly-strategy-report-abc12",
+    "package_version": "publication-renderer.v1",
+    "schema_version": "publication_package.v1",
+    "source_artifact_hashes": {
+      "analyst_review.json": "563550a1bc160737e2af3144b6a2cc7e79d75314a3d131a0ed03a531d3f7851d",
+      "durable_output_manifest.json": "6ec128f71ee94b5331d95f97d006a94015d0bd0a7b9b360e1495f496d8da2091",
+      "final_briefing.json": "01021b4b08b6f299cabb456e799dfac831dc7f58ac31a77317cba78a850f4682",
+      "quality_review.json": "56ee60b17284f0e158b7a7d647d0f1c13952cbd708bd7327f8cf158d44e43306",
+      "scheduled_job_run_manifest.json": "bee6edd885496937a7058ff5b7e1db19353c24775d617b04a160b3056a2fbef8",
+      "structured_briefing.json": "e92794d446977b9ff4d848ac2c5bf80d6c4d9d8263f0f70c8e0192645e735977"
+    }
+  },
+  "immutable_prefix": "publications/2026-08-03/weekly_strategy_report/market-briefing-weekly-strategy-report-abc12/6fb2c715229b56eb6b74312f9c4b4db1aeb892ccc3f1fa62fdad6f7f22c371fa",
+  "package_checksum": "6f7b51bdfbce6f84e7c4ba468feee78abaa9cbccdd980dcd069cf765e4396b73",
+  "schema_version": "publication_manifest.v1",
+  "status": "QA_PASS"
+}

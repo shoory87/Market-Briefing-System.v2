@@ -1,0 +1,38 @@
+{
+  "fixture_id": "afternoon_intraday_briefing_skeleton_v1",
+  "fixture_purpose": "오후장중 브리핑 최소 입력 골격",
+  "as_of_kst": "2026-06-03 14:10",
+  "briefing_type": "afternoon_intraday_briefing",
+  "timezone": "Asia/Seoul",
+  "delivery_schedule": {
+    "send_at_kst": "2026-06-03 14:20",
+    "data_cutoff_kst": "2026-06-03 14:10",
+    "cutoff_rule": "send_at_kst - 10m",
+    "schedule_type": "regular",
+    "delivery_required": true,
+    "quality_gate_mode": "repair_then_send"
+  },
+  "raw_data": {
+    "afternoon_market_snapshot": {},
+    "program_trade_shift": {},
+    "sector_leadership_status": {},
+    "foreign_flow": {},
+    "institution_flow": {},
+    "closing_watchpoints": []
+  },
+  "expected_evidence_pack": {
+    "verified_facts": [],
+    "confirmed_events": [],
+    "needs_confirmation": [],
+    "unsupported_items": []
+  },
+  "analysis_input": {
+    "market_context": {
+      "market_character_candidate": "",
+      "afternoon_flow_persistence": "",
+      "closing_risk": ""
+    },
+    "liquidity_context": {}
+  },
+  "source_health": {}
+}

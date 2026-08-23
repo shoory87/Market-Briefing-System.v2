@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/structured-briefing.schema.json",
+  "title": "Structured Briefing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "briefing_type",
+    "title",
+    "datetime_kst",
+    "purpose",
+    "reader_question",
+    "one_line",
+    "market_character",
+    "delivery_policy",
+    "analyst_take",
+    "narrative_blocks",
+    "summary_bullets",
+    "sections",
+    "source_refs",
+    "risk_notes",
+    "quality_flags",
+    "style_directives",
+    "telegram",
+    "pdf"
+  ],
+  "properties": {
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datetime_kst": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reader_question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "one_line": {
+      "type": "string",
+      "minLength": 1
+    },
+    "market_character": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delivery_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schedule_type",
+        "delivery_required",
+        "quality_gate_mode"
+      ],
+      "properties": {
+        "schedule_type": {
+          "type": "string",
+          "enum": [
+            "regular",
+            "non_regular"
+          ]
+        },
+        "delivery_required": {
+          "type": "boolean"
+        },
+        "conditional_trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quality_gate_mode": {
+          "type": "string",
+          "enum": [
+            "repair_then_send",
+            "gate_then_send"
+          ]
+        }
+      }
+    },
+    "analyst_take": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "market_character",
+        "core_judgment"
+      ],
+      "properties": {
+        "market_character": {
+          "type": "string",
+          "minLength": 1
+        },
+        "core_judgment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_case": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "narrative_blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/narrative_block"
+      }
+    },
+    "summary_bullets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "source-ref.schema.json"
+      }
+    },
+    "judgment_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/judgment_ref"
+      }
+    },
+    "risk_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "has_html_tags",
+        "has_buy_sell_recommendation",
+        "has_unsupported_numbers",
+        "has_unverified_assertion",
+        "template_like_output",
+        "needs_human_review"
+      ],
+      "properties": {
+        "has_html_tags": {
+          "type": "boolean"
+        },
+        "has_buy_sell_recommendation": {
+          "type": "boolean"
+        },
+        "has_unsupported_numbers": {
+          "type": "boolean"
+        },
+        "has_unverified_assertion": {
+          "type": "boolean"
+        },
+        "template_like_output": {
+          "type": "boolean"
+        },
+        "needs_human_review": {
+          "type": "boolean"
+        },
+        "has_raw_data_gap_label": {
+          "type": "boolean"
+        },
+        "has_raw_needs_confirmation_label": {
+          "type": "boolean"
+        }
+      }
+    },
+    "style_directives": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "telegram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_parts",
+        "target_parts",
+        "parts"
+      ],
+      "properties": {
+        "max_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "target_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pdf": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "enabled",
+        "sections"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "sections": {
+          "type": "array"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "narrative_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_id",
+        "role",
+        "title",
+        "text"
+      ],
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "section_id",
+        "title",
+        "lines"
+      ],
+      "properties": {
+        "section_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "analyst_comment": {
+          "type": "string"
+        },
+        "data_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "judgment_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "judgment_id",
+        "path",
+        "statement",
+        "source_refs",
+        "data_refs",
+        "rationale"
+      ],
+      "properties": {
+        "judgment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

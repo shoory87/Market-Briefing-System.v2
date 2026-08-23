@@ -1,0 +1,60 @@
+{
+  "schema_version": "subscriber_web_stage6_runapp_pilot.v1",
+  "verification_date_kst": "2026-08-03",
+  "status": "PASS_RUNAPP_CONTROLLED_PILOT_CUSTOM_EDGE_PENDING",
+  "project": "marketsignalnote-v2",
+  "region": "asia-northeast3",
+  "image_digest": "sha256:fc457745e016fda617a958687c26d543d35cd1386209aa449541de65cbeccc5b",
+  "services": {
+    "web": {
+      "revision": "subscriber-web-00018-hmk",
+      "traffic_percent": 100,
+      "ingress": "all",
+      "public_invoker": true,
+      "public_host": "subscriber-web-492797937833.asia-northeast3.run.app",
+      "app_host": "subscriber-web-hxzxky4odq-du.a.run.app"
+    },
+    "core": {
+      "revision": "subscriber-core-00014-5hh",
+      "traffic_percent": 100,
+      "iam_private": true,
+      "invoker_members": [
+        "serviceAccount:market-briefing-dashboard@marketsignalnote-v2.iam.gserviceaccount.com",
+        "serviceAccount:subscriber-web-runtime@marketsignalnote-v2.iam.gserviceaccount.com"
+      ]
+    }
+  },
+  "http_smoke": {
+    "public_home": {"status": 200, "bytes": 876},
+    "public_sitemap": {"status": 200, "bytes": 147},
+    "public_weekly": {"status": 200, "bytes": 1558},
+    "app_invite": {"status": 200, "bytes": 861},
+    "app_without_session": {"path": "/app", "status": 404}
+  },
+  "real_chromium": {
+    "viewports": [375, 768, 1280],
+    "weekly_statuses": [200, 200, 200],
+    "lang": "ko",
+    "main_skip_link": true,
+    "no_horizontal_overflow": true,
+    "app_invite_status": 200,
+    "app_invite_title": "Subscriber invitation",
+    "app_invite_form": true,
+    "page_error_count": 0
+  },
+  "safety_boundary": {
+    "custom_domain_resources_created": false,
+    "telegram_send_count": 0,
+    "email_payment_social_send_count": 0,
+    "core_public_invoker": false,
+    "pilot_expiry_at_kst": "2026-08-10T18:00:00+09:00",
+    "pilot_owner": "requester",
+    "rollback_owner": "requester"
+  },
+  "remaining_gate": [
+    "custom public/app domain",
+    "global external HTTPS load balancer",
+    "Google-managed SSL",
+    "Cloud Armor and DNS evidence"
+  ]
+}

@@ -1,0 +1,51 @@
+name: 기능 요청
+description: 새로운 기능 또는 브리핑 처리 흐름을 제안한다.
+title: "[Feature] "
+labels:
+  - feature
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표
+      description: 이 기능이 해결하려는 문제를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 포함 범위
+      description: 이번 작업에 포함할 범위를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: 제외 범위
+      description: 이번 작업에서 하지 않을 것을 적는다.
+    validations:
+      required: true
+  - type: dropdown
+    id: briefing_type
+    attributes:
+      label: 관련 브리핑
+      options:
+        - 오전
+        - 오전장중
+        - 오후
+        - 오후장중
+        - 장마감
+        - 주말뉴스
+        - 시간외
+        - 주간 전략 리포트
+        - 월간 전략 리포트
+        - 공통
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 완료 기준
+      description: 테스트와 검수 가능한 기준을 적는다.
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+{
+  "schema_version": "subscriber_web_stage5_edge_policy_readiness.v1",
+  "status": "DESIGN_CONTRACT_RECORDED",
+  "source": "docs/superpowers/specs/2026-08-01-subscriber-web-publishing-design.md",
+  "hosts": {
+    "public": "briefings.example.com",
+    "private": "app.briefings.example.com"
+  },
+  "required_topology": {
+    "front_door": "external_https_load_balancer",
+    "cloud_armor": "edge_ip_overload_mitigation_only",
+    "cloud_run_ingress": "internal_and_cloud_load_balancing",
+    "default_run_app_url": "disabled",
+    "core_public_load_balancer_route": "excluded",
+    "hsts_preload": "after_https_verification_and_separate_approval"
+  },
+  "ownership_boundary": "Cloud Armor absorbs edge abuse; Core enforces subscriber entitlement and per-subscriber limits.",
+  "provider_verification": "DEFERRED",
+  "mutation_performed": false,
+  "cloud_or_public_rollout": "DEFERRED"
+}

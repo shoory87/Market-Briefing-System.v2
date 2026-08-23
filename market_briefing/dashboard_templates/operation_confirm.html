@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}최종 확인 · MarketSignalNote{% endblock %}
+{% block content %}
+<a class="back-link" href="/operations">운영 제어로 돌아가기</a>
+<header class="confirmation-header">
+  <p class="eyebrow">2단계 확인 · {{ result.plan.risk.value|upper }}</p>
+  <h1>최종 확인</h1>
+  <p>아래 영향과 대상을 확인한 뒤 한 번만 실행할 수 있습니다.</p>
+</header>
+
+<section class="confirmation-panel{% if result.plan.telegram_api_possible %} is-live{% endif %}" aria-labelledby="confirmation-impact-title">
+  <div class="confirmation-summary">
+    <div><span>작업</span><strong>{{ operation_labels.get(result.plan.kind.value, result.plan.kind.value) }}</strong></div>
+    <div><span>대상</span><strong>{{ result.plan.targets|length }}종</strong></div>
+    <div><span>모델 호출 상한</span><strong>{{ result.plan.provider_call_budget_total }}회</strong></div>
+    <div><span>Telegram 가능성</span><strong>{% if result.plan.telegram_api_possible %}있음{% else %}없음{% endif %}</strong></div>
+  </div>
+  <div class="confirmation-impact">
+    <h2 id="confirmation-impact-title">영향 요약</h2>
+    <ul>{% for line in result.plan.impact_summary_ko %}<li>{{ line }}</li>{% endfor %}</ul>
+  </div>
+  <div class="confirmation-targets">
+    <h2>변경 대상</h2>
+    <div class="confirmation-target-list">
+      {% for target in result.plan.targets %}
+      <div>
+        <strong>{{ briefing_labels.get(target.briefing_type, target.briefing_type) }}</strong>
+        <span>분석 {{ llm_labels.get(target.llm_mode, '유지') }} · Telegram {{ telegram_labels.get(target.telegram_mode, '유지') }} · 자동 실행 {{ scheduler_labels.get(target.scheduler_action, '유지') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="confirmation-expiry">확인 토큰은 {{ result.expires_at.strftime('%H:%M:%S') }}까지 유효하며 한 번만 사용할 수 있습니다.</p>
+  <form class="confirmation-actions" method="post" action="/operations/confirm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="confirmation_token" value="{{ result.confirmation_token }}">
+    <a href="/operations">취소</a>
+    <button class="{% if result.plan.telegram_api_possible %}button-danger{% endif %}" type="submit">영향을 확인하고 실행</button>
+  </form>
+</section>
+{% endblock %}

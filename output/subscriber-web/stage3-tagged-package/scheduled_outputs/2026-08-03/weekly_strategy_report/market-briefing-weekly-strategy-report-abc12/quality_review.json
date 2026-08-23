@@ -1,0 +1,10 @@
+{
+  "schema_version": "quality_review.v1",
+  "quality_score": 97,
+  "delivery_decision": "send",
+  "block_issues": [],
+  "professional_quality": {
+    "score": 97,
+    "passed": true
+  }
+}

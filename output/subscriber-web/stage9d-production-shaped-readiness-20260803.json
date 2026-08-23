@@ -1,0 +1,63 @@
+{
+  "goal_status": "PASS",
+  "next_approval_gate": [
+    "Cloud Scheduler job creation",
+    "subscriber-core roles/run.invoker binding",
+    "dedicated GCS freshness prefix and IAM condition",
+    "any Pub/Sub publication or outbound send"
+  ],
+  "observed": {
+    "enabled_monitoring_policy_count": 5,
+    "enabled_scheduler_job_count": 9,
+    "monitoring_policy_count": 5,
+    "notification_channel_listing": "validation_gap",
+    "pubsub_subscription_count": 1,
+    "pubsub_topic_count": 1,
+    "scheduler_invoker_present": false,
+    "scheduler_job_count": 9,
+    "subscriber_core_target_count": 0,
+    "subscriber_freshness_topic_present": false
+  },
+  "plan": {
+    "admin_alert_topic_reused": false,
+    "allowed_channels_valid": true,
+    "api_call_performed": false,
+    "deadline_seconds": 180,
+    "external_delivery": "disabled",
+    "gcs_prefix": "subscriber_freshness_idempotency",
+    "job_name": "scheduler-subscriber-freshness",
+    "oidc_audience_ref_redacted": true,
+    "pilot_expiry_present": true,
+    "pilot_owner_present": true,
+    "pilot_subject_present": true,
+    "project_id": "marketsignalnote-v2",
+    "pubsub_publish_enabled": false,
+    "region": "asia-northeast3",
+    "retry_max_attempts": 3,
+    "rollback_owner_present": true,
+    "schedule": "5 8 * * 1-5",
+    "schedule_key": "both",
+    "scheduler_identity_ref_redacted": true,
+    "target_route": "/core/ops/publication-freshness/scheduled",
+    "time_zone": "Asia/Seoul"
+  },
+  "schema_version": "subscriber_scheduler_production_readiness.v1",
+  "stage": "9D",
+  "validation": {
+    "failure_categories": [],
+    "status": "PASS"
+  },
+  "verification": {
+    "cloud_scheduler_mutation": false,
+    "email_api_calls": 0,
+    "gcs_production_write": false,
+    "iam_mutation": false,
+    "mutation_performed": false,
+    "payment_api_calls": 0,
+    "pubsub_publish_count": 0,
+    "scope": "local_read_only_dry_run",
+    "social_api_calls": 0,
+    "source_stage": "stage9b-readiness-20260803",
+    "telegram_api_calls": 0
+  }
+}

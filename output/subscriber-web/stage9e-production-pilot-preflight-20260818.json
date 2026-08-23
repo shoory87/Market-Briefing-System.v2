@@ -1,0 +1,104 @@
+{
+  "schema_version": "subscriber_scheduler_production_pilot_preflight.v1",
+  "stage": "9E",
+  "date_kst": "2026-08-18",
+  "goal_status": "PASS_READ_ONLY_PREFLIGHT",
+  "pilot_readiness": "BLOCKED_EXPIRED_REAPPROVAL_REQUIRED",
+  "scope": "redacted_read_only_gcp_and_runapp_preflight",
+  "observed": {
+    "project": "marketsignalnote-v2",
+    "region": "asia-northeast3",
+    "project_explicitly_selected_for_probes": true,
+    "active_account_present": true,
+    "scheduler": {
+      "probe": "ok",
+      "job_count": 9,
+      "enabled_job_count": 9,
+      "subscriber_core_target_count": 0
+    },
+    "subscriber_core": {
+      "service_probe": "ok",
+      "service_present": true,
+      "ready_revision_present": true,
+      "run_app_uri_present": true,
+      "raw_uri_recorded": false,
+      "iam_probe": "ok",
+      "invoker_role_binding_count": 1,
+      "invoker_member_count": 2,
+      "invoker_member_classes": ["serviceAccount"],
+      "scheduler_invoker_present": false
+    },
+    "pubsub": {
+      "topics_probe": "ok",
+      "topic_count": 1,
+      "admin_alert_topic_present": true,
+      "subscriber_freshness_topic_present": false,
+      "subscriptions_probe": "ok",
+      "subscription_count": 1,
+      "admin_alert_subscription_present": true,
+      "publish_count": 0
+    },
+    "monitoring": {
+      "probe": "ok",
+      "policy_count": 5,
+      "enabled_policy_count": 5,
+      "notification_channel_listing": "validation_gap",
+      "validation_gap_reason": "notification-channel listing was unavailable; absence was not inferred"
+    },
+    "storage": {
+      "buckets_probe": "ok",
+      "bucket_count": 2,
+      "production_write_performed": false
+    }
+  },
+  "comparison_with_20260803": {
+    "legacy_scheduler_or_core_target_reuse": "unchanged_absent",
+    "admin_alert_pair_reuse": "unchanged_absent",
+    "subscriber_freshness_topic": "unchanged_absent",
+    "core_invoker_members": "two_service_account_members; refreshed report distinguishes one role binding from its two members",
+    "monitoring_policy_count": "unchanged_5_enabled",
+    "storage_bucket_count": "unchanged_2"
+  },
+  "proposal": {
+    "previous_pilot_expiry": "2026-08-10 18:00 KST",
+    "renewed_expiry": null,
+    "renewed_pilot_authority": false,
+    "required_before_execution": [
+      "new explicit approval for one Scheduler, one subscriber-core invoker binding, and one dedicated GCS prefix",
+      "new fixed expiry and named rollback owner",
+      "immediate pre-execution check of Core revision, OIDC audience, identity, and rollback scope"
+    ],
+    "forbidden_in_any_renewed_pilot": [
+      "legacy briefing Scheduler reuse",
+      "Admin Alert Pub/Sub reuse or publication",
+      "Telegram or other external delivery",
+      "DNS, SSL, URL-map, Cloud Armor, or custom-domain changes"
+    ]
+  },
+  "final_review": {
+    "verdict": "BLOCKED_EXPIRED_REAPPROVAL_REQUIRED",
+    "reason": "the 2026-08-10 pilot expiry has passed; this read-only preflight does not renew execution authority",
+    "rollback_scope_if_new_pilot_is_later_approved": [
+      "disable or remove only the new Scheduler job",
+      "remove only the new subscriber-core invoker binding",
+      "remove only the new freshness GCS prefix/IAM configuration",
+      "leave the existing Admin Alert Telegram topic and subscription untouched"
+    ]
+  },
+  "verification": {
+    "read_only_commands_only": true,
+    "mutation_count": 0,
+    "cloud_scheduler_mutation": false,
+    "iam_mutation": false,
+    "gcs_production_write": false,
+    "pubsub_publish_count": 0,
+    "telegram_api_calls": 0,
+    "email_api_calls": 0,
+    "payment_api_calls": 0,
+    "social_api_calls": 0,
+    "raw_accounts_recorded": false,
+    "raw_iam_recorded": false,
+    "raw_urls_recorded": false,
+    "raw_pubsub_payloads_recorded": false
+  }
+}

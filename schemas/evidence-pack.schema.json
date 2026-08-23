@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-briefing-system.v2/schemas/evidence-pack.schema.json",
+  "title": "Evidence Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of_kst",
+    "briefing_type",
+    "verified_facts",
+    "confirmed_events",
+    "needs_confirmation",
+    "unsupported_items",
+    "source_health"
+  ],
+  "properties": {
+    "as_of_kst": {
+      "type": "string",
+      "minLength": 1
+    },
+    "briefing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verified_facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      }
+    },
+    "confirmed_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "needs_confirmation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "unsupported_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unsupported_item"
+      }
+    },
+    "source_health": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact_id",
+        "text",
+        "source",
+        "source_tier",
+        "verification_status",
+        "numeric_values"
+      ],
+      "properties": {
+        "fact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_tier": {
+          "type": "string",
+          "enum": [
+            "S",
+            "A",
+            "B",
+            "C",
+            "unrated"
+          ]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "needs_confirmation",
+            "unsupported",
+            "conflicting"
+          ]
+        },
+        "numeric_values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "data_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "event_id",
+        "headline",
+        "source",
+        "source_tier",
+        "verification_status"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_tier": {
+          "type": "string",
+          "enum": [
+            "S",
+            "A",
+            "B",
+            "C",
+            "unrated"
+          ]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "needs_confirmation",
+            "unsupported",
+            "conflicting"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        }
+      }
+    },
+    "unsupported_item": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "item_id",
+        "reason"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

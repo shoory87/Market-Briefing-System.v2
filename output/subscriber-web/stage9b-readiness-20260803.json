@@ -1,0 +1,77 @@
+{
+  "schema_version": "subscriber_scheduler_pubsub_readiness_stage9b.v1",
+  "stage": "9B-readiness",
+  "goal_status": "PASS",
+  "scope": "read-only approval pack for future Subscriber freshness Scheduler/Core/GCS wiring",
+  "observed": {
+    "project": "marketsignalnote-v2",
+    "region": "asia-northeast3",
+    "active_gcloud_account_present": true,
+    "scheduler": {
+      "job_count": 9,
+      "enabled_job_count": 9,
+      "subscriber_core_target_count": 0,
+      "target_class": "existing Cloud Run Job run API",
+      "mutation_performed": false
+    },
+    "pubsub": {
+      "topic_count": 1,
+      "subscription_count": 1,
+      "existing_pair_class": "Admin Alert Telegram relay",
+      "subscriber_freshness_topic_present": false,
+      "publish_count": 0
+    },
+    "subscriber_core": {
+      "service_ready": true,
+      "invoker_member_classes": ["dashboard_admin", "subscriber_web"],
+      "scheduler_invoker_present": false,
+      "current_revision": "subscriber-core-00021-bq5"
+    },
+    "service_accounts": {
+      "scheduler_identity_present": true,
+      "subscriber_core_runtime_present": true,
+      "admin_alert_push_identity_present": true
+    },
+    "monitoring": {
+      "policy_count": 5,
+      "enabled_policy_count": 5,
+      "notification_channel_listing": "validation_gap",
+      "validation_gap_reason": "gcloud beta monitoring channels component unavailable; channel absence was not inferred"
+    }
+  },
+  "proposed_next_change_not_executed": {
+    "scheduler_job": "scheduler-subscriber-freshness",
+    "schedule": "weekday 08:05 KST",
+    "target_route": "/core/ops/publication-freshness/scheduled",
+    "auth": "OIDC current Core audience",
+    "caller_kind": "subscriber_scheduler",
+    "gcs_prefix": "subscriber_freshness_idempotency",
+    "existing_admin_alert_topic_reuse": false,
+    "expiry": "2026-08-10 18:00 KST",
+    "pilot_subject": "슈리",
+    "rollback_owner": "슈리"
+  },
+  "verification": {
+    "read_only_probe_exit_status": "PASS",
+    "evidence_json_validation": "PASS",
+    "stage9a_regression_tests": 37,
+    "stage9a_regression_status": "PASS",
+    "mutation_count": 0,
+    "pubsub_publish_count": 0,
+    "telegram_api_calls": 0,
+    "email_api_calls": 0,
+    "payment_api_calls": 0,
+    "social_api_calls": 0,
+    "secret_values_recorded": false,
+    "raw_pubsub_payloads_recorded": false
+  },
+  "approval_required_before_stage9b_execution": [
+    "Cloud Scheduler job creation",
+    "subscriber-core scheduler caller code/config deployment",
+    "roles/run.invoker binding for scheduler identity",
+    "GCS idempotency production prefix and IAM condition",
+    "any Pub/Sub publication or alert relay",
+    "any Telegram send"
+  ],
+  "next_goal": "Implement and locally verify the dedicated subscriber_scheduler caller kind and durable runner wiring before any cloud mutation."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "subscriber_web_stage6_approval_matrix.v1",
+  "status": "AUTHORIZED_SCOPE_RUNAPP_PILOT_PASS_CUSTOM_EDGE_PENDING",
+  "current_project_probe": "PASS_READ_ONLY",
+  "read_only_probe_contract": "PASS_READ_ONLY_SCRIPT_CONTRACT",
+  "read_only_probe_contract_evidence": "output/subscriber-web/stage6-readonly-probe-contract.json",
+  "provider_readonly_execution_evidence": "output/subscriber-web/stage6-provider-readonly-qa.json",
+  "latest_provider_readonly_refresh": "output/subscriber-web/stage6-provider-readonly-20260803.json",
+  "edge_discovery_evidence": "output/subscriber-web/stage6-edge-discovery-20260803.json",
+  "scoped_authority_request_template": "output/subscriber-web/stage6-scoped-authority-request.json",
+  "scoped_authority_approval": "output/subscriber-web/stage6-scoped-authority-approved-20260803.json",
+  "existing_cloud_run_services": [
+    "market-briefing-admin-alert-relay",
+    "market-briefing-dashboard"
+  ],
+  "subscriber_services_present": true,
+  "read_only_probe": {
+    "cloud_run_services": {"exit": 0, "count": 2},
+    "cloud_run_jobs": {"exit": 0, "count": 9},
+    "cloud_armor_policies": {"exit": 1, "count": 0},
+    "url_maps": {"exit": 1, "count": 0},
+    "ssl_certificates": {"exit": 1, "count": 0},
+    "storage_buckets": {"exit": 0, "count": 2},
+    "raw_names_recorded": false
+  },
+  "actions": {
+    "local_build_and_smoke": "PASS",
+    "registry_push": "EXECUTED_APPROVED_IMMUTABLE_PUSH",
+    "subscriber_cloud_run_create_or_deploy": "EXECUTED_APPROVED_IMMUTABLE_DEPLOYMENT",
+    "iam_binding_change": "EXECUTED_APPROVED_RUNTIME_IAM",
+    "secret_manager_change": "EXECUTED_APPROVED_HMAC_SECRET_SETUP",
+    "load_balancer_url_map_tls_change": "PENDING_ACTUAL_RESOURCES",
+    "cloud_armor_policy_change": "PENDING_ENFORCEMENT_EVIDENCE",
+    "dns_change": "PENDING_ACTUAL_ZONE_AUTHORITY",
+    "real_subscriber_or_invite": "EXECUTED_SINGLE_PERSON_PILOT_RUNAPP_BROWSER_SMOKE",
+    "telegram_email_payment_social_send": "TELEGRAM_ONLY_AFTER_PILOT_PASS"
+  },
+  "required_scope_to_resume": [],
+  "runtime_gate": {
+    "status": "PASS_RUNAPP_PILOT_CUSTOM_EDGE_PENDING",
+    "reason": "Run.app Web public/App-host browser smoke passes at 375/768/1280 with Core IAM-private; custom domain, load balancer, SSL, DNS, and Cloud Armor remain unconfigured.",
+    "evidence": "output/subscriber-web/stage6-runapp-pilot-20260803.json"
+  },
+  "provider_mutation_count": 0,
+  "approved_cloud_mutations_recorded": true,
+  "cloud_or_public_rollout": "RUNAPP_PILOT_PASS_CUSTOM_EDGE_NOT_EXECUTED"
+}

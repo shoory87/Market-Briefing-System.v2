@@ -1,0 +1,33 @@
+{
+  "schema_version": "subscriber_web_goal_stage_refresh.v4",
+  "verification_date_kst": "2026-08-03",
+  "focused_unittest": {"status": "PASS", "exit_code": 0, "test_count": 140},
+  "full_unittest": {"status": "PASS", "exit_code": 0, "test_count": 1126},
+  "stage1_real_chromium": {"status": "PASS_TARGETED", "evidence": "stage1-browser-qa.json"},
+  "stage2_immutable_container": {"status": "PASS", "evidence": "stage2-container-qa.json"},
+  "stage3_tagged_pdf": {"status": "PASS_LOCAL_STRUCTURAL_AUDIT", "evidence": "stage3-tagged-package-qa.json"},
+  "stage4_failure_matrix": {"status": "PASS_LOCAL_SCOPE", "tests": 60, "evidence": "stage4-failure-matrix-qa.json", "local_campaign": "stage4-local-failure-campaign-qa.json"},
+  "stage5_cloud_readiness": {"status": "PASS_READ_ONLY_BUNDLE", "evidence": "stage5-readonly-readiness-qa.json"},
+  "stage6_pilot_gate": {"status": "AWAITING_SCOPED_AUTHORITY", "evidence": "stage6-pilot-rollout-gate.json", "provider_readonly_evidence": "stage6-provider-readonly-qa.json", "latest_provider_readonly_refresh": "stage6-provider-readonly-20260803.json", "scope_template": "stage6-scoped-authority-request.json"},
+  "in_process_web_core_smoke": {
+    "status": "PASS",
+    "exit_code": 0,
+    "gcp_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_api_call_count": 0,
+    "email_api_call_count": 0,
+    "payment_api_call_count": 0
+  },
+  "html_seo_accessibility_security": {"status": "PASS", "exit_code": 0, "test_count": 18},
+  "artifact_core_contract": {"status": "PASS", "exit_code": 0, "test_count": 35},
+  "dashboard_invite_javascript": {"status": "PASS", "runtime": "real_chromium_targeted_plus_node_dom_fetch_harness", "browser_pass": true},
+  "csrf": {"status": "PASS", "scope": "local_same_origin_double_submit_cookie_authenticated_posts"},
+  "rate_limits": {"status": "PASS_LOCAL_AND_FAKE_DISTRIBUTED", "distributed_cloud_enforcement": "DEFERRED"},
+  "activity_reader": {"status": "PASS", "scope": "typed_subscriber_scoped_local_gcs_shaped_and_core_90_day_instant_window_with_same_day_future_rejection"},
+  "core_web_asset_handoff": {"status": "PASS", "scope": "typed_metadata_and_double_digest_html_pdf"},
+  "full_failure_matrix": {"status": "DEFERRED", "reason": "Individual local/component rows pass, but the complete production-shaped state-preservation campaign was not executed"},
+  "browser": {"status": "PASS_TARGETED_REAL_CHROMIUM", "reason": "Invite/cookie/CSP/redirect journey passed; broader screenshot/performance matrix remains outside scope"},
+  "subscriber_pdf_artifact": {"status": "PASS_LOCAL_TAGGED_STRUCTURAL_AUDIT", "evidence": "stage3-tagged-package-qa.json", "reason": "Full PDF/UA certification remains optional follow-up"},
+  "container_image": {"status": "PASS_LOCAL_IMMUTABLE_SAME_IMAGE", "evidence": "stage5b-container-revalidation-qa.json", "reason": "Registry push and deployment remain unauthorized"},
+  "cloud_public_availability": {"status": "DEFERRED", "reason": "No deployment or cloud mutation authorized"}
+}

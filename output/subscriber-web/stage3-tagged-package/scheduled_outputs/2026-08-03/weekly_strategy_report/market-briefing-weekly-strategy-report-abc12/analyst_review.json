@@ -1,0 +1,7 @@
+{
+  "schema_version": "analyst_review.v1",
+  "passed": true,
+  "professional_quality_score": 92,
+  "issue_codes": [],
+  "facts_locked": true
+}

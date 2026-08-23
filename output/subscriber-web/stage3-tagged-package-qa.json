@@ -1,0 +1,15 @@
+{
+  "schema_version": "subscriber_web_stage3_tagged_package_qa.v1",
+  "status": "PASS",
+  "source": "publication_package.v1 approved fixture",
+  "manifest_package_checksum": "6f7b51bdfbce6f84e7c4ba468feee78abaa9cbccdd980dcd069cf765e4396b73",
+  "pdf_asset_checksum": "4843f614f6f2b0f2897f7f4d5de4a2e00e85c970d07dcfce530cc4df464c71a5",
+  "pdf_actual_checksum_matches_manifest": true,
+  "pdf_tagged": true,
+  "pdf_pages": 3,
+  "pdf_page_size": "A4",
+  "semantic_accessibility_audit": "PASS_STRUCTURAL_AUDIT",
+  "semantic_accessibility_evidence": "output/subscriber-web/stage3-semantic-accessibility-qa.json",
+  "original_immutable_package_overwritten": false,
+  "cloud_or_public_rollout": "DEFERRED"
+}

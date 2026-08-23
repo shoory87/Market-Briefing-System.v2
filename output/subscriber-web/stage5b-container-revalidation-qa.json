@@ -1,0 +1,16 @@
+{
+  "schema_version": "subscriber_web_stage5b_container_revalidation_qa.v1",
+  "status": "PASS",
+  "image_tag": "market-briefing-subscriber:stage5b",
+  "image_id": "sha256:b6baa7b5e203c7b74912b81b16ea6595ed694707468e2a8ac5ad1859909dfb98",
+  "same_image_smoke": "PASS",
+  "package_data": "PASS",
+  "distributed_limiter_import": "PASS",
+  "gcp_mutation_count": 0,
+  "external_publication_count": 0,
+  "telegram_api_call_count": 0,
+  "email_api_call_count": 0,
+  "payment_api_call_count": 0,
+  "push_performed": false,
+  "deployment_performed": false
+}

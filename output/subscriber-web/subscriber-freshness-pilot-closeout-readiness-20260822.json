@@ -1,0 +1,46 @@
+{
+  "schema_version": "subscriber_freshness_pilot_closeout_readiness.v1",
+  "date_kst": "2026-08-22",
+  "status": "BLOCKED_BY_BILLING_ACCOUNT_STATE",
+  "scope": "read_only_billing_diagnostic_and_local_closeout_preparation",
+  "billing": {
+    "project_billing_enabled": false,
+    "linked_billing_account_present": true,
+    "accessible_billing_account_count": 2,
+    "open_accessible_billing_account_count": 0,
+    "cloud_scheduler_api_enabled": true,
+    "cloud_scheduler_access": "blocked_until_billing_enabled"
+  },
+  "closeout_target": {
+    "pilot_date_kst": "2026-08-18",
+    "remove_only": [
+      "scheduler-subscriber-freshness",
+      "its subscriber-core roles/run.invoker binding",
+      "three subscriber pilot Core environment values",
+      "subscriber_freshness_idempotency prefix objects and exact conditional binding",
+      "dedicated subscriber-scheduler service account after ownership audit"
+    ],
+    "preserve": [
+      "nine legacy briefing Schedulers",
+      "Admin Alert Pub/Sub topic and subscription",
+      "all external delivery disabled"
+    ]
+  },
+  "local_verification": {
+    "rollback_script_parser": "PASS",
+    "rollback_contract_fixture": "PASS",
+    "description_condition_mismatch_regression": "FIXED_AND_COVERED",
+    "prefix_object_deletion_regression": "COVERED",
+    "service_account_ownership_and_deletion_regression": "COVERED"
+  },
+  "blocker_resolution": [
+    "Attach or reactivate an open Cloud Billing account for marketsignalnote-v2.",
+    "Wait for billing propagation and re-run the redacted read-only ownership audit.",
+    "Execute the guarded closeout only if every target still matches the 2026-08-18 pilot contract."
+  ],
+  "execution_performed": {
+    "billing_change": false,
+    "gcp_resource_mutation": false,
+    "telegram_or_external_delivery": false
+  }
+}

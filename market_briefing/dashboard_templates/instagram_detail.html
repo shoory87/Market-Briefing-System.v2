@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Instagram 검토 패키지 · MarketSignalNote{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ publication_path }}">← 발행 상세</a>
+<header class="publication-detail-header">
+  <div>
+    <p class="eyebrow">검토 전용 · 외부 게시 없음</p>
+    <h1>Instagram 검토 패키지</h1>
+    <p class="page-subtitle">{{ bundle.package.editorial.caption.split('\n')[0] }}</p>
+  </div>
+  <span class="status-badge publication-status-qa_pass">검수 통과</span>
+</header>
+
+<section class="publication-actions-section" aria-labelledby="instagram-download-title">
+  <div class="section-heading"><h2 id="instagram-download-title">패키지 저장</h2></div>
+  <div class="publication-actions">
+    <a class="publication-action publication-action-primary" href="{{ publication_path }}/instagram/download/package">전체 ZIP 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/instagram/download/caption">Caption 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/instagram/download/hashtags">Hashtags 저장</a>
+    <a class="publication-action" href="{{ publication_path }}/instagram/download/alt-text">Alt text 저장</a>
+  </div>
+</section>
+
+{% for layout in bundle.package.layouts %}
+<section class="instagram-layout-section" aria-labelledby="layout-{{ layout }}">
+  <div class="section-heading">
+    <h2 id="layout-{{ layout }}">{{ layout }} 카드</h2>
+    <span>{{ bundle.package.editorial.cards|length }}장</span>
+  </div>
+  <div class="instagram-preview-grid instagram-layout-{{ layout }}">
+    {% for card in bundle.package.editorial.cards %}
+    <article class="instagram-preview-card">
+      <img src="{{ publication_path }}/instagram/card/{{ layout }}/{{ card.sequence }}" alt="{{ card.alt_text }}" loading="lazy">
+      <div>
+        <strong>{{ '%02d'|format(card.sequence) }}. {{ card.title }}</strong>
+        <a href="{{ publication_path }}/instagram/download/card/{{ layout }}/{{ card.sequence }}">PNG 저장</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="publication-assets-section" aria-labelledby="instagram-copy-title">
+  <div class="section-heading"><h2 id="instagram-copy-title">Caption과 검수 정보</h2></div>
+  <pre class="instagram-caption">{{ bundle.package.editorial.caption }}
+
+{{ bundle.package.editorial.hashtags|join(' ') }}</pre>
+  <p class="locked-notice">외부 자동 게시 기능은 제공하지 않습니다. 다운로드 후 별도 검토가 필요합니다.</p>
+</section>
+{% endblock %}

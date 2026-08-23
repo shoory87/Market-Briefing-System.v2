@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}조치 센터 · MarketSignalNote{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">안전한 운영 복구</p>
+    <h1>조치 센터</h1>
+    <p class="page-subtitle">{{ selected_date.isoformat() }}</p>
+  </div>
+  <form class="date-form" method="get" action="/actions">
+    <label for="action-date-kst">조회일</label>
+    <div class="date-form-controls">
+      <input id="action-date-kst" name="date_kst" type="date" value="{{ selected_date.isoformat() }}">
+      <button type="submit">조회</button>
+    </div>
+  </form>
+</header>
+
+{% if requested %}
+<section class="request-notice" role="status">
+  <strong>Dry-run 요청을 접수했습니다.</strong>
+  <span>Telegram API는 호출하지 않습니다.</span>
+</section>
+{% endif %}
+
+<section class="action-section" aria-labelledby="action-items-title">
+  <div class="section-heading">
+    <h2 id="action-items-title">확인할 항목</h2>
+    <span>{{ action_views|length }}개</span>
+  </div>
+  {% if action_views %}
+  <div class="action-grid">
+    {% for view in action_views %}
+    <article class="action-card severity-{{ view.action.severity }}">
+      <div class="action-card-heading">
+        <span>{{ briefing_labels.get(view.run.briefing_type, view.run.briefing_type) }}</span>
+        <span>{% if view.action.severity == 'critical' %}긴급{% elif view.action.severity == 'error' %}오류{% elif view.action.severity == 'warning' %}주의{% else %}안내{% endif %}</span>
+      </div>
+      <h3>{{ view.action.title_ko }}</h3>
+      <dl class="action-explanation">
+        <div><dt>원인</dt><dd>{{ view.action.cause_ko }}</dd></div>
+        <div><dt>영향</dt><dd>{{ view.action.impact_ko }}</dd></div>
+      </dl>
+      <div class="recovery-steps">
+        <strong>권장 복구</strong>
+        <ol>{% for step in view.action.recovery_steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="quiet-success">등록된 복구 항목이 없습니다.</p>
+  {% endif %}
+</section>
+
+<section class="action-section" aria-labelledby="dry-run-title">
+  <h2 id="dry-run-title">Dry-run 실행</h2>
+  {% if not actions_enabled %}
+  <p class="locked-notice" role="status">실행 기능은 아직 잠겨 있습니다.</p>
+  {% endif %}
+  <form class="dry-run-form" method="post" action="/actions/dry-run">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="date_kst" value="{{ selected_date.isoformat() }}">
+    <label for="briefing-type">브리핑</label>
+    <select id="briefing-type" name="briefing_type" {% if not actions_enabled %}disabled{% endif %}>
+      {% for briefing_type in briefing_types %}
+      <option value="{{ briefing_type }}">{{ briefing_labels.get(briefing_type, briefing_type) }}</option>
+      {% endfor %}
+    </select>
+    <fieldset class="mode-control" {% if not actions_enabled %}disabled{% endif %}>
+      <legend>실행 모드</legend>
+      <label><input type="radio" name="mode" value="sample" checked><span>빠른 dry-run<small>LLM 호출 없음</small></span></label>
+      <label><input type="radio" name="mode" value="provider"><span>Provider dry-run<small>최대 6회, Telegram 미호출</small></span></label>
+    </fieldset>
+    <button type="submit" {% if not actions_enabled %}disabled{% endif %}>Dry-run 실행</button>
+  </form>
+</section>
+{% endblock %}

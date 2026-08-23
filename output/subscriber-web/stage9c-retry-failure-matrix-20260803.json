@@ -1,0 +1,86 @@
+{
+  "schema_version": "subscriber_scheduler_retry_failure_matrix.v1",
+  "stage": "9C",
+  "evaluated_at_kst": "2026-08-03T00:00:00+09:00",
+  "status": "PASS",
+  "scope": "local_only",
+  "goal": "Verify scheduled freshness retry and failure boundaries without external changes.",
+  "matrix": {
+    "claim_failure": {
+      "status": "PASS",
+      "error_category": "idempotency_store_error",
+      "monitor_calls": 0,
+      "external_delivery": "disabled"
+    },
+    "update_failure": {
+      "status": "PASS",
+      "error_category": "idempotency_store_error",
+      "monitor_calls": 1,
+      "pending_claim_preserved": true,
+      "external_delivery": "disabled"
+    },
+    "completed_duplicate": {
+      "status": "PASS",
+      "first_result": "completed",
+      "replay_result": "duplicate",
+      "monitor_calls_after_replay": 1
+    },
+    "pending_duplicate": {
+      "status": "PASS",
+      "result": "duplicate",
+      "monitor_calls": 0
+    },
+    "malformed_duplicate_record": {
+      "status": "PASS",
+      "result": "failed",
+      "raw_record_reflected": false
+    },
+    "monitor_timeout_or_provider_error": {
+      "status": "PASS",
+      "result": "failed",
+      "error_category": "freshness_monitor_error",
+      "retry_monitor_calls": 0,
+      "pending_claim_replay": "duplicate"
+    },
+    "oidc_boundary": {
+      "status": "PASS",
+      "malformed_authorization_http_status": 401,
+      "expired_scheduler_http_status": 401,
+      "authorization_precedence": "fail_closed"
+    },
+    "failed_result_route": {
+      "status": "PASS",
+      "http_status": 200,
+      "raw_idempotency_or_provider_detail_reflected": false,
+      "external_delivery": "disabled",
+      "api_call_performed": false
+    }
+  },
+  "verification": {
+    "focused_unittest_count": 52,
+    "full_unittest_count": 1173,
+    "compileall": "PASS",
+    "stage_json_validation": "PASS",
+    "new_docs_template_marker_scan": "PASS",
+    "changed_code_side_effect_scan": "PASS",
+    "manual_qa": "PASS",
+    "manual_qa_observed": [
+      "completed -> duplicate with one monitor evaluation",
+      "monitor failure -> failed and pending replay -> duplicate with zero re-evaluation",
+      "malformed Authorization -> 401",
+      "failed result remains typed and secret-free"
+    ]
+  },
+  "external_operations": {
+    "cloud_scheduler": false,
+    "iam": false,
+    "gcs_production": false,
+    "pubsub": false,
+    "cloud_run": false,
+    "dns_lb_ssl_cloud_armor": false,
+    "telegram_email_payment_social": false
+  },
+  "known_validation_gaps": [
+    "basedpyright and Ruff are unavailable in the current installation; unittest, compileall, and static scans passed."
+  ]
+}

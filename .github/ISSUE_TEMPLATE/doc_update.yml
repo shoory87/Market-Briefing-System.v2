@@ -1,0 +1,35 @@
+name: 문서 보강
+description: 기준서, 계약서, 운영 문서의 추가 또는 수정을 제안한다.
+title: "[Docs] "
+labels:
+  - docs
+body:
+  - type: textarea
+    id: reason
+    attributes:
+      label: 보강 이유
+      description: 어떤 기준이 부족하거나 충돌하는지 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: target_docs
+    attributes:
+      label: 대상 문서
+      description: 수정할 문서 경로를 적는다.
+      placeholder: docs/PROJECT_GUIDELINES.md
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_change
+    attributes:
+      label: 제안 변경
+      description: 추가하거나 바꿀 내용을 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: consistency
+    attributes:
+      label: 정합성 확인
+      description: 함께 확인해야 할 관련 문서를 적는다.
+    validations:
+      required: true

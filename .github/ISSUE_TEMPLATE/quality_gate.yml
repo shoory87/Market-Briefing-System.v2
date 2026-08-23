@@ -1,0 +1,38 @@
+name: Quality Gate 보강
+description: 차단 조건, 경고 조건, 점수 기준, 리뷰 기준을 제안한다.
+title: "[Quality Gate] "
+labels:
+  - quality
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: 문제
+      description: 현재 Quality Gate가 잡지 못하는 위험을 적는다.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 분류
+      options:
+        - BLOCK
+        - WARN
+        - 점수 감점
+        - 리뷰 필요
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: 예시
+      description: 차단 또는 경고해야 할 문장/JSON 예시를 적는다.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 동작
+      description: 정규/비정규 브리핑에서 어떻게 처리해야 하는지 적는다.
+    validations:
+      required: true

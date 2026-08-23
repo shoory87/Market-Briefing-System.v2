@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketsignalnote.local/schemas/publication-package.schema.json",
+  "title": "Publication Package",
+  "type": "object",
+  "required": ["identity", "editorial", "safety", "channel_assets"],
+  "additionalProperties": false,
+  "properties": {
+    "identity": {"$ref": "#/$defs/identity"},
+    "editorial": {"$ref": "#/$defs/editorial"},
+    "safety": {"$ref": "#/$defs/safety"},
+    "channel_assets": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/asset"}
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "date_kst",
+        "briefing_type",
+        "namespace",
+        "package_version",
+        "created_at",
+        "source_artifact_hashes",
+        "content_hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {"type": "string", "enum": ["publication_package.v1"]},
+        "date_kst": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "briefing_type": {
+          "type": "string",
+          "enum": [
+            "morning_briefing",
+            "morning_intraday_briefing",
+            "afternoon_briefing",
+            "afternoon_intraday_briefing",
+            "closing_briefing",
+            "weekend_news_briefing",
+            "weekly_strategy_report",
+            "monthly_strategy_report",
+            "after_hours_briefing"
+          ]
+        },
+        "namespace": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$"},
+        "package_version": {"type": "string", "minLength": 1, "maxLength": 120},
+        "created_at": {"type": "string", "minLength": 1},
+        "source_artifact_hashes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["label", "title", "url", "source_tier", "verification_status"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "title": {"type": "string", "minLength": 1, "maxLength": 500},
+        "url": {"anyOf": [{"type": "string", "maxLength": 2048}, {"type": "null"}]},
+        "source_tier": {"type": "string", "minLength": 1, "maxLength": 40},
+        "verification_status": {"type": "string", "minLength": 1, "maxLength": 80}
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["section_id", "title", "lines", "analyst_comment", "data_refs"],
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$", "maxLength": 120},
+        "title": {"type": "string", "minLength": 1, "maxLength": 300},
+        "lines": {"type": "array", "minItems": 1, "maxItems": 30, "items": {"type": "string"}},
+        "analyst_comment": {"anyOf": [{"type": "string", "maxLength": 4000}, {"type": "null"}]},
+        "data_refs": {"type": "array", "maxItems": 100, "items": {"type": "string"}}
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "required": [
+        "title",
+        "summary",
+        "market_character",
+        "core_judgment",
+        "liquidity_quality",
+        "base_case",
+        "risk_case",
+        "checkpoints",
+        "sections",
+        "sources",
+        "disclosure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 500},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "market_character": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "core_judgment": {"type": "string", "minLength": 1, "maxLength": 8000},
+        "liquidity_quality": {"anyOf": [{"type": "string", "maxLength": 4000}, {"type": "null"}]},
+        "base_case": {"anyOf": [{"type": "string", "maxLength": 4000}, {"type": "null"}]},
+        "risk_case": {"anyOf": [{"type": "string", "maxLength": 4000}, {"type": "null"}]},
+        "checkpoints": {"type": "array", "maxItems": 20, "items": {"type": "string"}},
+        "sections": {"type": "array", "minItems": 1, "maxItems": 30, "items": {"$ref": "#/$defs/section"}},
+        "sources": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/source"}},
+        "disclosure": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": [
+        "facts_locked",
+        "quality_score",
+        "professional_score",
+        "analyst_score",
+        "unresolved_blocks",
+        "publish_eligible"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "facts_locked": {"type": "boolean"},
+        "quality_score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "professional_score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "analyst_score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "unresolved_blocks": {"type": "array", "maxItems": 100, "items": {"type": "string"}},
+        "publish_eligible": {"type": "boolean"}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "channel",
+        "asset_id",
+        "format",
+        "object_key",
+        "mime_type",
+        "checksum",
+        "generation_status",
+        "qa_status",
+        "width",
+        "height",
+        "page_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "channel": {"type": "string", "enum": ["html", "pdf", "instagram", "youtube", "email", "web"]},
+        "asset_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$"},
+        "format": {"type": "string", "minLength": 1, "maxLength": 40},
+        "object_key": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\\/$).+$"},
+        "mime_type": {"type": "string", "minLength": 1, "maxLength": 120},
+        "checksum": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "generation_status": {"type": "string", "enum": ["GENERATED", "FAILED"]},
+        "qa_status": {"type": "string", "enum": ["QA_PASS", "NEEDS_REVIEW", "FAILED"]},
+        "width": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 10000}, {"type": "null"}]},
+        "height": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 10000}, {"type": "null"}]},
+        "page_count": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 10000}, {"type": "null"}]}
+      }
+    }
+  }
+}

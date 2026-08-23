@@ -1,0 +1,216 @@
+{
+  "schema_version": "source_dataset_mapping.v1",
+  "mapping_stage": "phase8_source_dataset_mapping",
+  "mapping_policy": "explicit_fields_only",
+  "market_aliases": {
+    "KOSPI": "kospi",
+    "KOSDAQ": "kosdaq",
+    "kospi": "kospi",
+    "kosdaq": "kosdaq"
+  },
+  "investor_aliases": {
+    "foreign": "foreign_flow",
+    "FOREIGN": "foreign_flow",
+    "institution": "institution_flow",
+    "INSTITUTION": "institution_flow",
+    "individual": "individual_flow",
+    "INDIVIDUAL": "individual_flow",
+    "financial_investment": "financial_investment_flow",
+    "FINANCIAL_INVESTMENT": "financial_investment_flow",
+    "securities": "financial_investment_flow",
+    "fund": "fund_flow",
+    "FUND": "fund_flow"
+  },
+  "macro_metric_aliases": {
+    "fred_macro": {
+      "DGS10": {
+        "target_path": "macro_snapshot.rates.us_10y_yield",
+        "label": "US 10Y Treasury yield",
+        "unit": "percent"
+      },
+      "DFF": {
+        "target_path": "macro_snapshot.rates.fed_funds_rate",
+        "label": "Federal funds effective rate",
+        "unit": "percent"
+      },
+      "DEXKOUS": {
+        "target_path": "macro_snapshot.fx.usdkrw",
+        "label": "USD/KRW exchange rate",
+        "unit": "KRW per USD"
+      },
+      "DCOILWTICO": {
+        "target_path": "macro_snapshot.commodities.wti_crude",
+        "label": "WTI crude oil",
+        "unit": "USD"
+      }
+    },
+    "bls_macro": {
+      "LNS14000000": {
+        "target_path": "macro_snapshot.economic_indicators.us_unemployment_rate",
+        "label": "US unemployment rate",
+        "unit": "percent"
+      },
+      "CES0500000003": {
+        "target_path": "macro_snapshot.economic_indicators.us_average_hourly_earnings",
+        "label": "US average hourly earnings",
+        "unit": "USD"
+      }
+    },
+    "alpha_vantage_global": {
+      "SPY": {
+        "target_path": "macro_snapshot.global_quotes.spy",
+        "label": "SPDR S&P 500 ETF",
+        "unit": "USD"
+      },
+      "QQQ": {
+        "target_path": "macro_snapshot.global_quotes.qqq",
+        "label": "Invesco QQQ Trust",
+        "unit": "USD"
+      },
+      "SOXX": {
+        "target_path": "macro_snapshot.global_quotes.soxx",
+        "label": "iShares Semiconductor ETF",
+        "unit": "USD"
+      },
+      "USDKRW": {
+        "target_path": "macro_snapshot.fx.usdkrw_realtime",
+        "label": "USD/KRW realtime quote",
+        "unit": "KRW per USD"
+      }
+    },
+    "bok_ecos": {
+      "ecos_base_rate": {
+        "target_path": "macro_snapshot.rates.korea_base_rate",
+        "label": "Bank of Korea base rate",
+        "unit": "percent"
+      },
+      "ecos_call_rate_1d_all": {
+        "target_path": "macro_snapshot.rates.korea_call_rate_1d",
+        "label": "Korea call rate, 1 day, all trades",
+        "unit": "percent"
+      },
+      "ecos_korea_gov_bond_5y": {
+        "target_path": "macro_snapshot.rates.korea_gov_bond_5y",
+        "label": "Korea Treasury bond yield, 5 year",
+        "unit": "percent"
+      },
+      "ecos_usdkrw_reference": {
+        "target_path": "macro_snapshot.fx.ecos_usdkrw_reference",
+        "label": "USD/KRW reference exchange rate",
+        "unit": "KRW per USD"
+      },
+      "ecos_usdkrw_close_1530": {
+        "target_path": "macro_snapshot.fx.ecos_usdkrw_close_1530",
+        "label": "USD/KRW close at 15:30",
+        "unit": "KRW per USD"
+      }
+    }
+  },
+  "sources": {
+    "dart_disclosures": {
+      "target_group": "events",
+      "record_types": ["disclosure"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "naver_news_search": {
+      "target_group": "events",
+      "record_types": ["news"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "official_news_rss": {
+      "target_group": "events",
+      "record_types": ["rss_item"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "domestic_major_news_rss": {
+      "target_group": "events",
+      "record_types": ["rss_item"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "global_high_trust_news_rss": {
+      "target_group": "events",
+      "record_types": ["rss_item"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "google_news_rss": {
+      "target_group": "events",
+      "record_types": ["google_news_rss_item"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "licensed_news_feeds": {
+      "target_group": "events",
+      "record_types": ["licensed_news_item"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "krx_market_snapshot": {
+      "target_group": "market_snapshot",
+      "record_types": ["official_webpage_snapshot", "market_index", "index_snapshot", "turnover_top"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "krx_investor_flow": {
+      "target_group": "liquidity_snapshot",
+      "record_types": ["official_webpage_snapshot", "investor_flow", "investor_top_net_buy"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "krx_program_trade": {
+      "target_group": "liquidity_snapshot",
+      "record_types": ["official_webpage_snapshot", "program_trade"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "krx_etf_theme_flow": {
+      "target_group": "liquidity_snapshot",
+      "record_types": ["official_webpage_snapshot", "etf_theme_flow", "theme_flow"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "nxt_after_hours_delayed": {
+      "target_group": "after_hours_snapshot",
+      "record_types": ["official_webpage_snapshot", "after_hours_quote", "after_hours_summary", "market_quote"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "kis_market_quote": {
+      "target_group": "market_snapshot",
+      "record_types": ["market_quote"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "kis_market_liquidity": {
+      "target_group": "liquidity_snapshot",
+      "record_types": ["investor_flow", "program_trade"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "fred_macro": {
+      "target_group": "macro_snapshot",
+      "record_types": ["macro_observation"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "bls_macro": {
+      "target_group": "macro_snapshot",
+      "record_types": ["macro_observation"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "alpha_vantage_global": {
+      "target_group": "macro_snapshot",
+      "record_types": ["global_quote", "fx_rate"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "bok_ecos": {
+      "target_group": "macro_snapshot",
+      "record_types": ["macro_observation"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "data_go_kr_market_data": {
+      "target_group": "market_snapshot",
+      "record_types": ["public_data_item", "stock_price_info", "listed_company_info"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "company_ir": {
+      "target_group": "events",
+      "record_types": ["official_webpage_snapshot", "ir_material", "earnings_material"],
+      "mapping_policy": "explicit_fields_only"
+    },
+    "sec_filings": {
+      "target_group": "events",
+      "record_types": ["sec_filing"],
+      "mapping_policy": "explicit_fields_only"
+    }
+  }
+}

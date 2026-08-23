@@ -1,0 +1,116 @@
+{
+  "schema_version": "automation_schedule.v1",
+  "timezone": "Asia/Seoul",
+  "automation_stage": "phase4_local_dry_run",
+  "default_output_dir": "outputs",
+  "jobs": [
+    {
+      "briefing_type": "morning_briefing",
+      "label": "오전",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "business_day",
+      "send_time_kst": "08:00",
+      "cutoff_time_kst": "07:50",
+      "fixture_path": "fixtures/morning_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "morning_intraday_briefing",
+      "label": "오전장중",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "business_day",
+      "send_time_kst": "10:40",
+      "cutoff_time_kst": "10:30",
+      "fixture_path": "fixtures/intraday_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "afternoon_briefing",
+      "label": "오후",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "business_day",
+      "send_time_kst": "12:30",
+      "cutoff_time_kst": "12:20",
+      "fixture_path": "fixtures/afternoon_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "afternoon_intraday_briefing",
+      "label": "오후장중",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "business_day",
+      "send_time_kst": "14:20",
+      "cutoff_time_kst": "14:10",
+      "fixture_path": "fixtures/afternoon_intraday_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "closing_briefing",
+      "label": "장마감",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "business_day",
+      "send_time_kst": "16:20",
+      "cutoff_time_kst": "16:10",
+      "fixture_path": "fixtures/closing_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "weekend_news_briefing",
+      "label": "주말뉴스",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "day_before_next_business_day",
+      "send_time_kst": "07:40",
+      "cutoff_time_kst": "07:30",
+      "fixture_path": "fixtures/weekend_news_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "weekly_strategy_report",
+      "label": "주간전략",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "day_before_next_week_first_business_day",
+      "send_time_kst": "20:00",
+      "cutoff_time_kst": "19:50",
+      "fixture_path": "fixtures/weekly_strategy_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "monthly_strategy_report",
+      "label": "월간전략",
+      "schedule_type": "regular_fixed",
+      "delivery_mode": "fixed_send",
+      "schedule_label": "day_before_next_month_first_business_day",
+      "send_time_kst": "20:00",
+      "cutoff_time_kst": "19:50",
+      "fixture_path": "fixtures/monthly_strategy_sample_input.json",
+      "enabled": true
+    },
+    {
+      "briefing_type": "after_hours_briefing",
+      "label": "시간외",
+      "schedule_type": "non_regular_conditional",
+      "delivery_mode": "conditional_send",
+      "schedule_label": "business_day",
+      "send_time_kst": "20:30",
+      "cutoff_time_kst": "20:20",
+      "fixture_path": "fixtures/after_hours_sample_input.json",
+      "enabled": true
+    }
+  ],
+  "cloud_run": {
+    "job_name_prefix": "market-briefing",
+    "region": "asia-northeast3",
+    "execution_mode": "future_handoff_only"
+  },
+  "scheduler": {
+    "timezone": "Asia/Seoul",
+    "execution_mode": "future_handoff_only"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "subscriber_web_stage6_scoped_authority_request.v1",
+  "status": "TEMPLATE_ONLY_NOT_AUTHORIZATION",
+  "purpose": "Collect the minimum explicit scope needed to resume credentialed read-only checks and a controlled pilot.",
+  "observed_read_only_context": {
+    "observed_at_kst": "2026-08-03",
+    "project": "marketsignalnote-v2",
+    "existing_service_region": "asia-northeast3",
+    "cloud_run_service_count": 2,
+    "cloud_run_job_count": 9,
+    "storage_bucket_count": 2,
+    "cloud_armor_policy_count": 0,
+    "url_map_count": 0,
+    "ssl_certificate_count": 0,
+    "subscriber_services_present": false,
+    "this_context_is_not_authorization": true
+  },
+  "target": {
+    "gcp_project": null,
+    "gcp_region": null,
+    "cloud_run_web_service": "subscriber-web",
+    "cloud_run_core_service": "subscriber-core",
+    "url_map": null,
+    "ssl_certificate": null,
+    "cloud_armor_policy": null,
+    "dns_zone_or_host": null
+  },
+  "read_only_scope": {
+    "credentialed_provider_probe": false,
+    "resource_level_cloud_run_iap_iam": false,
+    "resource_level_url_map_ssl_dns_tls": false,
+    "firestore_gcs_audit_hmac_validation": false,
+    "cloud_armor_policy_read": false
+  },
+  "mutation_scope": {
+    "registry_push": false,
+    "cloud_run_create_or_deploy": false,
+    "iam_binding_change": false,
+    "secret_manager_change": false,
+    "load_balancer_url_map_tls_change": false,
+    "cloud_armor_change": false,
+    "dns_change": false,
+    "rollback_change": false
+  },
+  "pilot_scope": {
+    "audience_description": null,
+    "maximum_cohort": null,
+    "expiry_at_kst": null,
+    "pilot_owner": null,
+    "rollback_owner": null,
+    "allowed_channels": [],
+    "real_invite_delivery_approved": false,
+    "telegram_email_payment_social_send_approved": false
+  },
+  "immutable_inputs": {
+    "image": "market-briefing-subscriber:stage5b / sha256:b6baa7b5e203c7b74912b81b16ea6595ed694707468e2a8ac5ad1859909dfb98",
+    "publication_package_checksum": "6f7b51bdfbce6f84e7c4ba468feee78abaa9cbccdd980dcd069cf765e4396b73",
+    "pdf_sha256": "4843f614f6f2b0f2897f7f4d5de4a2e00e85c970d07dcfce530cc4df464c71a5"
+  },
+  "required_evidence_before_pilot": [
+    "credentialed read-only provider probe PASS",
+    "real Firestore limiter behavior PASS or explicitly accepted exception",
+    "Cloud Armor enforcement PASS or explicitly accepted exception",
+    "IAP/URL-map/SSL/DNS/TLS resource checks PASS",
+    "pilot audience, expiry, owner, rollback owner, and allowed channels recorded",
+    "zero-send and rollback stop conditions accepted"
+  ],
+  "current_boundary": {
+    "provider_mutation_count": 0,
+    "external_publication_count": 0,
+    "telegram_email_payment_social_send_count": 0,
+    "pilot_execution_status": "NOT_EXECUTED"
+  }
+}

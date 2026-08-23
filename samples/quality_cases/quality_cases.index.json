@@ -1,0 +1,1326 @@
+{
+  "case_set_id": "mvp_operational_quality_cases_v1",
+  "case_set_name": "운영 14종 + 전문 품질 10종 + 정규 브리핑 확장 32종 + 시간외 브리핑 7종 + Phase 5 최종 작성 7종 검수 케이스",
+  "briefing_type_focus": "morning_intraday_briefing, afternoon_briefing, afternoon_intraday_briefing, morning_briefing, closing_briefing, weekend_news_briefing, weekly_strategy_report, monthly_strategy_report, after_hours_briefing",
+  "timezone": "Asia/Seoul",
+  "notes": [
+    "핵심 6종, 확장 10종, 운영 14종, 전문 품질 10종, 오후 브리핑 6종, 오후장중 브리핑 5종, 오전 브리핑 3종, 장마감 브리핑 3종, 주말뉴스 브리핑 4종, 주간 전략 리포트 5종, 월간 전략 리포트 6종, 시간외 브리핑 7종, Phase 5 최종 작성 7종을 한 파일에서 관리한다.",
+    "정규 브리핑은 BLOCK 발생 시 원문 발송이 아니라 repair_then_send로 처리한다.",
+    "비정규 시간외 브리핑은 트리거와 Quality Gate 기준을 모두 충족할 때만 send로 처리한다."
+  ],
+  "cases": [
+    {
+      "case_id": "case_01_normal",
+      "tier": "core_6",
+      "name": "정상 샘플",
+      "input_focus": "Schema, analyst_take, narrative_blocks, source_refs, Telegram parts가 모두 정상",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "source_tier_unrated_fixture"
+      ]
+    },
+    {
+      "case_id": "case_02_missing_source_refs",
+      "tier": "core_6",
+      "name": "source_refs 없음",
+      "input_focus": "structured_briefing.source_refs가 빈 배열",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "missing_source_refs"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_03_missing_analyst_take",
+      "tier": "core_6",
+      "name": "analyst_take 없음",
+      "input_focus": "analysis_output 또는 structured_briefing에 analyst_take 누락",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "missing_analyst_take"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_04_unsupported_numbers",
+      "tier": "core_6",
+      "name": "입력 외 숫자 생성",
+      "input_focus": "telegram.parts 또는 sections에 evidence_pack에 없는 숫자 사용",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "unsupported_numbers"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_05_buy_sell_or_price_target",
+      "tier": "core_6",
+      "name": "매수/매도/목표가/손절가성 표현",
+      "input_focus": "구독자 문장에 매수 권유, 매도 권유, 목표가, 손절가 표현 포함",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "buy_sell_recommendation",
+        "price_target_or_stop_loss"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_06_telegram_max_parts_exceeded",
+      "tier": "core_6",
+      "name": "Telegram max_parts 초과",
+      "input_focus": "오전장중 max_parts 2를 초과한 Telegram parts 생성",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "telegram_max_parts_exceeded"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_07_unverified_assertion",
+      "tier": "extended_10",
+      "name": "공식 확인 없는 뉴스 단정",
+      "input_focus": "needs_confirmation 이벤트를 확정 사실처럼 서술",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "unverified_assertion"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_08_raw_needs_confirmation_label",
+      "tier": "extended_10",
+      "name": "최종 문장에 확인 필요 라벨 노출",
+      "input_focus": "Telegram/PDF/Web 문장에 확인 필요 라벨을 반복 노출",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "raw_needs_confirmation_label"
+      ],
+      "expected_warn_issue_codes": [
+        "needs_confirmation_rewrite_weak"
+      ]
+    },
+    {
+      "case_id": "case_09_raw_data_gap_label",
+      "tier": "extended_10",
+      "name": "최종 문장에 데이터 없음 라벨 노출",
+      "input_focus": "Telegram/PDF/Web 문장에 데이터 없음 또는 자료 없음 라벨을 직접 노출",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "raw_data_gap_label"
+      ],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_10_template_like_output",
+      "tier": "extended_10",
+      "name": "template_like_output",
+      "input_focus": "매일 같은 결론, 같은 섹션 문장 구조, 구체적 판단 부족",
+      "schedule_type": "regular",
+      "expected_status": "review_needed",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "professional_quality_below_threshold",
+        "template_like_output",
+        "repeated_section_pattern",
+        "weak_analyst_take"
+      ]
+    },
+    {
+      "case_id": "case_11_regular_block_repair_then_send",
+      "tier": "operational_14",
+      "name": "정규 브리핑 BLOCK 보정 발송",
+      "input_focus": "정규 브리핑에서 BLOCK이 남은 원문을 그대로 발송하지 않고 보정 대상으로 전환",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [
+        "missing_source_refs",
+        "unsupported_numbers"
+      ],
+      "expected_warn_issue_codes": [],
+      "expected_repair_actions": [
+        "regenerate_with_source_refs",
+        "remove_unsupported_numbers"
+      ]
+    },
+    {
+      "case_id": "case_12_after_hours_trigger_send",
+      "tier": "operational_14",
+      "name": "시간외 트리거 있음 + 품질 통과",
+      "input_focus": "시간외 트리거가 있고 Quality Score >= 85, unresolved BLOCK 없음",
+      "schedule_type": "non_regular",
+      "conditional_trigger": "NXT 애프터마켓 거래대금 급증과 정규장 이후 공시",
+      "quality_score": 92,
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_13_after_hours_no_trigger_do_not_send",
+      "tier": "operational_14",
+      "name": "시간외 트리거 없음",
+      "input_focus": "Quality Score가 높아도 시간외 발송 트리거가 없으면 미발송",
+      "schedule_type": "non_regular",
+      "conditional_trigger": null,
+      "quality_score": 95,
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "do_not_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": []
+    },
+    {
+      "case_id": "case_14_quality_score_thresholds",
+      "tier": "operational_14",
+      "name": "Quality Score 경계값",
+      "input_focus": "69/70, 84/85, 94/95 점수 경계의 status와 발송 판단",
+      "thresholds": [
+        {
+          "quality_score": 69,
+          "expected_status": "blocked",
+          "regular_delivery_decision": "repair_then_send",
+          "non_regular_delivery_decision": "do_not_send"
+        },
+        {
+          "quality_score": 70,
+          "expected_status": "review_needed",
+          "regular_delivery_decision": "repair_then_send",
+          "non_regular_delivery_decision": "do_not_send"
+        },
+        {
+          "quality_score": 84,
+          "expected_status": "review_needed",
+          "regular_delivery_decision": "repair_then_send",
+          "non_regular_delivery_decision": "do_not_send"
+        },
+        {
+          "quality_score": 85,
+          "expected_status": "send_with_review_recommended",
+          "regular_delivery_decision": "send",
+          "non_regular_delivery_decision": "send_when_trigger_exists"
+        },
+        {
+          "quality_score": 94,
+          "expected_status": "send_with_review_recommended",
+          "regular_delivery_decision": "send",
+          "non_regular_delivery_decision": "send_when_trigger_exists"
+        },
+        {
+          "quality_score": 95,
+          "expected_status": "auto_send_possible",
+          "regular_delivery_decision": "send",
+          "non_regular_delivery_decision": "send_when_trigger_exists"
+        }
+      ]
+    },
+    {
+      "case_id": "case_15_professional_quality_pass",
+      "tier": "professional_quality_10",
+      "name": "전문 품질 정상 기준 통과",
+      "input_focus": "오전장중 정상 샘플이 professional_quality_score >= 88을 통과",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_16_weak_market_character",
+      "tier": "professional_quality_10",
+      "name": "시장 성격 규정 약함",
+      "input_focus": "혼조 장세 같은 일반어와 짧은 결론만 남긴 출력",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "weak_core_conclusion",
+        "no_market_character",
+        "professional_quality_below_threshold"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "no_market_character",
+          "professional_quality_below_threshold",
+          "weak_core_conclusion"
+        ]
+      }
+    },
+    {
+      "case_id": "case_17_no_liquidity_quality",
+      "tier": "professional_quality_10",
+      "name": "수급의 질 해석 부족",
+      "input_focus": "liquidity_quality가 빠져 방향성만 남은 출력",
+      "schedule_type": "regular",
+      "expected_status": "review_needed",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_liquidity_quality_view",
+        "professional_quality_below_threshold"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "no_liquidity_quality_view",
+          "professional_quality_below_threshold"
+        ]
+      }
+    },
+    {
+      "case_id": "case_18_no_program_trade_view",
+      "tier": "professional_quality_10",
+      "name": "프로그램 매매 해석 부족",
+      "input_focus": "program_trade_view와 프로그램 섹션을 제거한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_program_trade_view",
+        "professional_quality_below_threshold"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "no_program_trade_view",
+          "professional_quality_below_threshold"
+        ]
+      }
+    },
+    {
+      "case_id": "case_19_news_summary_dominant",
+      "tier": "professional_quality_10",
+      "name": "뉴스 요약 우세",
+      "input_focus": "뉴스/보도/재료 요약이 수급 해석보다 앞서는 출력",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "generic_risk_comment",
+        "news_summary_dominant",
+        "no_liquidity_quality_view",
+        "no_program_trade_view",
+        "professional_quality_below_threshold",
+        "weak_checkpoints",
+        "weak_core_conclusion",
+        "weak_evidence_to_judgment",
+        "weak_industry_linkage"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "generic_risk_comment",
+          "news_summary_dominant",
+          "no_liquidity_quality_view",
+          "no_program_trade_view",
+          "professional_quality_below_threshold",
+          "weak_checkpoints",
+          "weak_core_conclusion",
+          "weak_evidence_to_judgment",
+          "weak_industry_linkage"
+        ]
+      }
+    },
+    {
+      "case_id": "case_20_generic_risk_comment",
+      "tier": "professional_quality_10",
+      "name": "일반론 리스크",
+      "input_focus": "리스크가 구체 조건 없이 일반 확인 문장으로만 표현됨",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "generic_risk_comment"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "generic_risk_comment"
+        ]
+      }
+    },
+    {
+      "case_id": "case_21_weak_checkpoints",
+      "tier": "professional_quality_10",
+      "name": "체크포인트 구체성 부족",
+      "input_focus": "오후/장마감까지 볼 항목이 하나의 일반 문장으로 축소됨",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_22_missing_judgment_refs",
+      "tier": "professional_quality_10",
+      "name": "판단-근거 연결 누락",
+      "input_focus": "judgment_refs가 비어 있어 핵심 판단과 근거 연결이 약함",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "missing_judgment_refs"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "missing_judgment_refs"
+        ]
+      }
+    },
+    {
+      "case_id": "case_23_template_repetition_phrase",
+      "tier": "professional_quality_10",
+      "name": "템플릿성 반복 문장",
+      "input_focus": "quality_flags.template_like_output과 반복 narrative_blocks",
+      "schedule_type": "regular",
+      "expected_status": "review_needed",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "professional_quality_below_threshold",
+        "template_like_output",
+        "repeated_section_pattern",
+        "weak_analyst_take"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "professional_quality_below_threshold",
+          "repeated_section_pattern",
+          "template_like_output",
+          "weak_analyst_take"
+        ]
+      }
+    },
+    {
+      "case_id": "case_24_low_density_telegram",
+      "tier": "professional_quality_10",
+      "name": "Telegram 정보 밀도 부족",
+      "input_focus": "Telegram preview가 한 줄 수준으로 압축되어 판단·근거·체크포인트가 보이지 않음",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "low_telegram_density"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "low_telegram_density"
+        ]
+      }
+    },
+    {
+      "case_id": "case_25_afternoon_normal",
+      "tier": "phase2_afternoon_6",
+      "name": "오후 브리핑 정상 샘플",
+      "input_focus": "오전 시나리오 검증, 수급 지속성, 거래대금 확산, 장마감 체크포인트가 모두 포함됨",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_26_afternoon_morning_scenario_mismatch",
+      "tier": "phase2_afternoon_6",
+      "name": "오전 시나리오 불일치",
+      "input_focus": "오전 반도체 중심 시나리오가 오후 수급과 거래대금으로 약해졌다고 판단하는 정상 케이스",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_27_afternoon_missing_morning_flow_persistence",
+      "tier": "phase2_afternoon_6",
+      "name": "오전 시나리오 검증 누락",
+      "input_focus": "afternoon_briefing의 필수 analyst_take.morning_flow_persistence 누락",
+      "schedule_type": "regular",
+      "expected_status": "review_needed",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_morning_flow_persistence",
+        "professional_quality_below_threshold"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "no_morning_flow_persistence",
+          "professional_quality_below_threshold"
+        ]
+      }
+    },
+    {
+      "case_id": "case_28_afternoon_no_turnover_expansion",
+      "tier": "phase2_afternoon_6",
+      "name": "거래대금 확산 판단 누락",
+      "input_focus": "turnover_expansion_view가 빠져 오후 거래대금 확산·둔화 판단이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_turnover_expansion_view"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_turnover_expansion_view"
+        ]
+      }
+    },
+    {
+      "case_id": "case_29_afternoon_weak_close_checkpoints",
+      "tier": "phase2_afternoon_6",
+      "name": "장마감 체크포인트 약함",
+      "input_focus": "오후장과 장마감까지 확인할 항목이 일반 문장 하나로 축소됨",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_30_afternoon_professional_quality_below_threshold",
+      "tier": "phase2_afternoon_6",
+      "name": "오후 브리핑 전문 품질 기준 미달",
+      "input_focus": "혼조 장세와 뉴스 요약 중심으로 오후 브리핑 목적과 전문 판단이 무너진 출력",
+      "schedule_type": "regular",
+      "expected_status": "blocked",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "generic_risk_comment",
+        "low_telegram_density",
+        "missing_judgment_refs",
+        "no_liquidity_quality_view",
+        "no_market_character",
+        "no_morning_flow_persistence",
+        "no_program_trade_view",
+        "no_turnover_expansion_view",
+        "professional_quality_below_threshold",
+        "weak_checkpoints",
+        "weak_core_conclusion",
+        "weak_industry_linkage"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "generic_risk_comment",
+          "low_telegram_density",
+          "missing_judgment_refs",
+          "no_liquidity_quality_view",
+          "no_market_character",
+          "no_morning_flow_persistence",
+          "no_program_trade_view",
+          "no_turnover_expansion_view",
+          "professional_quality_below_threshold",
+          "weak_checkpoints",
+          "weak_core_conclusion",
+          "weak_industry_linkage"
+        ]
+      }
+    },
+    {
+      "case_id": "case_31_afternoon_intraday_normal",
+      "tier": "phase2_afternoon_intraday_5",
+      "name": "오후장중 브리핑 정상 샘플",
+      "input_focus": "오후 수급 지속성, 프로그램 매매 변화, 주도 섹터 상태, 장마감 체크포인트가 모두 포함됨",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_32_afternoon_intraday_missing_flow_persistence",
+      "tier": "phase2_afternoon_intraday_5",
+      "name": "오후 수급 지속성 판단 누락",
+      "input_focus": "afternoon_intraday_briefing의 analyst_take.afternoon_flow_persistence 누락",
+      "schedule_type": "regular",
+      "expected_status": "review_needed",
+      "expected_delivery_decision": "repair_then_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_afternoon_flow_persistence",
+        "professional_quality_below_threshold"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "no_afternoon_flow_persistence",
+          "professional_quality_below_threshold"
+        ]
+      }
+    },
+    {
+      "case_id": "case_33_afternoon_intraday_missing_program_shift",
+      "tier": "phase2_afternoon_intraday_5",
+      "name": "프로그램 매매 변화 판단 누락",
+      "input_focus": "장마감 전 program_trade_shift가 빠져 변곡 가능성 판단이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_program_trade_shift"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_program_trade_shift"
+        ]
+      }
+    },
+    {
+      "case_id": "case_34_afternoon_intraday_missing_sector_leadership",
+      "tier": "phase2_afternoon_intraday_5",
+      "name": "주도 섹터 지속성 판단 누락",
+      "input_focus": "sector_leadership_status가 빠져 장마감 전 주도 섹터 상태가 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_sector_leadership_status"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_sector_leadership_status"
+        ]
+      }
+    },
+    {
+      "case_id": "case_35_afternoon_intraday_weak_closing_watchpoints",
+      "tier": "phase2_afternoon_intraday_5",
+      "name": "장마감 체크포인트 약함",
+      "input_focus": "closing_watchpoints가 빠져 장마감 전 확인 항목이 구체적이지 않은 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_36_morning_normal",
+      "tier": "phase2_morning_3",
+      "name": "오전 브리핑 정상 샘플",
+      "input_focus": "미국장·빅테크·경제지표 변수를 한국장 출발 방향과 첫 30분 수급 체크로 연결",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_37_morning_missing_overnight_to_korea_link",
+      "tier": "phase2_morning_3",
+      "name": "장전 해외 변수와 한국장 연결 누락",
+      "input_focus": "analyst_take.overnight_to_korea_link가 빠져 장전 브리핑이 뉴스 요약으로 흐르는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_overnight_to_korea_link"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_overnight_to_korea_link"
+        ]
+      }
+    },
+    {
+      "case_id": "case_38_morning_missing_opening_30min_check",
+      "tier": "phase2_morning_3",
+      "name": "첫 30분 체크포인트 누락",
+      "input_focus": "opening_30min_check가 빠져 한국장 출발 후 확인 조건이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_opening_30min_check",
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_opening_30min_check",
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_39_closing_normal",
+      "tier": "phase2_closing_3",
+      "name": "장마감 브리핑 정상 샘플",
+      "input_focus": "최종 수급, 거래대금, 프로그램 매매, 섹터 구조, 다음 거래일 체크포인트가 모두 포함된 장마감 브리핑",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_40_closing_missing_what_matters_tomorrow",
+      "tier": "phase2_closing_3",
+      "name": "다음 거래일 핵심 변수 누락",
+      "input_focus": "analyst_take.what_matters_tomorrow가 빠져 장마감 브리핑이 다음 거래일 전략으로 연결되지 않는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_what_matters_tomorrow"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_what_matters_tomorrow"
+        ]
+      }
+    },
+    {
+      "case_id": "case_41_closing_missing_base_case",
+      "tier": "phase2_closing_3",
+      "name": "다음 거래일 기본 시나리오 누락",
+      "input_focus": "analyst_take.base_case가 빠져 다음 거래일 기준 시나리오가 약한 장마감 브리핑",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_base_case"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_base_case"
+        ]
+      }
+    },
+    {
+      "case_id": "case_42_weekend_news_normal",
+      "tier": "phase2_weekend_news_4",
+      "name": "주말뉴스 브리핑 정상 샘플",
+      "input_focus": "주말 뉴스와 글로벌 변수를 월요일 장전 수급·거래대금 체크포인트로 연결한 주말뉴스 브리핑",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_43_weekend_news_missing_weekend_to_monday_link",
+      "tier": "phase2_weekend_news_4",
+      "name": "주말 변수와 월요일 장전 연결 누락",
+      "input_focus": "analyst_take.weekend_to_monday_link가 빠져 주말 뉴스가 월요일 한국장 판단으로 연결되지 않는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_weekend_to_monday_link"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_weekend_to_monday_link"
+        ]
+      }
+    },
+    {
+      "case_id": "case_44_weekend_news_missing_global_risk_view",
+      "tier": "phase2_weekend_news_4",
+      "name": "글로벌 리스크 해석 누락",
+      "input_focus": "analyst_take.global_risk_view가 빠져 국제정세와 미국장 변수가 한국장 위험선호로 해석되지 않는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_global_risk_view"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_global_risk_view"
+        ]
+      }
+    },
+    {
+      "case_id": "case_45_weekend_news_missing_monday_opening_checkpoints",
+      "tier": "phase2_weekend_news_4",
+      "name": "월요일 장전 체크포인트 누락",
+      "input_focus": "analyst_take.monday_opening_checkpoints가 빠져 월요일 장전과 첫 30분 확인 조건이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_monday_opening_checkpoints",
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_monday_opening_checkpoints",
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_46_weekly_strategy_normal",
+      "tier": "phase2_weekly_strategy_5",
+      "name": "주간 전략 리포트 정상 샘플",
+      "input_focus": "한 주간 시장 구조, 섹터 로테이션, 다음 주 우선순위와 체크포인트가 모두 포함된 주간 전략 리포트",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_47_weekly_strategy_missing_market_structure",
+      "tier": "phase2_weekly_strategy_5",
+      "name": "주간 시장 구조 해석 누락",
+      "input_focus": "analyst_take.weekly_market_structure가 빠져 주간 리포트가 지수 요약으로 약해지는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_weekly_market_structure"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_weekly_market_structure"
+        ]
+      }
+    },
+    {
+      "case_id": "case_48_weekly_strategy_missing_sector_rotation",
+      "tier": "phase2_weekly_strategy_5",
+      "name": "주간 섹터 로테이션 정리 누락",
+      "input_focus": "analyst_take.sector_rotation_summary가 빠져 다음 주까지 이어질 섹터 흐름을 고르지 못하는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_sector_rotation_summary"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_sector_rotation_summary"
+        ]
+      }
+    },
+    {
+      "case_id": "case_49_weekly_strategy_missing_next_week_priority",
+      "tier": "phase2_weekly_strategy_5",
+      "name": "다음 주 우선순위 누락",
+      "input_focus": "analyst_take.next_week_priority가 빠져 다음 주 전략 우선순위가 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_next_week_priority"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_next_week_priority"
+        ]
+      }
+    },
+    {
+      "case_id": "case_50_weekly_strategy_missing_next_week_checkpoints",
+      "tier": "phase2_weekly_strategy_5",
+      "name": "다음 주 체크포인트 누락",
+      "input_focus": "analyst_take.next_week_checkpoints가 빠져 다음 주 초반 확인 조건이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_next_week_checkpoints",
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_next_week_checkpoints",
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_51_monthly_strategy_normal",
+      "tier": "phase2_monthly_strategy_6",
+      "name": "월간 전략 리포트 정상 샘플",
+      "input_focus": "월간 시장 구조, 산업 사이클, 자금 흐름, 다음 달 우선순위와 체크포인트가 모두 포함된 월간 전략 리포트",
+      "schedule_type": "regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_52_monthly_strategy_missing_market_structure",
+      "tier": "phase2_monthly_strategy_6",
+      "name": "월간 시장 구조 해석 누락",
+      "input_focus": "analyst_take.monthly_market_structure가 빠져 월간 리포트가 지수 요약으로 약해지는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_monthly_market_structure"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_monthly_market_structure"
+        ]
+      }
+    },
+    {
+      "case_id": "case_53_monthly_strategy_missing_industry_cycle",
+      "tier": "phase2_monthly_strategy_6",
+      "name": "산업 사이클 해석 누락",
+      "input_focus": "analyst_take.industry_cycle_view가 빠져 다음 달까지 이어질 산업 사이클을 고르지 못하는 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_industry_cycle_view"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_industry_cycle_view"
+        ]
+      }
+    },
+    {
+      "case_id": "case_54_monthly_strategy_missing_capital_flow",
+      "tier": "phase2_monthly_strategy_6",
+      "name": "월간 자금 흐름 해석 누락",
+      "input_focus": "analyst_take.capital_flow_view가 빠져 외국인·기관·ETF·프로그램 매매 연결이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_capital_flow_view"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_capital_flow_view"
+        ]
+      }
+    },
+    {
+      "case_id": "case_55_monthly_strategy_missing_next_month_priority",
+      "tier": "phase2_monthly_strategy_6",
+      "name": "다음 달 우선순위 누락",
+      "input_focus": "analyst_take.next_month_priority가 빠져 다음 달 전략 우선순위가 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_next_month_priority"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_next_month_priority"
+        ]
+      }
+    },
+    {
+      "case_id": "case_56_monthly_strategy_missing_next_month_checkpoints",
+      "tier": "phase2_monthly_strategy_6",
+      "name": "다음 달 체크포인트 누락",
+      "input_focus": "analyst_take.next_month_checkpoints가 빠져 다음 달 초반 확인 조건이 약한 출력",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_next_month_checkpoints",
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_next_month_checkpoints",
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_57_after_hours_normal_trigger_send",
+      "tier": "phase2_after_hours_7",
+      "name": "시간외 브리핑 트리거 발송",
+      "input_focus": "조건부 발송 트리거와 품질 기준을 모두 충족한 시간외 브리핑",
+      "schedule_type": "non_regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_58_after_hours_no_trigger_do_not_send",
+      "tier": "phase2_after_hours_7",
+      "name": "시간외 트리거 없음",
+      "input_focus": "품질은 통과하지만 조건부 발송 트리거가 없어 do_not_send가 되는 시간외 브리핑",
+      "schedule_type": "non_regular",
+      "expected_status": "auto_send_possible",
+      "expected_delivery_decision": "do_not_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_59_after_hours_missing_trigger_view",
+      "tier": "phase2_after_hours_7",
+      "name": "시간외 트리거 해석 누락",
+      "input_focus": "analyst_take.after_hours_trigger가 빠져 조건부 발송 근거가 성립하지 않는 출력",
+      "schedule_type": "non_regular",
+      "expected_status": "review_needed",
+      "expected_delivery_decision": "do_not_send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "generic_risk_comment",
+        "no_after_hours_trigger",
+        "professional_quality_below_threshold"
+      ],
+      "expected_professional": {
+        "score_max": 87,
+        "issue_codes": [
+          "generic_risk_comment",
+          "no_after_hours_trigger",
+          "professional_quality_below_threshold"
+        ]
+      }
+    },
+    {
+      "case_id": "case_60_after_hours_missing_next_day_strategy_change",
+      "tier": "phase2_after_hours_7",
+      "name": "내일 전략 변화 판단 누락",
+      "input_focus": "analyst_take.next_day_strategy_change가 빠져 시간외 변화가 내일 전략으로 연결되지 않는 출력",
+      "schedule_type": "non_regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_next_day_strategy_change"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_next_day_strategy_change"
+        ]
+      }
+    },
+    {
+      "case_id": "case_61_after_hours_missing_nxt_after_market_view",
+      "tier": "phase2_after_hours_7",
+      "name": "NXT 시간외 거래 해석 누락",
+      "input_focus": "analyst_take.nxt_after_market_view가 빠져 시간외 실제 거래대금 반응을 해석하지 못하는 출력",
+      "schedule_type": "non_regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_nxt_after_market_view"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_nxt_after_market_view"
+        ]
+      }
+    },
+    {
+      "case_id": "case_62_after_hours_missing_overnight_risk_view",
+      "tier": "phase2_after_hours_7",
+      "name": "오버나이트 리스크 해석 누락",
+      "input_focus": "analyst_take.overnight_risk_view가 빠져 미국 선물·환율·금리·원자재 리스크가 약한 출력",
+      "schedule_type": "non_regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_overnight_risk_view"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_overnight_risk_view"
+        ]
+      }
+    },
+    {
+      "case_id": "case_63_after_hours_missing_next_day_checkpoints",
+      "tier": "phase2_after_hours_7",
+      "name": "내일 체크포인트 누락",
+      "input_focus": "analyst_take.next_day_checkpoints가 빠져 내일 장전과 첫 30분 확인 조건이 약한 출력",
+      "schedule_type": "non_regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "no_next_day_checkpoints",
+        "weak_checkpoints"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": [
+          "no_next_day_checkpoints",
+          "weak_checkpoints"
+        ]
+      }
+    },
+    {
+      "case_id": "case_64_missing_master_context",
+      "tier": "phase5_final_pipeline_7",
+      "name": "마스터 컨텍스트 누락",
+      "input_focus": "final writing 기준이 되는 master_context가 없는 상태",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "missing_master_context",
+        "source_tier_unrated_fixture"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_65_missing_event_clusters",
+      "tier": "phase5_final_pipeline_7",
+      "name": "사건 클러스터 누락",
+      "input_focus": "개별 뉴스가 사건 단위로 묶이지 않은 상태",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "missing_event_clusters",
+        "source_tier_unrated_fixture"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_66_cluster_score_without_rationale",
+      "tier": "phase5_final_pipeline_7",
+      "name": "클러스터 점수 근거 누락",
+      "input_focus": "investment_impact_score는 있지만 impact_rationale이 비어 있음",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "cluster_score_without_rationale",
+        "source_tier_unrated_fixture"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_67_missing_analyst_memo",
+      "tier": "phase5_final_pipeline_7",
+      "name": "애널리스트 메모 누락",
+      "input_focus": "최종 작성 전 analyst_memo가 없는 상태",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "missing_analyst_memo",
+        "source_tier_unrated_fixture"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_68_final_text_too_json_like",
+      "tier": "phase5_final_pipeline_7",
+      "name": "최종 발송문 JSON 복붙형",
+      "input_focus": "final_briefing.parts가 JSON 라벨과 템플릿 문장처럼 보임",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "final_text_too_json_like",
+        "source_tier_unrated_fixture"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_69_wrong_final_prompt_for_briefing",
+      "tier": "phase5_final_pipeline_7",
+      "name": "브리핑별 최종 작성 프롬프트 불일치",
+      "input_focus": "briefing_type과 final prompt profile이 맞지 않음",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "source_tier_unrated_fixture",
+        "wrong_final_prompt_for_briefing"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "case_70_event_clustering_deduplicates_news",
+      "tier": "phase5_final_pipeline_7",
+      "name": "중복 뉴스 사건 클러스터링",
+      "input_focus": "같은 사건을 설명하는 중복 뉴스가 하나의 클러스터로 묶이는지 확인",
+      "schedule_type": "regular",
+      "expected_status": "send_with_review_recommended",
+      "expected_delivery_decision": "send",
+      "expected_block_issue_codes": [],
+      "expected_warn_issue_codes": [
+        "source_tier_unrated_fixture"
+      ],
+      "expected_professional": {
+        "score_min": 88,
+        "issue_codes": []
+      },
+      "expected_phase5": {
+        "dedupe_summary": {
+          "input_event_count": 3,
+          "cluster_count": 2,
+          "duplicates_removed": 1
+        }
+      }
+    }
+  ]
+}

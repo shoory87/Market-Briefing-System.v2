@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketsignalnote.local/schemas/instagram-package.schema.json",
+  "title": "Instagram Package",
+  "type": "object",
+  "required": ["schema_version", "base_identity", "renderer_version", "layouts", "editorial", "package_hash"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["instagram_package.v1"]},
+    "base_identity": {"$ref": "publication-package.schema.json#/$defs/identity"},
+    "renderer_version": {"type": "string", "minLength": 1, "maxLength": 120},
+    "layouts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {"type": "string", "const": "4x5"},
+        {"type": "string", "const": "1x1"},
+        {"type": "string", "const": "9x16"}
+      ],
+      "items": false
+    },
+    "editorial": {"$ref": "#/$defs/editorial"},
+    "package_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "required": ["card_id", "sequence", "role", "eyebrow", "title", "body", "bullets", "source_labels", "alt_text"],
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$", "maxLength": 120},
+        "sequence": {"type": "integer", "minimum": 1, "maximum": 5},
+        "role": {"type": "string", "enum": ["cover", "judgment", "liquidity", "context", "checkpoints"]},
+        "eyebrow": {"type": "string", "minLength": 1, "maxLength": 80},
+        "title": {"type": "string", "minLength": 1, "maxLength": 180},
+        "body": {"type": "string", "minLength": 1, "maxLength": 1200},
+        "bullets": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
+        "source_labels": {"type": "array", "maxItems": 8, "items": {"type": "string"}},
+        "alt_text": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "required": ["cards", "caption", "hashtags", "disclosure"],
+      "additionalProperties": false,
+      "properties": {
+        "cards": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "x-uniqueBy": ["card_id", "sequence"],
+          "prefixItems": [
+            {"allOf": [{"$ref": "#/$defs/card"}, {"properties": {"sequence": {"const": 1}}}]},
+            {"allOf": [{"$ref": "#/$defs/card"}, {"properties": {"sequence": {"const": 2}}}]},
+            {"allOf": [{"$ref": "#/$defs/card"}, {"properties": {"sequence": {"const": 3}}}]},
+            {"allOf": [{"$ref": "#/$defs/card"}, {"properties": {"sequence": {"const": 4}}}]},
+            {"allOf": [{"$ref": "#/$defs/card"}, {"properties": {"sequence": {"const": 5}}}]}
+          ],
+          "items": false
+        },
+        "caption": {"type": "string", "minLength": 1, "maxLength": 2200},
+        "hashtags": {"type": "array", "minItems": 1, "maxItems": 15, "items": {"type": "string"}},
+        "disclosure": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    }
+  }
+}

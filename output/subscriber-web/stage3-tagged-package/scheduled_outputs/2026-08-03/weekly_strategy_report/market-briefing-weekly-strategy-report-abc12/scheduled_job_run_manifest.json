@@ -1,0 +1,7 @@
+{
+  "schema_version": "scheduled_briefing_job_run.v1",
+  "briefing_type": "weekly_strategy_report",
+  "date_kst": "2026-08-03",
+  "status": "completed",
+  "durable_output_namespace": "market-briefing-weekly-strategy-report-abc12"
+}
