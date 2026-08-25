@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,12 +27,25 @@ from tests.telegram_sender_test_support import (
 
 
 class OwnershipRegistryTests(unittest.TestCase):
-    def test_current_dirty_tree_has_exact_verified_ownership(self) -> None:
+    def test_current_worktree_has_exact_verified_ownership_or_is_clean(self) -> None:
         # Given
         root = Path(__file__).resolve().parents[1]
-        registry = OwnershipRegistry.model_validate_json(
-            (root / ".omo/start-work/ownership-registry.json").read_bytes()
-        )
+        registry_path = root / ".omo/start-work/ownership-registry.json"
+        if not registry_path.is_file():
+            clean_checkout = subprocess.run(
+                [
+                    "git",
+                    "status",
+                    "--porcelain=v1",
+                    "--untracked-files=all",
+                ],
+                cwd=root,
+                capture_output=True,
+                check=True,
+            )
+            self.assertEqual(clean_checkout.stdout, b"")
+            return
+        registry = OwnershipRegistry.model_validate_json(registry_path.read_bytes())
         later_paths = later_authorized_registry_paths(registry)
 
         # When
