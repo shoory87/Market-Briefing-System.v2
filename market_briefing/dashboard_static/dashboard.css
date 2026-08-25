@@ -132,7 +132,7 @@ button, input, a { -webkit-tap-highlight-color: transparent; }
 .nav-list { display: grid; gap: var(--space-2); }
 .nav-link { min-height: 44px; display: flex; align-items: center; padding: 0 var(--space-3); border-radius: 4px; text-decoration: none; color: var(--text-secondary); }
 .nav-link.is-current { background: var(--surface-elevated); color: var(--text-primary); font-weight: 600; border: 1px solid var(--border-default); }
-.environment-label { margin-top: auto; padding: 0 var(--space-2); color: var(--text-tertiary); font-size: 12px; }
+.environment-label { margin-top: auto; padding: 0 var(--space-2); color: var(--text-secondary); font-size: 12px; }
 .main-content { width: calc(100% - 240px); max-width: 1440px; margin-left: 240px; padding: var(--space-8) var(--space-10) 72px; }
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-8); border-bottom: 1px solid var(--border-default); }
 .eyebrow { margin: 0 0 var(--space-2); color: var(--accent-primary); font-size: 12px; font-weight: 700; }

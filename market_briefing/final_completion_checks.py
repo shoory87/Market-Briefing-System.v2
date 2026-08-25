@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import assert_never
-
 from .final_completion_models import (
     DashboardDeploymentCloseout,
     DashboardOperationsCloseout,
@@ -72,23 +70,24 @@ def dashboard_operations_complete(
 
 
 def final_regression_complete(evidence: FinalRegressionCloseout) -> bool:
-    match evidence.collector_scope:
-        case "operational_credentials":
-            collector_complete = (
-                evidence.collector_scope_passed
-                and evidence.collector_operational_credentials_verified
-            )
-        case "secret_free_contract":
-            collector_complete = (
-                evidence.collector_scope_passed
-                and not evidence.collector_operational_credentials_verified
-            )
-        case unreachable:
-            assert_never(unreachable)
+    collector_complete = {
+        "operational_credentials": (
+            evidence.collector_scope_passed
+            and evidence.collector_operational_credentials_verified
+        ),
+        "secret_free_contract": (
+            evidence.collector_scope_passed
+            and not evidence.collector_operational_credentials_verified
+        ),
+    }[evidence.collector_scope]
     return (
         evidence.status == "PASS"
         and evidence.unittest_passed
         and evidence.unittest_count >= 1246
+        and evidence.telegram_partial_recovery_passed
+        and evidence.telegram_partial_recovery_test_count > 0
+        and evidence.telegram_partial_recovery_sentinel_armed
+        and evidence.telegram_partial_recovery_sentinel_exercised
         and evidence.sample_validation_passed
         and evidence.eval_passed
         and evidence.eval_case_count >= 70

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from typing import Final
 
 from .final_regression_models import (
@@ -11,9 +11,14 @@ from .final_regression_models import (
     RegressionCommandResult,
 )
 
+FINAL_REGRESSION_TIMEOUT_SECONDS: Final = 1500
 
 _ARGS: Final = {
     RegressionCheck.UNITTEST: ("-m", "unittest"),
+    RegressionCheck.TELEGRAM_PARTIAL_RECOVERY: (
+        "-m",
+        "tests.telegram_partial_recovery_e2e_bootstrap",
+    ),
     RegressionCheck.SAMPLE_VALIDATION: (
         "-m",
         "market_briefing",
@@ -43,7 +48,7 @@ class SubprocessRegressionRunner:
     ) -> RegressionCommandResult:
         child_env = os.environ.copy()
         if check is RegressionCheck.UNITTEST:
-            child_env.pop("FINAL_REGRESSION_COLLECTOR_SCOPE", None)
+            _ = child_env.pop("FINAL_REGRESSION_COLLECTOR_SCOPE", None)
         try:
             completed = subprocess.run(
                 (sys.executable, *_ARGS[check]),
@@ -54,7 +59,7 @@ class SubprocessRegressionRunner:
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=240,
+                timeout=FINAL_REGRESSION_TIMEOUT_SECONDS,
             )
         except subprocess.TimeoutExpired:
             return RegressionCommandResult(

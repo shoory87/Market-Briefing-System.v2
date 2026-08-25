@@ -1,0 +1,19 @@
+class Blob:
+    generation: int | str | None
+
+    def reload(self) -> None: ...
+    def download_as_bytes(self, *, if_generation_match: int | str) -> bytes: ...
+    def upload_from_string(
+        self,
+        data: bytes,
+        *,
+        content_type: str,
+        if_generation_match: int | str,
+    ) -> None: ...
+
+class Bucket:
+    def blob(self, blob_name: str) -> Blob: ...
+
+class Client:
+    def __init__(self, *, project: str | None = None) -> None: ...
+    def bucket(self, bucket_name: str) -> Bucket: ...

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from market_briefing.dashboard_operations_deployment_plan import (
     DashboardOperationsDeploymentRequest,
@@ -46,6 +46,10 @@ class DashboardOperationsDeploymentPlanTests(unittest.TestCase):
                 root,
                 "gcloud_18_operations_safety_restore.operator_run.ps1",
             )
+            recovery_plan = _read(
+                root,
+                "dashboard_telegram_recovery_deployment_plan.json",
+            )
 
         self.assertFalse(report["gcp_mutation_performed"])
         self.assertFalse(report["telegram_api_execution"])
@@ -65,14 +69,14 @@ class DashboardOperationsDeploymentPlanTests(unittest.TestCase):
         self.assertIn("function Invoke-SilentGcloud", iam)
         self.assertIn(
             "$RoleProbe = Invoke-SilentGcloud { "
-            "gcloud iam roles describe $OperatorRole "
-            "--project $Project --quiet }",
+            + "gcloud iam roles describe $OperatorRole "
+            + "--project $Project --quiet }",
             iam,
         )
         self.assertIn("if ($RoleProbe.ExitCode -eq 0)", iam)
         self.assertNotIn(
             "gcloud iam roles describe $OperatorRole "
-            "--project $Project --quiet 2>$null | Out-Null",
+            + "--project $Project --quiet 2>$null | Out-Null",
             iam,
         )
         self.assertIn("run.jobs.run", iam)
@@ -115,7 +119,7 @@ class DashboardOperationsDeploymentPlanTests(unittest.TestCase):
         self.assertIn("iap_only_invoker", verify)
         self.assertIn(
             "$OutputPath = Join-Path $PSScriptRoot "
-            "'dashboard_operations_verification.json'",
+            + "'dashboard_operations_verification.json'",
             verify,
         )
         self.assertIn(
@@ -140,7 +144,7 @@ class DashboardOperationsDeploymentPlanTests(unittest.TestCase):
         self.assertNotIn("$_.value -eq 'true'", verify)
         self.assertIn(
             "$ServiceMaxScale = [string]$ServiceJson.metadata."
-            "annotations.'run.googleapis.com/maxScale'",
+            + "annotations.'run.googleapis.com/maxScale'",
             verify,
         )
         self.assertIn(
@@ -157,13 +161,19 @@ class DashboardOperationsDeploymentPlanTests(unittest.TestCase):
         )
         self.assertIn("Audit binding removal failed", restore)
         self.assertIn("Operator role removal failed", restore)
+        self.assertIn("READY_FOR_REVIEW_NOT_EXECUTION", recovery_plan)
+        self.assertIn("ConfirmRecoverySecretBindings", recovery_plan)
+        self.assertIn(
+            "gcloud_18_telegram_recovery_verify.dry_run.ps1",
+            report["artifacts"],
+        )
 
     def test_precheck_and_plan_do_not_enable_or_call_external_services(
         self,
     ) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             output_dir = Path(tmp)
-            generate_dashboard_operations_deployment_plan(
+            _ = generate_dashboard_operations_deployment_plan(
                 DashboardOperationsDeploymentRequest(
                     date_kst="2026-07-25",
                     output_dir=output_dir,
@@ -194,4 +204,4 @@ def _read(root: Path, filename: str) -> str:
 
 
 if __name__ == "__main__":
-    unittest.main()
+    _ = unittest.main()

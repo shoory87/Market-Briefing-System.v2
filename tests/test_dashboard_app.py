@@ -1,312 +1,24 @@
 from __future__ import annotations
 
-from datetime import date, datetime, UTC
-import json
-import os
-from pathlib import Path
-import tempfile
 import unittest
-from unittest.mock import patch
+from datetime import date
 
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-
-from market_briefing.dashboard_app import (
-    create_dashboard_app,
-    create_default_dashboard_app,
-)
-from market_briefing.dashboard_app_factory import build_default_dashboard_app
-from market_briefing.dashboard_app_factory import DashboardAppConfigError
-from market_briefing.dashboard_models import DashboardRun, DashboardStatus
+from market_briefing.dashboard_app import create_dashboard_app
 from market_briefing.dashboard_repository import DashboardSnapshot
+from market_briefing.dashboard_telegram_recovery_services import (
+    DashboardTelegramRecoveryRouteContext,
+)
+from tests.dashboard_app_test_support import (
+    FailingDashboardReader,
+    FakeDashboardReader,
+    dashboard_run,
+)
+from tests.dashboard_telegram_recovery_http_types import recovery_test_client
 
-
-def _run() -> DashboardRun:
-    return DashboardRun(
-        namespace="market-briefing-closing-briefing-pk2mx",
-        briefing_type="closing_briefing",
-        date_kst=date(2026, 7, 21),
-        as_of_kst="2026-07-21 16:10",
-        status=DashboardStatus.NORMAL,
-        pipeline_status="completed",
-        quality_score=98,
-        professional_score=98,
-        analyst_score=98,
-        delivery_decision="send",
-        telegram_dispatch_status="ready",
-        telegram_api_call_performed=False,
-        live_send_confirmed=False,
-        durable_status="completed",
-        issue_codes=(),
-        updated_at=datetime(2026, 7, 21, 14, 8, 44, tzinfo=UTC),
-    )
-
-
-class FakeDashboardReader:
-    def __init__(self, snapshot: DashboardSnapshot) -> None:
-        self._snapshot = snapshot
-        self.requested_dates: list[date] = []
-
-    def load_date(self, date_kst: date) -> DashboardSnapshot:
-        self.requested_dates.append(date_kst)
-        return self._snapshot
-
-
-class FailingDashboardReader:
-    def load_date(self, date_kst: date) -> DashboardSnapshot:
-        del date_kst
-        raise OSError("credential-like provider detail must stay hidden")
+_run = dashboard_run
 
 
 class DashboardAppTests(unittest.TestCase):
-    def test_release_queue_end_to_end_preserves_assets_and_external_boundaries(
-        self,
-    ) -> None:
-        from tests.dashboard_publications_preview_app import exercise_release_queue
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            evidence_path = Path(temp_dir) / "verification.json"
-
-            result = exercise_release_queue(evidence_path)
-            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-
-        self.assertEqual(
-            result.states,
-            ("NEEDS_REVIEW", "APPROVED", "REVIEW_RESET"),
-        )
-        self.assertTrue(result.asset_checksums_unchanged)
-        self.assertEqual(result.external_channel_call_count, 0)
-        self.assertEqual(result.scheduler_mutation_count, 0)
-        self.assertTrue(result.audit_sensitive_values_absent)
-        self.assertEqual(
-            set(evidence),
-            {
-                "schema_version",
-                "result_status",
-                "release_states",
-                "http_status_counts",
-                "package_asset_count",
-                "asset_checksums_unchanged",
-                "release_record_count",
-                "audit_event_count",
-                "audit_sensitive_field_count",
-                "external_channel_call_count",
-                "scheduler_mutation_count",
-                "static_scan_exit_code",
-                "static_scan_match_count",
-                "static_scan_status",
-            },
-        )
-        self.assertEqual(evidence["static_scan_exit_code"], 1)
-        self.assertEqual(evidence["static_scan_match_count"], 0)
-        self.assertEqual(evidence["static_scan_status"], "EXPECTED_NO_MATCH")
-        self.assertNotRegex(
-            json.dumps(evidence, sort_keys=True),
-            r"(?i)token|note|raw|payload|assertion|actor|email|secret",
-        )
-
-    def test_default_factory_wires_publication_audit_only_from_audit_bucket(
-        self,
-    ) -> None:
-        fake_audit_store = object()
-        fake_verifier = object()
-        captured: dict[str, object] = {}
-
-        def app_factory(
-            repository,
-            action_services,
-            content_reader,
-            operation_services,
-            publication_reader,
-            publication_audit_services,
-        ) -> FastAPI:
-            del (
-                repository,
-                action_services,
-                content_reader,
-                operation_services,
-                publication_reader,
-            )
-            captured["services"] = publication_audit_services
-            return FastAPI()
-
-        with (
-            patch.dict(
-                os.environ,
-                {
-                    "DASHBOARD_ACTIONS_ENABLED": "false",
-                    "DASHBOARD_OPERATIONS_ENABLED": "false",
-                    "DASHBOARD_AUDIT_GCS_BUCKET": "dashboard-audit-bucket",
-                    "DASHBOARD_GCS_BUCKET": "briefing-artifacts",
-                    "GCP_PROJECT_ID": "marketsignalnote-v2",
-                },
-                clear=True,
-            ),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardArtifactStore.from_default_credentials",
-                return_value=object(),
-            ),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardAuditStore.from_default_credentials",
-                return_value=fake_audit_store,
-            ) as audit_store_factory,
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GoogleIapIdentityVerifier",
-                return_value=fake_verifier,
-            ) as verifier_factory,
-        ):
-            build_default_dashboard_app(app_factory)
-
-        services = captured["services"]
-        self.assertIs(services.audit_store, fake_audit_store)
-        self.assertIs(services.identity_verifier, fake_verifier)
-        audit_store_factory.assert_called_once_with(
-            "dashboard-audit-bucket",
-            project_id="marketsignalnote-v2",
-        )
-        verifier_factory.assert_called_once_with()
-
-    def test_default_factory_omits_publication_audit_without_audit_bucket(
-        self,
-    ) -> None:
-        captured: dict[str, object] = {}
-
-        def app_factory(
-            repository,
-            action_services,
-            content_reader,
-            operation_services,
-            publication_reader,
-            publication_audit_services,
-        ) -> FastAPI:
-            del (
-                repository,
-                action_services,
-                content_reader,
-                operation_services,
-                publication_reader,
-            )
-            captured["services"] = publication_audit_services
-            return FastAPI()
-
-        with (
-            patch.dict(
-                os.environ,
-                {
-                    "DASHBOARD_ACTIONS_ENABLED": "false",
-                    "DASHBOARD_OPERATIONS_ENABLED": "false",
-                    "DASHBOARD_GCS_BUCKET": "briefing-artifacts",
-                    "GCP_PROJECT_ID": "marketsignalnote-v2",
-                },
-                clear=True,
-            ),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardArtifactStore.from_default_credentials",
-                return_value=object(),
-            ),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardAuditStore.from_default_credentials",
-            ) as audit_store_factory,
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GoogleIapIdentityVerifier",
-            ) as verifier_factory,
-        ):
-            build_default_dashboard_app(app_factory)
-
-        self.assertIsNone(captured["services"])
-        audit_store_factory.assert_not_called()
-        verifier_factory.assert_not_called()
-
-    def test_cloud_factory_requires_publication_audit_and_iap_audience(
-        self,
-    ) -> None:
-        for env, expected_code in (
-            (
-                {"APP_ENV": "cloud"},
-                "dashboard_audit_gcs_bucket_required",
-            ),
-            (
-                {
-                    "APP_ENV": "cloud",
-                    "DASHBOARD_AUDIT_GCS_BUCKET": "dashboard-audit-bucket",
-                },
-                "dashboard_iap_audience_required",
-            ),
-        ):
-            with self.subTest(expected_code=expected_code):
-                with patch.dict(os.environ, env, clear=True):
-                    with self.assertRaisesRegex(
-                        DashboardAppConfigError,
-                        expected_code,
-                    ):
-                        build_default_dashboard_app(lambda *args: FastAPI())
-
-    def test_default_app_passes_explicit_gcp_project_to_gcs_store(self) -> None:
-        fake_store = object()
-        env = {
-            "DASHBOARD_GCS_BUCKET": "briefing-artifacts",
-            "DASHBOARD_ACTIONS_ENABLED": "false",
-            "GCP_PROJECT_ID": "marketsignalnote-v2",
-        }
-
-        with (
-            patch.dict(os.environ, env, clear=False),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardArtifactStore.from_default_credentials",
-                return_value=fake_store,
-            ) as store_factory,
-        ):
-            app = create_default_dashboard_app()
-
-        self.assertIsNotNone(app)
-        store_factory.assert_called_once_with(
-            "briefing-artifacts",
-            project_id="marketsignalnote-v2",
-        )
-
-    def test_enabled_actions_pass_project_to_audit_store(self) -> None:
-        fake_store = object()
-        env = {
-            "DASHBOARD_ACTIONS_ENABLED": "true",
-            "DASHBOARD_AUDIT_GCS_BUCKET": "dashboard-audit-bucket",
-            "DASHBOARD_GCS_BUCKET": "briefing-artifacts",
-            "GCP_PROJECT_ID": "marketsignalnote-v2",
-            "GCP_REGION": "asia-northeast3",
-        }
-
-        with (
-            patch.dict(os.environ, env, clear=False),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardArtifactStore.from_default_credentials",
-                return_value=fake_store,
-            ),
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "GcsDashboardAuditStore.from_default_credentials",
-                return_value=object(),
-            ) as audit_store_factory,
-            patch(
-                "market_briefing.dashboard_app_factory."
-                "CloudRunDryRunLauncher.from_default_credentials",
-                return_value=object(),
-            ),
-        ):
-            app = create_default_dashboard_app()
-
-        self.assertIsNotNone(app)
-        audit_store_factory.assert_called_once_with(
-            "dashboard-audit-bucket",
-            project_id="marketsignalnote-v2",
-        )
-
     def test_overview_renders_safe_operational_summary(self) -> None:
         snapshot = DashboardSnapshot(
             date_kst=date(2026, 7, 21),
@@ -314,7 +26,7 @@ class DashboardAppTests(unittest.TestCase):
             issues=(),
         )
         reader = FakeDashboardReader(snapshot)
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/?date_kst=2026-07-21")
 
@@ -335,7 +47,9 @@ class DashboardAppTests(unittest.TestCase):
             runs=(_run(),),
             issues=(),
         )
-        client = TestClient(create_dashboard_app(FakeDashboardReader(snapshot)))
+        client = recovery_test_client(
+            create_dashboard_app(FakeDashboardReader(snapshot))
+        )
 
         response = client.get("/?date_kst=2026-07-21")
 
@@ -357,11 +71,11 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=run.date_kst, runs=(run,), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get(
             "/runs/2026-07-21/closing_briefing/"
-            "market-briefing-closing-briefing-pk2mx"
+            + "market-briefing-closing-briefing-pk2mx"
         )
 
         self.assertEqual(response.status_code, 200)
@@ -381,7 +95,7 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/?date_kst=2026-07-21")
 
@@ -392,7 +106,7 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/?date_kst=not-a-date")
 
@@ -403,19 +117,41 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/healthz")
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"status": "ok"})
+        self.assertEqual(response.content, b'{"status":"ok"}')
+        self.assertEqual(reader.requested_dates, [])
+
+    def test_recovery_surface_is_safely_unavailable_without_dependencies(
+        self,
+    ) -> None:
+        reader = FakeDashboardReader(
+            DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
+        )
+        client = recovery_test_client(
+            create_dashboard_app(
+                reader,
+                telegram_recovery=DashboardTelegramRecoveryRouteContext.disabled(),
+            )
+        )
+
+        response = client.get(
+            "/operations/telegram-recovery",
+            headers={"Accept": "application/json"},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.content, b'{"error":"recovery_unavailable"}')
         self.assertEqual(reader.requested_dates, [])
 
     def test_dynamic_responses_include_admin_security_headers(self) -> None:
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/?date_kst=2026-07-21")
 
@@ -441,7 +177,7 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/static/favicon.svg")
 
@@ -453,7 +189,7 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/?date_kst=2026-07-21")
 
@@ -472,17 +208,14 @@ class DashboardAppTests(unittest.TestCase):
         reader = FakeDashboardReader(
             DashboardSnapshot(date_kst=date(2026, 7, 21), runs=(), issues=())
         )
-        client = TestClient(create_dashboard_app(reader))
+        client = recovery_test_client(create_dashboard_app(reader))
 
         response = client.get("/static/dashboard.css")
 
         self.assertEqual(response.status_code, 200)
         self.assertIn("@media (max-width: 1023px)", response.text)
         self.assertIn("@media (max-width: 1279px)", response.text)
-        self.assertIn(
-            ".runtime-row { grid-template-columns: 1fr;",
-            response.text,
-        )
+        self.assertIn(".runtime-row { grid-template-columns: 1fr;", response.text)
         self.assertIn("@media (max-width: 639px)", response.text)
         self.assertNotIn("@media (max-width: 900px)", response.text)
         self.assertNotIn("@media (max-width: 600px)", response.text)
@@ -492,22 +225,19 @@ class DashboardAppTests(unittest.TestCase):
         )
         self.assertIn(
             ".history-namespace { grid-area: namespace; "
-            "color: var(--text-tertiary); font-size: 12px; }",
+            + "color: var(--text-tertiary); font-size: 12px; }",
             response.text,
         )
         self.assertIn(
             ".pipeline-stage dd { margin: var(--space-1) 0 0; "
-            "font-size: 14px; font-weight: 700; line-height: 1.45; "
-            "word-break: keep-all; overflow-wrap: break-word; }",
+            + "font-size: 14px; font-weight: 700; line-height: 1.45; "
+            + "word-break: keep-all; overflow-wrap: break-word; }",
             response.text,
         )
-        self.assertIn(
-            ".quality-values span { white-space: nowrap; }",
-            response.text,
-        )
+        self.assertIn(".quality-values span { white-space: nowrap; }", response.text)
 
     def test_initial_storage_failure_renders_safe_service_state(self) -> None:
-        client = TestClient(create_dashboard_app(FailingDashboardReader()))
+        client = recovery_test_client(create_dashboard_app(FailingDashboardReader()))
 
         response = client.get("/?date_kst=2026-07-21")
 
@@ -518,4 +248,4 @@ class DashboardAppTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    _ = unittest.main()

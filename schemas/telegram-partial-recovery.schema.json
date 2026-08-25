@@ -1,0 +1,1096 @@
+{
+  "$defs": {
+    "ApprovalGrantedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "APPROVAL_GRANTED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "actor_ref_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Actor Ref Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "approval_id",
+        "part",
+        "actor_ref_digest"
+      ],
+      "title": "ApprovalGrantedEvent",
+      "type": "object"
+    },
+    "ApprovalRequestedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "APPROVAL_REQUESTED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "actor_ref_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Actor Ref Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "approval_id",
+        "part",
+        "actor_ref_digest"
+      ],
+      "title": "ApprovalRequestedEvent",
+      "type": "object"
+    },
+    "AttemptPreparedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "ATTEMPT_PREPARED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "lease_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Lease Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "approval_id",
+        "lease_id",
+        "attempt_id",
+        "part"
+      ],
+      "title": "AttemptPreparedEvent",
+      "type": "object"
+    },
+    "CaseClosedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "CASE_CLOSED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "close_code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Close Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "close_code"
+      ],
+      "title": "CaseClosedEvent",
+      "type": "object"
+    },
+    "CaseOpenedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "CASE_OPENED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "outcomes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "PROVEN_UNATTEMPTED": "#/$defs/OriginPartUnattempted",
+                "RETRYABLE_DEFINITE_FAILURE": "#/$defs/OriginPartRetryableFailure",
+                "SENT": "#/$defs/OriginPartSent",
+                "TERMINAL_DEFINITE_FAILURE": "#/$defs/OriginPartTerminalFailure",
+                "UNKNOWN": "#/$defs/OriginPartUnknown"
+              },
+              "propertyName": "outcome_type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/OriginPartSent"
+              },
+              {
+                "$ref": "#/$defs/OriginPartRetryableFailure"
+              },
+              {
+                "$ref": "#/$defs/OriginPartTerminalFailure"
+              },
+              {
+                "$ref": "#/$defs/OriginPartUnknown"
+              },
+              {
+                "$ref": "#/$defs/OriginPartUnattempted"
+              }
+            ]
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "title": "Outcomes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "outcomes"
+      ],
+      "title": "CaseOpenedEvent",
+      "type": "object"
+    },
+    "LeaseAcquiredEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "LEASE_ACQUIRED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "lease_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Lease Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "lease_expires_at": {
+          "format": "date-time",
+          "title": "Lease Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "approval_id",
+        "lease_id",
+        "part",
+        "lease_expires_at"
+      ],
+      "title": "LeaseAcquiredEvent",
+      "type": "object"
+    },
+    "OriginPartRetryableFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "outcome_type": {
+          "const": "RETRYABLE_DEFINITE_FAILURE",
+          "title": "Outcome Type",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "not_before": {
+          "format": "date-time",
+          "title": "Not Before",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "outcome_type",
+        "attempt_id",
+        "not_before"
+      ],
+      "title": "OriginPartRetryableFailure",
+      "type": "object"
+    },
+    "OriginPartSent": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "outcome_type": {
+          "const": "SENT",
+          "title": "Outcome Type",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "telegram_message_id": {
+          "exclusiveMinimum": 0,
+          "title": "Telegram Message Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "part",
+        "outcome_type",
+        "attempt_id",
+        "telegram_message_id"
+      ],
+      "title": "OriginPartSent",
+      "type": "object"
+    },
+    "OriginPartTerminalFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "outcome_type": {
+          "const": "TERMINAL_DEFINITE_FAILURE",
+          "title": "Outcome Type",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "failure_code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Failure Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "outcome_type",
+        "attempt_id",
+        "failure_code"
+      ],
+      "title": "OriginPartTerminalFailure",
+      "type": "object"
+    },
+    "OriginPartUnattempted": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "outcome_type": {
+          "const": "PROVEN_UNATTEMPTED",
+          "title": "Outcome Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "outcome_type"
+      ],
+      "title": "OriginPartUnattempted",
+      "type": "object"
+    },
+    "OriginPartUnknown": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "outcome_type": {
+          "const": "UNKNOWN",
+          "title": "Outcome Type",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "uncertainty_code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Uncertainty Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "outcome_type",
+        "attempt_id",
+        "uncertainty_code"
+      ],
+      "title": "OriginPartUnknown",
+      "type": "object"
+    },
+    "PartReference": {
+      "additionalProperties": false,
+      "properties": {
+        "part_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Part Id",
+          "type": "string"
+        },
+        "part_index": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Part Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "part_id",
+        "part_index"
+      ],
+      "title": "PartReference",
+      "type": "object"
+    },
+    "PartRetryableFailureEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "lease_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Lease Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "event_type": {
+          "const": "PART_RETRYABLE_FAILURE",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "not_before": {
+          "format": "date-time",
+          "title": "Not Before",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "approval_id",
+        "lease_id",
+        "attempt_id",
+        "part",
+        "event_type",
+        "not_before"
+      ],
+      "title": "PartRetryableFailureEvent",
+      "type": "object"
+    },
+    "PartSentEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "lease_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Lease Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "event_type": {
+          "const": "PART_SENT",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "telegram_message_id": {
+          "exclusiveMinimum": 0,
+          "title": "Telegram Message Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "approval_id",
+        "lease_id",
+        "attempt_id",
+        "part",
+        "event_type",
+        "telegram_message_id"
+      ],
+      "title": "PartSentEvent",
+      "type": "object"
+    },
+    "PartTerminalFailureEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "lease_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Lease Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "event_type": {
+          "const": "PART_TERMINAL_FAILURE",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "failure_code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Failure Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "approval_id",
+        "lease_id",
+        "attempt_id",
+        "part",
+        "event_type",
+        "failure_code"
+      ],
+      "title": "PartTerminalFailureEvent",
+      "type": "object"
+    },
+    "PartUnknownEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "lease_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Lease Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "event_type": {
+          "const": "PART_UNKNOWN",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "uncertainty_code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Uncertainty Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "approval_id",
+        "lease_id",
+        "attempt_id",
+        "part",
+        "event_type",
+        "uncertainty_code"
+      ],
+      "title": "PartUnknownEvent",
+      "type": "object"
+    },
+    "RecoveryOrigin": {
+      "additionalProperties": false,
+      "properties": {
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "execution_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Execution Id",
+          "type": "string"
+        },
+        "idempotency_key_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Idempotency Key Digest",
+          "type": "string"
+        },
+        "target_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Target Fingerprint",
+          "type": "string"
+        },
+        "original_send_started_at_utc": {
+          "format": "date-time",
+          "title": "Original Send Started At Utc",
+          "type": "string"
+        },
+        "case_deadline": {
+          "format": "date-time",
+          "title": "Case Deadline",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin_id",
+        "execution_id",
+        "idempotency_key_digest",
+        "target_fingerprint",
+        "original_send_started_at_utc",
+        "case_deadline"
+      ],
+      "title": "RecoveryOrigin",
+      "type": "object"
+    },
+    "RecoveryPartFact": {
+      "additionalProperties": false,
+      "properties": {
+        "part_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Part Id",
+          "type": "string"
+        },
+        "part_index": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Part Index",
+          "type": "integer"
+        },
+        "payload_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Payload Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part_id",
+        "part_index",
+        "payload_digest"
+      ],
+      "title": "RecoveryPartFact",
+      "type": "object"
+    },
+    "RemoteSentAttestedEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "origin_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Origin Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "REMOTE_SENT_ATTESTED",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "reconciliation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Reconciliation Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartReference"
+        },
+        "actor_ref_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Actor Ref Digest",
+          "type": "string"
+        },
+        "telegram_message_id": {
+          "exclusiveMinimum": 0,
+          "title": "Telegram Message Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "origin_id",
+        "sequence",
+        "occurred_at",
+        "event_type",
+        "reconciliation_id",
+        "attempt_id",
+        "part",
+        "actor_ref_digest",
+        "telegram_message_id"
+      ],
+      "title": "RemoteSentAttestedEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "telegram_partial_recovery.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "origin": {
+      "$ref": "#/$defs/RecoveryOrigin"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/RecoveryPartFact"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "title": "Parts",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "APPROVAL_GRANTED": "#/$defs/ApprovalGrantedEvent",
+            "APPROVAL_REQUESTED": "#/$defs/ApprovalRequestedEvent",
+            "ATTEMPT_PREPARED": "#/$defs/AttemptPreparedEvent",
+            "CASE_CLOSED": "#/$defs/CaseClosedEvent",
+            "CASE_OPENED": "#/$defs/CaseOpenedEvent",
+            "LEASE_ACQUIRED": "#/$defs/LeaseAcquiredEvent",
+            "PART_RETRYABLE_FAILURE": "#/$defs/PartRetryableFailureEvent",
+            "PART_SENT": "#/$defs/PartSentEvent",
+            "PART_TERMINAL_FAILURE": "#/$defs/PartTerminalFailureEvent",
+            "PART_UNKNOWN": "#/$defs/PartUnknownEvent",
+            "REMOTE_SENT_ATTESTED": "#/$defs/RemoteSentAttestedEvent"
+          },
+          "propertyName": "event_type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CaseOpenedEvent"
+          },
+          {
+            "$ref": "#/$defs/ApprovalRequestedEvent"
+          },
+          {
+            "$ref": "#/$defs/ApprovalGrantedEvent"
+          },
+          {
+            "$ref": "#/$defs/LeaseAcquiredEvent"
+          },
+          {
+            "$ref": "#/$defs/AttemptPreparedEvent"
+          },
+          {
+            "$ref": "#/$defs/PartSentEvent"
+          },
+          {
+            "$ref": "#/$defs/PartRetryableFailureEvent"
+          },
+          {
+            "$ref": "#/$defs/PartTerminalFailureEvent"
+          },
+          {
+            "$ref": "#/$defs/PartUnknownEvent"
+          },
+          {
+            "$ref": "#/$defs/RemoteSentAttestedEvent"
+          },
+          {
+            "$ref": "#/$defs/CaseClosedEvent"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Events",
+      "type": "array"
+    },
+    "logical_revision": {
+      "minimum": 1,
+      "title": "Logical Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "origin",
+    "parts",
+    "events",
+    "logical_revision"
+  ],
+  "title": "Telegram Partial Recovery Event Envelope",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketsignalnote.local/schemas/telegram-partial-recovery.schema.json",
+  "x-pydanticContract": "telegram_partial_recovery.v1"
+}

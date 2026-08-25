@@ -7,6 +7,9 @@
   <title>{% block title %}MarketSignalNote{% endblock %}</title>
   <link rel="icon" href="/static/favicon.svg?v={{ dashboard_asset_version }}" type="image/svg+xml">
   <link rel="stylesheet" href="/static/dashboard.css?v={{ dashboard_asset_version }}">
+  <link rel="stylesheet" href="/static/dashboard_recovery.css?v={{ dashboard_asset_version }}">
+  <link rel="stylesheet" href="/static/dashboard_audit_repair.css?v={{ dashboard_asset_version }}">
+  <script src="/static/telegram_recovery.js?v={{ dashboard_asset_version }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -21,6 +24,7 @@
         <a class="nav-link{% if active_nav == 'history' %} is-current{% endif %}" href="/history"{% if active_nav == 'history' %} aria-current="page"{% endif %}>브리핑 이력</a>
         <a class="nav-link{% if active_nav == 'actions' %} is-current{% endif %}" href="/actions"{% if active_nav == 'actions' %} aria-current="page"{% endif %}>조치 센터</a>
         {% if operations_available %}<a class="nav-link{% if active_nav == 'operations' %} is-current{% endif %}" href="/operations"{% if active_nav == 'operations' %} aria-current="page"{% endif %}>운영 제어</a>{% endif %}
+        {% if recovery_available %}<a class="nav-link{% if active_nav == 'telegram-recovery' %} is-current{% endif %}" href="/operations/telegram-recovery-console"{% if active_nav == 'telegram-recovery' %} aria-current="page"{% endif %}>Telegram 복구</a>{% endif %}
         {% if publications_available %}<a class="nav-link{% if active_nav == 'library' %} is-current{% endif %}" href="/library"{% if active_nav == 'library' %} aria-current="page"{% endif %}>브리핑 라이브러리</a>{% endif %}
       </nav>
       <p class="environment-label">V2 · 운영 조회</p>
@@ -34,6 +38,7 @@
     <a class="mobile-nav-link{% if active_nav == 'history' %} is-current{% endif %}" href="/history"{% if active_nav == 'history' %} aria-current="page"{% endif %}>브리핑 이력</a>
     <a class="mobile-nav-link{% if active_nav == 'actions' %} is-current{% endif %}" href="/actions"{% if active_nav == 'actions' %} aria-current="page"{% endif %}>조치 센터</a>
     {% if operations_available %}<a class="mobile-nav-link{% if active_nav == 'operations' %} is-current{% endif %}" href="/operations"{% if active_nav == 'operations' %} aria-current="page"{% endif %}>운영 제어</a>{% endif %}
+    {% if recovery_available %}<a class="mobile-nav-link{% if active_nav == 'telegram-recovery' %} is-current{% endif %}" href="/operations/telegram-recovery-console"{% if active_nav == 'telegram-recovery' %} aria-current="page"{% endif %}>복구</a>{% endif %}
     {% if publications_available %}<a class="mobile-nav-link{% if active_nav == 'library' %} is-current{% endif %}" href="/library"{% if active_nav == 'library' %} aria-current="page"{% endif %}>라이브러리</a>{% endif %}
   </nav>
 </body>

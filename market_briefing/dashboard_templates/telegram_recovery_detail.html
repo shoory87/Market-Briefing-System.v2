@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}{{ case.case_id }} · Telegram 복구{% endblock %}
+{% block content %}
+<a class="back-link" href="/operations/telegram-recovery-console">← 복구 사례로 돌아가기</a>
+<header class="page-header recovery-page-header" data-recovery-root data-case-id="{{ case.case_id }}" data-api-prefix="{{ api_prefix }}" data-state="{{ case.state_code }}" data-recovery-readonly="{{ 'true' if case.read_only else 'false' }}">
+  <div>
+    <p class="eyebrow">Telegram 복구 사례</p>
+    <h1>{{ case.case_id }}</h1>
+    <p class="page-subtitle">대상과 payload는 운영 화면에서 <span class="recovery-semantic-group" data-recovery-semantic-group="true">항상 가림 처리됩니다.</span></p>
+  </div>
+  <span class="recovery-state recovery-state-{{ case.state.tone }}" role="status">
+    <span class="recovery-state-mark" aria-hidden="true"></span>{{ case.state.label }}
+  </span>
+</header>
+
+<div class="recovery-live" role="status" aria-live="polite" aria-atomic="true" data-recovery-live></div>
+<div class="recovery-error" role="alert" tabindex="-1" hidden data-recovery-error></div>
+
+{% if case.read_only %}
+<section class="locked-notice recovery-readonly-notice" role="status" data-recovery-mode="PREFEATURE_READ_ONLY" data-recovery-readonly="true">
+  <strong>조회 전용 안전 상태</strong>
+  <span>{{ case.state.guidance_prefix }} <span class="recovery-semantic-group" data-recovery-semantic-group="true">{{ case.state.guidance_group }}</span></span>
+</section>
+{% else %}
+<section class="recovery-risk-banner" aria-labelledby="detail-risk-title">
+  <strong id="detail-risk-title">중복 발송 위험 · 실제 API 호출은 <span class="recovery-nowrap">확인 1회당</span> 최대 1회</strong>
+  <p>{{ case.state.guidance_prefix }} <span class="recovery-semantic-group" data-recovery-semantic-group="true">{{ case.state.guidance_group }}</span></p>
+</section>
+{% endif %}
+
+<div class="recovery-list-detail">
+  <section class="recovery-facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">안전 상태</h2>
+    <dl>
+      <div><dt>감사 무결성</dt><dd>{{ case.integrity_label }}</dd></div>
+      <div><dt>시도 / 확인</dt><dd>{{ case.attempt_count }} / {{ case.confirmation_count }}</dd></div>
+      <div><dt>불확실 기록</dt><dd>{{ case.unknown_count }}</dd></div>
+      {% if case.retry_at %}<div><dt>안전 재시도 시각</dt><dd><time datetime="{{ case.retry_at }}">{{ case.retry_at }}</time></dd></div>{% endif %}
+    </dl>
+  </section>
+
+  <section class="recovery-detail-panel" aria-labelledby="remaining-title">
+    <h2 id="remaining-title">남은 suffix 문맥</h2>
+    <p class="redaction-line"><strong>대상</strong><span>[redacted Telegram target]</span></p>
+    <p class="redaction-line"><strong>payload</strong><span>[redacted payload · 해시만 서버 검증]</span></p>
+    <div class="known-message-block">
+      <h3>알려진 발송 message ID</h3>
+      {% if case.known_message_ids %}<ul>{% for message_id in case.known_message_ids %}<li><code>{{ message_id }}</code></li>{% endfor %}</ul>{% else %}<p>감사 기록에 알려진 ID가 없습니다.</p>{% endif %}
+    </div>
+
+    {% if controls_enabled and case.integrity_available and case.state.allows_preview %}
+    <form class="recovery-action js-only" action="{{ request.url.path }}" method="get" data-recovery-action="preview">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" data-busy-label="승인 범위 확인 중">복구 범위 미리보기</button>
+    </form>
+    <section class="approval-panel" aria-labelledby="approval-title" hidden data-approval-panel>
+      <h3 id="approval-title">승인 대기</h3>
+      <p>전체 남은 suffix: <strong data-suffix-parts></strong></p>
+      <p>이번 단일 승인 part: <strong data-authorized-part></strong></p>
+      <p class="confirmation-warning">이 확인은 Telegram API를 최대 한 번 호출하며 중복 발송 위험이 있습니다.</p>
+      <button type="button" class="button-danger" data-confirm-recovery data-busy-label="확인 처리 중">위험을 이해하고 한 part 확인</button>
+    </section>
+    {% endif %}
+
+    {% if controls_enabled and case.integrity_available and case.state.allows_reconciliation %}
+    <form class="recovery-action js-only" action="{{ request.url.path }}" method="get" data-recovery-action="load-evidence">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <h3>권위 증거 후보</h3>
+      <small>현재 사례에 결합된 내구 증거만 조회합니다. 직접 입력하거나 수정할 값은 없습니다.</small>
+      <button type="submit" data-busy-label="권위 증거 확인 중">권위 증거 불러오기</button>
+    </form>
+    <section class="evidence-candidate" aria-labelledby="candidate-title" tabindex="-1" hidden data-reconciliation-candidate data-candidate-state="EMPTY">
+      <div class="candidate-heading">
+        <h3 id="candidate-title">검증된 증거 후보</h3>
+        <span class="recovery-state recovery-state-success" role="status" data-candidate-integrity></span>
+      </div>
+      <dl class="candidate-facts">
+        <div><dt>시도 ID</dt><dd><code data-candidate-attempt></code></dd></div>
+        <div><dt>part</dt><dd><code data-candidate-part></code></dd></div>
+        <div><dt>message ID</dt><dd><code data-candidate-message-id></code></dd></div>
+        <div><dt>신선도</dt><dd data-candidate-freshness></dd></div>
+        <div><dt>증거 SHA-256</dt><dd><code data-candidate-digest></code></dd></div>
+        <div><dt>저장 세대</dt><dd><code data-candidate-generation></code></dd></div>
+      </dl>
+      <p class="candidate-stop" role="status" hidden data-candidate-stop></p>
+      <button type="button" disabled data-preview-evidence data-busy-label="증거 기반 승인 준비 중">증거 기반 미리보기</button>
+    </section>
+    <section class="approval-panel" aria-labelledby="reconciliation-approval-title" hidden data-reconciliation-approval>
+      <h3 id="reconciliation-approval-title">긍정 증언 승인 대기</h3>
+      <p>승인 part: <strong data-approval-part></strong></p>
+      <p>Telegram message ID: <strong data-approval-message-id></strong></p>
+      <p class="confirmation-warning"><strong>단방향 긍정 증언</strong><span> 이 승인은 해당 message ID의 원격 발송 사실을 추가하며, 이 화면에서 되돌리는 조작은 제공하지 않습니다.</span></p>
+      <button type="button" class="button-danger" data-confirm-reconciliation data-busy-label="긍정 증언 확인 중">증거와 일치하는 발송 사실 확인</button>
+    </section>
+    {% endif %}
+
+    {% if controls_enabled and case.state.allows_audit_repair %}
+    <section class="audit-repair-workbench" aria-labelledby="audit-repair-title" data-audit-repair-root data-state="IDLE">
+      <div class="audit-repair-heading">
+        <div>
+          <h3 id="audit-repair-title">감사 메타데이터 확인</h3>
+          <p>발송 기능과 분리된 감사 상태만 조회합니다. 직접 입력하거나 수정할 값은 없습니다.</p>
+        </div>
+        <span class="recovery-state recovery-state-warning" role="status" data-audit-repair-status>조회 필요</span>
+      </div>
+      <form class="audit-repair-action" action="{{ request.url.path }}" method="get" data-audit-repair-action="load-candidate">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" data-busy-label="감사 후보 확인 중">감사 후보 불러오기</button>
+      </form>
+      <section class="audit-repair-candidate" aria-labelledby="audit-candidate-title" tabindex="-1" hidden data-audit-repair-candidate>
+        <h4 id="audit-candidate-title">정확히 결합된 감사 후보</h4>
+        <dl class="candidate-facts" data-audit-repair-facts>
+          <div><dt>원본 감사 이벤트</dt><dd><code data-audit-source-id></code></dd></div>
+          <div><dt>원본 세대</dt><dd><code data-audit-source-generation></code></dd></div>
+          <div><dt>실패 기록</dt><dd><code data-audit-failure-id></code></dd></div>
+          <div><dt>실패 세대</dt><dd><code data-audit-failure-generation></code></dd></div>
+          <div><dt>계획된 REPAIR</dt><dd><code data-audit-repair-id></code></dd></div>
+          <div><dt>계획된 receipt</dt><dd><code data-audit-receipt-id></code></dd></div>
+          <div><dt>누락 상태 종류</dt><dd data-audit-missing-kind></dd></div>
+          <div><dt>무결성 / 신선도</dt><dd data-audit-integrity></dd></div>
+        </dl>
+        <p class="candidate-stop" role="status" hidden data-audit-repair-stop></p>
+        <button type="button" disabled data-audit-repair-preview data-busy-label="감사 승인 준비 중">감사 메타데이터 미리보기</button>
+      </section>
+      <section class="approval-panel audit-repair-approval" aria-labelledby="audit-approval-title" hidden data-audit-repair-approval data-purpose="complete_exact_failed_audit_append">
+        <h4 id="audit-approval-title">동일 운영자 승인 대기</h4>
+        <dl class="audit-repair-plan">
+          <div><dt>작업</dt><dd data-audit-operation></dd></div>
+          <div><dt>REPAIR 참조</dt><dd><code data-audit-approval-repair></code></dd></div>
+          <div><dt>receipt 참조</dt><dd><code data-audit-approval-receipt></code></dd></div>
+        </dl>
+        <p class="confirmation-warning"><strong>감사 메타데이터 전용</strong><span>Telegram 발송은 0회이며 대상, payload, transport를 사용하지 않습니다.</span></p>
+        <button type="button" class="button-danger" data-audit-repair-confirm data-busy-label="감사 상태 확인 중">감사 메타데이터 복구 확인</button>
+      </section>
+      <section class="audit-repair-result" role="status" tabindex="-1" hidden data-audit-repair-result></section>
+    </section>
+    {% endif %}
+
+    <noscript><p class="locked-notice">JavaScript를 사용할 수 없어 조회 전용입니다. <span class="recovery-semantic-group" data-recovery-semantic-group="true">어떤 복구 호출도 실행되지 않습니다.</span></p></noscript>
+  </section>
+</div>
+<script src="/static/telegram_reconciliation.js?v={{ dashboard_asset_version }}" defer></script>
+{% if case.state.allows_audit_repair %}
+<script src="/static/telegram_audit_repair_projection.js?v={{ dashboard_asset_version }}" defer></script>
+<script src="/static/telegram_audit_repair.js?v={{ dashboard_asset_version }}" defer></script>
+{% endif %}
+{% endblock %}
