@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import ClassVar, Literal, TypedDict
 
 from pydantic import BaseModel, ConfigDict
 
@@ -78,7 +78,7 @@ class FinalCompletionReportPayload(TypedDict):
 
 
 class EvidenceModel(BaseModel):
-    model_config = ConfigDict(extra="ignore", frozen=True)
+    model_config: ClassVar[ConfigDict] = ConfigDict(extra="ignore", frozen=True)
 
 
 class Phase15BBCloseout(EvidenceModel):
@@ -159,12 +159,16 @@ class DashboardOperationsCloseout(StatusEvidence):
 class FinalRegressionCloseout(StatusEvidence):
     unittest_passed: bool = False
     unittest_count: int = 0
+    telegram_partial_recovery_passed: bool = False
+    telegram_partial_recovery_test_count: int = 0
+    telegram_partial_recovery_sentinel_armed: bool = False
+    telegram_partial_recovery_sentinel_exercised: bool = False
     sample_validation_passed: bool = False
     eval_passed: bool = False
     eval_case_count: int = 0
-    collector_scope: Literal[
-        "operational_credentials", "secret_free_contract"
-    ] = "operational_credentials"
+    collector_scope: Literal["operational_credentials", "secret_free_contract"] = (
+        "operational_credentials"
+    )
     collector_scope_passed: bool = False
     collector_operational_credentials_verified: bool = False
     collector_ready_count: int = 0

@@ -1,0 +1,191 @@
+from __future__ import annotations
+
+from .dashboard_deployment_identity_scripts import (
+    telegram_recovery_secret_reference_lines,
+)
+from .dashboard_telegram_recovery_binding_classifier import (
+    recovery_binding_classifier_lines,
+)
+from .dashboard_telegram_recovery_deployment_models import (
+    TelegramRecoveryDeploymentContext,
+)
+from .dashboard_telegram_recovery_script_support import (
+    recovery_script_header,
+    silent_gcloud_lines,
+)
+
+
+def build_recovery_inspect_script(
+    context: TelegramRecoveryDeploymentContext,
+) -> str:
+    """Build a value-blind, non-mutating recovery deployment inspection."""
+    allowed_thread_value = (
+        ",'TELEGRAM_MESSAGE_THREAD_ID'" if context.thread_id_secret is not None else ""
+    )
+    lines = [
+        *recovery_script_header(
+            "Telegram partial-sent recovery read-only inspection",
+            context,
+        ),
+        *silent_gcloud_lines(),
+        "$OutputPath = Join-Path $PSScriptRoot 'telegram_recovery_inspection.json'",
+        "$ActiveProject = gcloud config get-value project 2>$null",
+        "if ($LASTEXITCODE -ne 0 -or $ActiveProject.Trim() -ne $Project) { throw 'Active project mismatch' }",
+        "$ServiceProbe = Invoke-SilentGcloud { gcloud run services describe $Service --project $Project --region $Region --format=json }",
+        "$ServiceState = Convert-ProbeJson $ServiceProbe 'Recovery service lookup failed'",
+        '$BucketProbe = Invoke-SilentGcloud { gcloud storage buckets get-iam-policy "gs://$ArtifactBucket" --project $Project --format=json }',
+        "$BucketIam = Convert-ProbeJson $BucketProbe 'Recovery bucket IAM lookup failed'",
+        *telegram_recovery_secret_reference_lines(context),
+        "$SecretAccessExact = $true",
+        "foreach ($SecretSpec in $RecoverySecretSpecs) {",
+        "  $Secret = $SecretSpec.SecretName",
+        "  $SecretProbe = Invoke-SilentGcloud { gcloud secrets describe $Secret --project $Project --format='value(name)' }",
+        "  if ($SecretProbe.ExitCode -ne 0) { $SecretAccessExact = $false; continue }",
+        "  $IamProbe = Invoke-SilentGcloud { gcloud secrets get-iam-policy $Secret --project $Project --format=json }",
+        "  if ($IamProbe.ExitCode -ne 0) { $SecretAccessExact = $false; continue }",
+        '  $Iam = ($IamProbe.Output -join "`n") | ConvertFrom-Json',
+        "  $RuntimeBindings = @($Iam.bindings | Where-Object { $RuntimeMember -in @($_.members) })",
+        "  $Accessor = @($RuntimeBindings | Where-Object { $_.role -eq 'roles/secretmanager.secretAccessor' })",
+        "  if ($Accessor.Count -ne 1 -or $RuntimeBindings.Count -ne 1) { $SecretAccessExact = $false }",
+        "}",
+        "$ExpectedRoles = [ordered]@{",
+        "  'marketBriefing.telegramRecoveryState' = 'storage.objects.create,storage.objects.get,storage.objects.update'",
+        "  'marketBriefing.telegramRecoveryAuditCreate' = 'storage.objects.create'",
+        "  'marketBriefing.telegramRecoveryAuditRead' = 'storage.objects.get'",
+        "  'marketBriefing.telegramRecoveryEvidence' = 'storage.objects.create,storage.objects.get'",
+        "  'marketBriefing.telegramAuditRepair' = 'storage.objects.create,storage.objects.get'",
+        "}",
+        "$ExistingRoleCount = 0",
+        "$RolesExact = $true",
+        "foreach ($RoleId in $ExpectedRoles.Keys) {",
+        "  $RoleProbe = Invoke-SilentGcloud { gcloud iam roles describe $RoleId --project $Project --format=json }",
+        "  if ($RoleProbe.ExitCode -ne 0) { $RolesExact = $false; continue }",
+        '  $Role = ($RoleProbe.Output -join "`n") | ConvertFrom-Json',
+        "  $ExistingRoleCount += 1",
+        "  if ((@($Role.includedPermissions) | Sort-Object) -join ',' -cne $ExpectedRoles[$RoleId] -or $Role.deleted) { $RolesExact = $false }",
+        "}",
+        *recovery_binding_classifier_lines(context),
+        "$PlainEnv = @{}",
+        "foreach ($Item in @($ServiceState.spec.template.spec.containers[0].env)) { $Value = $Item.PSObject.Properties['value']; if ($null -ne $Value) { $PlainEnv[[string]$Item.name] = [string]$Value.Value } }",
+        "$RecoveryEnvNames = @($PlainEnv.Keys | Where-Object { $_ -clike 'TELEGRAM_PARTIAL_RECOVERY_*' })",
+        f"$ConfigurationClassification = if ($RecoveryEnvNames.Count -eq 0) {{ 'ABSENT' }} elseif (@($RecoveryEnvNames | Where-Object {{ $PlainEnv[$_] -notin @('false','true',$ArtifactBucket,$RecoveryPrefix,'TELEGRAM_BOT_TOKEN','TELEGRAM_CHAT_ID'{allowed_thread_value},'TELEGRAM_PARTIAL_RECOVERY_TIMEOUT_SECONDS','10') }}).Count -gt 0) {{ 'WRONG' }} else {{ 'EXACT_SUBSET_OR_COMPLETE' }}",
+        "$ProjectNumberProbe = Invoke-SilentGcloud { gcloud projects describe $Project --format='value(projectNumber)' }",
+        "$ServiceIamProbe = Invoke-SilentGcloud { gcloud run services get-iam-policy $Service --project $Project --region $Region --format=json }",
+        "$IapOnlyInvoker = $false",
+        "if ($ProjectNumberProbe.ExitCode -eq 0 -and $ServiceIamProbe.ExitCode -eq 0) {",
+        "  $ProjectNumber = ($ProjectNumberProbe.Output -join '').Trim()",
+        '  $IapMember = "serviceAccount:service-$ProjectNumber@gcp-sa-iap.iam.gserviceaccount.com"',
+        '  $ServiceIam = ($ServiceIamProbe.Output -join "`n") | ConvertFrom-Json',
+        "  $Invokers = @($ServiceIam.bindings | Where-Object { $_.role -ceq 'roles/run.invoker' } | ForEach-Object { $_.members } | Sort-Object -Unique)",
+        "  $IapOnlyInvoker = $Invokers.Count -eq 1 -and $Invokers[0] -ceq $IapMember",
+        "}",
+        "$Report = [ordered]@{",
+        "  schema_version = 'dashboard_telegram_recovery_inspection.v1'",
+        "  status = if ($RolesExact -and $BindingsExact -and $RecoverySecretRefsExact -and $SecretAccessExact -and $IapOnlyInvoker) { 'READY_FOR_PREPARATION_REVIEW' } else { 'DRIFT_REVIEW_REQUIRED' }",
+        "  gcp_mutation_performed = $false",
+        "  secret_value_access_performed = $false",
+        "  telegram_api_execution = $false",
+        "  recovery_secret_refs_exact = $RecoverySecretRefsExact",
+        "  runtime_secret_access_exact = $SecretAccessExact",
+        "  existing_recovery_role_count = $ExistingRoleCount",
+        "  storage_roles_exact = $RolesExact",
+        "  storage_bindings_exact = $BindingsExact",
+        "  storage_binding_inventory_sha256 = $RecoveryBindingInventorySha256",
+        "  iap_only_invoker = $IapOnlyInvoker",
+        "  configuration_classification = $ConfigurationClassification",
+        "  feature_stage = if ($PlainEnv['TELEGRAM_PARTIAL_RECOVERY_ENABLED'] -ceq 'true') { 'ENABLED' } else { 'DISABLED' }",
+        "  bucket_policy_read = [bool]$BucketIam",
+        "  raw_resource_payload_persisted = $false",
+        "}",
+        "$Json = $Report | ConvertTo-Json -Depth 5",
+        "[System.IO.File]::WriteAllText($OutputPath, $Json, [System.Text.UTF8Encoding]::new($false))",
+        'Write-Output "inspection_report: $OutputPath"',
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def build_recovery_verify_script(
+    context: TelegramRecoveryDeploymentContext,
+) -> str:
+    """Build strict non-mutating verification for recovery IAM and deployment."""
+    expected_environment = [
+        "  TELEGRAM_PARTIAL_RECOVERY_ENABLED = 'true'",
+        "  TELEGRAM_PARTIAL_RECOVERY_GCS_BUCKET = $ArtifactBucket",
+        "  TELEGRAM_PARTIAL_RECOVERY_GCS_PREFIX = $RecoveryPrefix",
+        "  TELEGRAM_PARTIAL_RECOVERY_BOT_TOKEN_SOURCE = 'TELEGRAM_BOT_TOKEN'",
+        "  TELEGRAM_PARTIAL_RECOVERY_CHAT_ID_SOURCE = 'TELEGRAM_CHAT_ID'",
+        "  TELEGRAM_PARTIAL_RECOVERY_TIMEOUT_SOURCE = 'TELEGRAM_PARTIAL_RECOVERY_TIMEOUT_SECONDS'",
+        "  TELEGRAM_PARTIAL_RECOVERY_TIMEOUT_SECONDS = '10'",
+    ]
+    if context.thread_id_secret is not None:
+        expected_environment.append(
+            "  TELEGRAM_PARTIAL_RECOVERY_THREAD_ID_SOURCE = 'TELEGRAM_MESSAGE_THREAD_ID'"
+        )
+    lines = [
+        *recovery_script_header(
+            "Telegram partial-sent recovery strict read-only verification",
+            context,
+        ),
+        *silent_gcloud_lines(),
+        "$OutputPath = Join-Path $PSScriptRoot 'telegram_recovery_verification.json'",
+        "$ServiceProbe = Invoke-SilentGcloud { gcloud run services describe $Service --project $Project --region $Region --format=json }",
+        "$ServiceState = Convert-ProbeJson $ServiceProbe 'Recovery service lookup failed'",
+        '$BucketProbe = Invoke-SilentGcloud { gcloud storage buckets get-iam-policy "gs://$ArtifactBucket" --project $Project --format=json }',
+        "$BucketIam = Convert-ProbeJson $BucketProbe 'Recovery bucket IAM lookup failed'",
+        *telegram_recovery_secret_reference_lines(context),
+        "$ExpectedRoles = [ordered]@{",
+        "  'marketBriefing.telegramRecoveryState' = 'storage.objects.create,storage.objects.get,storage.objects.update'",
+        "  'marketBriefing.telegramRecoveryAuditCreate' = 'storage.objects.create'",
+        "  'marketBriefing.telegramRecoveryAuditRead' = 'storage.objects.get'",
+        "  'marketBriefing.telegramRecoveryEvidence' = 'storage.objects.create,storage.objects.get'",
+        "  'marketBriefing.telegramAuditRepair' = 'storage.objects.create,storage.objects.get'",
+        "}",
+        "$RolesExact = $true",
+        "foreach ($RoleId in $ExpectedRoles.Keys) {",
+        "  $RoleProbe = Invoke-SilentGcloud { gcloud iam roles describe $RoleId --project $Project --format=json }",
+        "  if ($RoleProbe.ExitCode -ne 0) { $RolesExact = $false; continue }",
+        '  $Role = ($RoleProbe.Output -join "`n") | ConvertFrom-Json',
+        "  $ActualPermissions = (@($Role.includedPermissions) | Sort-Object) -join ','",
+        "  if ($ActualPermissions -ne $ExpectedRoles[$RoleId] -or $Role.deleted) { $RolesExact = $false }",
+        "}",
+        *recovery_binding_classifier_lines(context),
+        "$SecretAccessExact = $true",
+        "foreach ($SecretSpec in $RecoverySecretSpecs) {",
+        "  $Secret = $SecretSpec.SecretName",
+        "  $IamProbe = Invoke-SilentGcloud { gcloud secrets get-iam-policy $Secret --project $Project --format=json }",
+        "  if ($IamProbe.ExitCode -ne 0) { $SecretAccessExact = $false; continue }",
+        '  $Iam = ($IamProbe.Output -join "`n") | ConvertFrom-Json',
+        "  $RuntimeBindings = @($Iam.bindings | Where-Object { $RuntimeMember -in @($_.members) })",
+        "  if ($RuntimeBindings.Count -ne 1 -or $RuntimeBindings[0].role -ne 'roles/secretmanager.secretAccessor') { $SecretAccessExact = $false }",
+        "}",
+        "$ExpectedEnv = [ordered]@{",
+        *expected_environment,
+        "}",
+        "$PlainEnv = @{}",
+        "foreach ($Item in @($ServiceState.spec.template.spec.containers[0].env)) {",
+        "  $Value = $Item.PSObject.Properties['value']",
+        "  if ($null -ne $Value) { $PlainEnv[[string]$Item.name] = [string]$Value.Value }",
+        "}",
+        "$RecoveryEnvExact = @($ExpectedEnv.Keys | Where-Object { $PlainEnv[$_] -ne $ExpectedEnv[$_] }).Count -eq 0",
+        "$Status = if ($RolesExact -and $BindingsExact -and $RecoverySecretRefsExact -and $SecretAccessExact -and $RecoveryEnvExact) { 'PASS' } else { 'FAIL' }",
+        "$Report = [ordered]@{",
+        "  schema_version = 'dashboard_telegram_recovery_verification.v1'",
+        "  status = $Status",
+        "  storage_roles_exact = $RolesExact",
+        "  storage_bindings_exact = $BindingsExact",
+        "  storage_binding_inventory_sha256 = $RecoveryBindingInventorySha256",
+        "  recovery_secret_refs_exact = $RecoverySecretRefsExact",
+        "  runtime_secret_access_exact = $SecretAccessExact",
+        "  recovery_environment_exact = $RecoveryEnvExact",
+        "  gcp_mutation_performed = $false",
+        "  secret_value_access_performed = $false",
+        "  telegram_api_execution = $false",
+        "  raw_resource_payload_persisted = $false",
+        "}",
+        "$Json = $Report | ConvertTo-Json -Depth 5",
+        "[System.IO.File]::WriteAllText($OutputPath, $Json, [System.Text.UTF8Encoding]::new($false))",
+        "if ($Status -ne 'PASS') { throw 'Telegram recovery verification failed' }",
+        "",
+    ]
+    return "\n".join(lines)

@@ -1,19 +1,19 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
-from typing import Literal, TypeAlias, assert_never
+from typing import Final, Literal
+
+from pydantic import JsonValue, TypeAdapter
 
 from market_briefing.final_completion_models import (
     CompletionEvidencePaths,
     FinalCompletionReportPayload,
 )
 from market_briefing.final_completion_report import generate_final_completion_report
+from market_briefing.json_types import JsonObject
 from tests.final_completion_v3_test_data import write_v3_evidence
 
-JsonValue: TypeAlias = (
-    str | int | bool | None | list["JsonValue"] | dict[str, "JsonValue"]
-)
+_JSON_OBJECT: Final = TypeAdapter(JsonObject)
 
 
 def write_complete_evidence(root: Path) -> CompletionEvidencePaths:
@@ -103,18 +103,13 @@ def write_required_evidence(
     )
 
 
-def write_json(path: Path, payload: dict[str, JsonValue]) -> Path:
-    path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+def write_json(path: Path, payload: JsonObject) -> Path:
+    _ = path.write_bytes(_JSON_OBJECT.dump_json(payload, indent=2))
     return path
 
 
-def read_json(path: Path) -> dict[str, JsonValue]:
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    assert isinstance(payload, dict)
-    return payload
+def read_json(path: Path) -> JsonObject:
+    return _JSON_OBJECT.validate_json(path.read_bytes())
 
 
 def _dashboard_payload() -> dict[str, JsonValue]:
@@ -176,6 +171,10 @@ def _regression_payload() -> dict[str, JsonValue]:
         "status": "PASS",
         "unittest_passed": True,
         "unittest_count": 1246,
+        "telegram_partial_recovery_passed": True,
+        "telegram_partial_recovery_test_count": 140,
+        "telegram_partial_recovery_sentinel_armed": True,
+        "telegram_partial_recovery_sentinel_exercised": True,
         "sample_validation_passed": True,
         "eval_passed": True,
         "eval_case_count": 70,
@@ -195,24 +194,28 @@ def report_with_channel_mismatch(
     acceptance_path = evidence.channel_release_acceptance
     assert acceptance_path is not None
     acceptance = read_json(acceptance_path)
-    match identity:
-        case "project":
-            acceptance["project"] = "different-project"
-        case "region":
-            acceptance["region"] = "us-central1"
-        case "revision":
-            acceptance["cloud_run"] = _acceptance_cloud_run("other-revision", 100, True)
-        case "traffic":
-            acceptance["cloud_run"] = _acceptance_cloud_run(
-                "market-briefing-dashboard-00012-xcp", 50, True
-            )
-        case "iap":
-            acceptance["cloud_run"] = _acceptance_cloud_run(
-                "market-briefing-dashboard-00012-xcp", 100, False
-            )
-        case unreachable:
-            assert_never(unreachable)
-    write_json(acceptance_path, acceptance)
+    mutations: dict[
+        Literal["project", "region", "revision", "traffic", "iap"],
+        tuple[str, JsonValue],
+    ] = {
+        "project": ("project", "different-project"),
+        "region": ("region", "us-central1"),
+        "revision": (
+            "cloud_run",
+            _acceptance_cloud_run("other-revision", 100, True),
+        ),
+        "traffic": (
+            "cloud_run",
+            _acceptance_cloud_run("market-briefing-dashboard-00012-xcp", 50, True),
+        ),
+        "iap": (
+            "cloud_run",
+            _acceptance_cloud_run("market-briefing-dashboard-00012-xcp", 100, False),
+        ),
+    }
+    key, value = mutations[identity]
+    acceptance[key] = value
+    _ = write_json(acceptance_path, acceptance)
     return generate_final_completion_report(
         evidence=evidence,
         date_kst="2026-08-23",

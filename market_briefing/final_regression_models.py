@@ -5,12 +5,12 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict
 
-
 CollectorScope = Literal["operational_credentials", "secret_free_contract"]
 
 
 class RegressionCheck(StrEnum):
     UNITTEST = "unittest"
+    TELEGRAM_PARTIAL_RECOVERY = "telegram_partial_recovery"
     SAMPLE_VALIDATION = "sample_validation"
     EVAL_REPORT = "eval_report"
     COLLECTOR_READINESS = "collector_readiness"
@@ -46,6 +46,10 @@ class FinalRegressionCloseoutReport(TypedDict):
     status: Literal["PASS", "FAIL"]
     unittest_passed: bool
     unittest_count: int
+    telegram_partial_recovery_passed: bool
+    telegram_partial_recovery_test_count: int
+    telegram_partial_recovery_sentinel_armed: bool
+    telegram_partial_recovery_sentinel_exercised: bool
     sample_validation_passed: bool
     eval_passed: bool
     eval_case_count: int

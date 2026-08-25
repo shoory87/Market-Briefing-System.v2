@@ -11,6 +11,18 @@
 
 ### Added
 
+- Telegram `partial_sent` recovery의 immutable origin/pin, event-only CAS, actor-bound
+  Dashboard preview/confirm, one-call authority, responsive UI와 fake-backed end-to-end regression gate.
+- Successful one-shot response 뒤 outcome mutation 전에 exact case/attempt/part로 create-only
+  저장하는 redacted transport-response evidence, IAP candidate GET과 reference-only
+  `ATTEST_REMOTE_SENT` preview/confirm UI.
+- Exact canonical source/failure remnant만 처리하는 `REPAIR_AUDIT_STATUS` Dashboard
+  candidate/preview/confirm, deterministic create-only REPAIR, canonical receipt와
+  `RECEIPT_PENDING -> ALREADY_REPAIRED` zero-send resume.
+- Review-only generated recovery IAM, secret-reference, deployment inspect/enable/verify와
+  receipt-scoped crash-consistent rollback artifacts. Exact transport evidence role과 audit-repair
+  intent/claim/receipt role을 포함하며 production mutation과 Telegram 실행은 별도 승인 경계다.
+- `telegram_partial_recovery.v1` schema/sample을 canonical `validate-samples` index에 등록.
 - PR-001 Python CLI 골격, 설정 로더, model routing 로더, fixture 로더, run_metadata 생성.
 - PR-002 JSON Schema 경량 검증 유틸과 `validate-samples` CLI.
 - PR-003 Evidence Pack 생성기와 expected 비교.
@@ -43,6 +55,19 @@
 
 ### Changed
 
+- Telegram delivery/operator 문서를 Tasks 1-17B behavior에 맞춰 동기화: 전체 suffix
+  append-at-end, original message-ID 보존, 30분 AND same-KST-date, exact bot/chat/optional-thread
+  target, fresh lowest-part approval, 429 fresh round와 UNKNOWN later-call block을 유지하고,
+  immutable evidence reconciliation 및 canonical audit-repair eligibility/routes/status/receipt
+  resume/rollback classification을 추가. Target drift는 preview-time `409`/unchanged
+  `ACTION_REQUIRED`/no approval과, issued approval 뒤 closure append 성공 시에만
+  `200 CLOSED target_drift_closed`가 되는 confirm-time behavior를 분리한다. Closure persistence
+  실패는 `503 UNAVAILABLE`과 durable reread다. 이전 B2/B3 missing-surface blocker는 production
+  enablement와 case-action approval gate로 대체.
+- Incident action catalog의 Telegram machine mapping은 production sender가 실제로 내보내는
+  `telegram_api_error`와 `telegram_rate_limited`만 사용하며 status/fallback 이름은 trigger로
+  사용하지 않는다. Shipped Dashboard 목적은 `RECOVER_PART`, `ATTEST_REMOTE_SENT`,
+  `REPAIR_AUDIT_STATUS`로 제한.
 - `PHASE1_DEVELOPMENT_START.md`에 PR-001의 argparse/unittest/stdlib 결정사항을 반영.
 - Phase 1 완료 기준을 sample-mode 검증 완료 상태로 갱신.
 - Evidence Pack에 기관 KOSPI 920억원 순매수 근거 fact를 추가해 structured sample 숫자와 계약을 일치시킴.
@@ -72,5 +97,8 @@
 
 ### Security
 
+- Telegram recovery production은 default-disabled이고 complete cloud config, IAP+CSRF,
+  request-time target recheck, separate production approval을 요구한다. secret value는 plan,
+  receipt, log, 문서 evidence에 포함하지 않는다.
 - LLM 안전성과 민감 정보 처리 기준을 별도 문서로 분리.
 - 실제 secret은 `.env`, GitHub Secrets, GCP Secret Manager로만 관리하고 저장소 커밋 금지.

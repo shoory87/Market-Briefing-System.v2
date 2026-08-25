@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-import re
 from typing import TypedDict
 
 from .dashboard_operations_deployment_models import (
@@ -12,10 +13,19 @@ from .dashboard_operations_deployment_models import (
 )
 from .dashboard_operations_deployment_scripts import (
     build_operations_scripts,
+    build_telegram_recovery_scripts,
+)
+from .dashboard_telegram_recovery_deployment_models import (
+    TelegramRecoveryDeploymentContext,
+)
+from .dashboard_telegram_recovery_plan import (
+    RecoveryDeploymentInputError,
+    RecoveryDeploymentRawInput,
+    parse_recovery_deployment_context,
+    recovery_artifact_names,
+    write_recovery_plan_artifacts,
 )
 from .errors import MarketBriefingError
-from .jsonio import write_json_file
-
 
 _IDENTIFIER = re.compile(r"^[a-z0-9][a-z0-9._-]{2,127}$")
 
@@ -52,12 +62,36 @@ class DashboardOperationsDeploymentRequest:
     service_name: str
     runtime_service_account: str
     artifact_bucket: str
+    recovery_prefix: str = "telegram_recovery/"
+    recovery_audit_prefix: str = "telegram_recovery_audit/v1/cases/"
+    recovery_audit_recovery_prefix: str = "telegram_recovery_audit_recovery/v1/cases/"
+    telegram_bot_token_secret: str = "TELEGRAM_BOT_TOKEN"
+    telegram_chat_id_secret: str = "TELEGRAM_CHAT_ID"
+    telegram_thread_id_secret: str | None = "TELEGRAM_MESSAGE_THREAD_ID"
 
 
 def generate_dashboard_operations_deployment_plan(
     request: DashboardOperationsDeploymentRequest,
 ) -> DashboardOperationsDeploymentReport:
     _validate(request)
+    try:
+        recovery_context = parse_recovery_deployment_context(
+            RecoveryDeploymentRawInput(
+                project_id=request.project_id,
+                region=request.region,
+                service_name=request.service_name,
+                runtime_service_account=request.runtime_service_account,
+                artifact_bucket=request.artifact_bucket,
+                recovery_prefix=request.recovery_prefix,
+                audit_prefix=request.recovery_audit_prefix,
+                audit_recovery_prefix=request.recovery_audit_recovery_prefix,
+                bot_token_secret=request.telegram_bot_token_secret,
+                chat_id_secret=request.telegram_chat_id_secret,
+                thread_id_secret=request.telegram_thread_id_secret,
+            )
+        )
+    except RecoveryDeploymentInputError as exc:
+        raise DashboardOperationsDeploymentError(str(exc)) from exc
     context = DashboardOperationsScriptContext(
         project_id=request.project_id,
         region=request.region,
@@ -89,17 +123,20 @@ def generate_dashboard_operations_deployment_plan(
         ],
         artifacts=_artifact_names(),
     )
-    _write(request.output_dir / request.date_kst, report, context)
+    _write(
+        request.output_dir / request.date_kst,
+        report,
+        context,
+        recovery_context,
+    )
     return report
 
 
 def _validate(request: DashboardOperationsDeploymentRequest) -> None:
     try:
-        date.fromisoformat(request.date_kst)
+        _ = date.fromisoformat(request.date_kst)
     except ValueError as exc:
-        raise DashboardOperationsDeploymentError(
-            "date_kst_invalid"
-        ) from exc
+        raise DashboardOperationsDeploymentError("date_kst_invalid") from exc
     values = (
         request.project_id,
         request.region,
@@ -111,9 +148,7 @@ def _validate(request: DashboardOperationsDeploymentRequest) -> None:
         request.artifact_bucket,
     )
     if any(_IDENTIFIER.fullmatch(value) is None for value in values):
-        raise DashboardOperationsDeploymentError(
-            "deployment_identifier_invalid"
-        )
+        raise DashboardOperationsDeploymentError("deployment_identifier_invalid")
     if request.image_tag == "latest":
         raise DashboardOperationsDeploymentError("latest_tag_forbidden")
 
@@ -128,6 +163,7 @@ def _artifact_names() -> list[str]:
         "gcloud_18_operations_iam_enable.operator_run.ps1",
         "gcloud_18_operations_verify.dry_run.ps1",
         "gcloud_18_operations_safety_restore.operator_run.ps1",
+        *recovery_artifact_names(),
     ]
 
 
@@ -135,19 +171,26 @@ def _write(
     report_dir: Path,
     report: DashboardOperationsDeploymentReport,
     context: DashboardOperationsScriptContext,
+    recovery_context: TelegramRecoveryDeploymentContext,
 ) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
     scripts = build_operations_scripts(context)
-    write_json_file(
-        report_dir / "dashboard_operations_deployment_plan.json",
-        report,
+    recovery_scripts = build_telegram_recovery_scripts(recovery_context)
+    _ = (report_dir / "dashboard_operations_deployment_plan.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
     files = _script_files(scripts)
     for filename, content in files.items():
-        (report_dir / filename).write_text(content, encoding="utf-8")
-    (report_dir / "dashboard_operations_deployment_plan.md").write_text(
+        _ = (report_dir / filename).write_text(content, encoding="utf-8")
+    _ = (report_dir / "dashboard_operations_deployment_plan.md").write_text(
         _markdown(report),
         encoding="utf-8",
+    )
+    write_recovery_plan_artifacts(
+        report_dir,
+        recovery_context,
+        recovery_scripts,
     )
 
 
@@ -157,12 +200,8 @@ def _script_files(
     return {
         "gcloud_18_operations_precheck.dry_run.ps1": scripts.precheck,
         "gcloud_18_operations_build.operator_run.ps1": scripts.build,
-        "gcloud_18_operations_image_update.operator_run.ps1": (
-            scripts.image_update
-        ),
-        "gcloud_18_operations_iam_enable.operator_run.ps1": (
-            scripts.iam_enable
-        ),
+        "gcloud_18_operations_image_update.operator_run.ps1": (scripts.image_update),
+        "gcloud_18_operations_iam_enable.operator_run.ps1": (scripts.iam_enable),
         "gcloud_18_operations_verify.dry_run.ps1": scripts.verify,
         "gcloud_18_operations_safety_restore.operator_run.ps1": (
             scripts.safety_restore

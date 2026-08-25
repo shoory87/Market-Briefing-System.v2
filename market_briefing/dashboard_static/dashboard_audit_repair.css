@@ -1,0 +1,90 @@
+.audit-repair-workbench {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--border-default);
+}
+
+.audit-repair-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.audit-repair-heading p,
+.audit-repair-result,
+.audit-repair-plan dd {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.audit-repair-heading p {
+  max-inline-size: 64ch;
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.audit-repair-action { display: none; }
+[data-audit-repair-enhanced="true"] .audit-repair-action {
+  display: grid;
+  justify-items: start;
+}
+.audit-repair-action[hidden] { display: none; }
+
+.audit-repair-candidate {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-inline-start: var(--recovery-warning-width) solid var(--status-warning);
+  border-radius: var(--panel-radius);
+}
+
+.audit-repair-candidate[hidden],
+.audit-repair-result[hidden] { display: none; }
+
+.audit-repair-candidate[data-state="CANDIDATE"],
+.audit-repair-candidate[data-state="EVENT_APPENDED"] {
+  border-inline-start-color: var(--status-success);
+}
+
+.audit-repair-candidate[data-state="INTEGRITY_UNREPAIRABLE"] {
+  border-inline-start-color: var(--status-error);
+}
+
+.audit-repair-candidate > button { justify-self: start; }
+.audit-repair-plan { display: grid; gap: var(--space-3); margin: 0; }
+.audit-repair-plan div {
+  min-inline-size: 0;
+  padding: var(--space-3);
+  background: var(--surface-secondary);
+  border-radius: var(--control-radius);
+}
+.audit-repair-plan dt { color: var(--text-secondary); font-size: 12px; }
+.audit-repair-plan dd { margin: var(--space-1) 0 0; font-weight: 700; }
+
+.audit-repair-result {
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-inline-start: var(--recovery-warning-width) solid var(--status-warning);
+  border-radius: var(--panel-radius);
+  line-height: 1.6;
+}
+.audit-repair-result[data-state="REPAIRED"],
+.audit-repair-result[data-state="ALREADY_REPAIRED"] {
+  border-inline-start-color: var(--status-success);
+}
+
+@media (max-width: 639px) {
+  .audit-repair-heading { flex-direction: column; }
+  .audit-repair-action,
+  .audit-repair-action button,
+  .audit-repair-candidate > button,
+  .audit-repair-approval button { inline-size: 100%; }
+  .audit-repair-action button,
+  .audit-repair-candidate > button,
+  .audit-repair-approval button { min-block-size: 44px; }
+}

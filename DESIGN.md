@@ -29,6 +29,7 @@ MarketSignalNote V2는 초보 운영자도 현재 상태와 다음 조치를 빠
 | Status/warning | `--status-warning` | `#a15c00` | `#f4b860` | 주의와 검토 |
 | Status/error | `--status-error` | `#b42318` | `#ff8a80` | 실패와 차단 |
 | Status/info | `--status-info` | `#2457a7` | `#8bb5ff` | 실행 중과 안내 |
+| Status/neutral | `--status-neutral` | `#5d656b` | `#adb5ba` | 종료와 조회 전용 상태, 흰 배경 대비 5.93:1 |
 
 ### Rules
 
@@ -97,6 +98,10 @@ MarketSignalNote V2는 초보 운영자도 현재 상태와 다음 조치를 빠
 - 모바일에서 가로 스크롤을 만들지 않는다.
 - 카드 안에 카드를 중첩하지 않는다.
 - 페이지 섹션은 full-width band 또는 구분선 기반의 unframed layout으로 둔다.
+- Telegram 복구 화면은 StyleGallery `list-detail` 패턴을 따른다. 문서가 유일한 스크롤 소유자이며 목록과 상세는 `minmax(min(18rem, 100%), 1fr)`로 재배치한다.
+- 복구 레이아웃 토큰: `--recovery-list-min: 18rem`, `--recovery-warning-width: 4px`, `--control-radius: 4px`, `--panel-radius: 6px`.
+- 한국어 안내문은 `word-break: keep-all`과 `overflow-wrap: anywhere`를 함께 사용하고, 긴 사례 ID만 별도 규칙으로 자유롭게 줄바꿈한다.
+- 종결 어미와 `수 있는` 같은 문법 결합은 짧은 `.recovery-semantic-group` inline-block으로 묶어 한 줄에 유지하되, 그룹 자체는 모바일 콘텐츠 폭보다 짧게 제한한다.
 
 ## 5. Components
 
@@ -150,6 +155,15 @@ MarketSignalNote V2는 초보 운영자도 현재 상태와 다음 조치를 빠
 - **Source**: 승인된 incident action catalog만 사용
 - **Rule**: UI가 복구 문구나 명령을 임의 생성하지 않음
 
+### Telegram Recovery Workbench
+
+- **Structure**: 상태별 복구 목록, 선택된 사례 상세, 알려진 발송 ID, 남은 suffix 범위, 단일 최저 part 승인, 감사 무결성.
+- **States**: read-only prefeature, action required, approval pending, executing, retry wait, reconciliation required, recovered, closed, integrity unavailable/outage.
+- **Safety**: 대상과 payload는 항상 redacted 표시하며, 확인 토큰은 DOM에 쓰지 않는다. 복구 확인은 한 번의 Telegram 호출과 중복 발송 위험을 텍스트로 재확인한다.
+- **Interaction**: beui `StatefulButton`의 idle → busy → error 의미만 적용한다. busy 동안 버튼을 비활성화하고 `aria-busy`와 polite live region을 갱신하며, 성공은 서버 응답 뒤 새 상태를 다시 읽기 전에는 표시하지 않는다.
+- **Accessibility**: 문서 순서가 focus 순서이며 오류 요약은 `role="alert"`로 읽고 첫 오류 컨트롤로 focus를 돌린다. 재조정 ID는 양의 10진 정수만 받는다.
+- **Responsive**: 390px에서 목록과 상세가 한 열로 reflow하고 긴 ASCII ID와 한국어 문장은 `overflow-wrap`과 자연스러운 줄바꿈으로 보존한다.
+
 ## 6. Motion & Interaction
 
 | Type | Duration | Easing | Usage |
@@ -161,6 +175,7 @@ MarketSignalNote V2는 초보 운영자도 현재 상태와 다음 조치를 빠
 - hover, active, focus-visible, disabled 상태를 모두 제공한다.
 - `prefers-reduced-motion`에서는 비필수 전환을 제거한다.
 - 자동 실행 중에도 layout이 움직이지 않도록 고정 높이 상태 영역을 사용한다.
+- 복구 명령은 decorative motion 없이 120ms 색/opacity 피드백만 사용하고, `prefers-reduced-motion`에서는 즉시 전환한다.
 
 ## 7. Depth & Surface
 
@@ -172,3 +187,9 @@ Depth 전략은 `borders-only`다.
 - 카드 반경: 최대 6px
 - 그림자는 사용하지 않는다.
 - modal보다 inline confirmation page/section을 우선한다.
+
+## 8. Accessibility Constraints & Accepted Debt
+
+- 복구 조작은 IAP 인증과 CSRF 검증을 통과한 브라우저에서만 활성화하며 JavaScript가 실패하면 조회 전용으로 남는다.
+- 상태, 승인 범위, 중복 위험, 오류는 색상에 의존하지 않고 텍스트와 의미 요소로 전달한다.
+- accepted debt: 없음. 브라우저 QA에서 keyboard, reduced motion, 390px CJK/긴 ID, stale/outage focus 복구를 차단 조건으로 검증한다.

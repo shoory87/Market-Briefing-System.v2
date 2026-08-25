@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Telegram 부분 발송 복구 · MarketSignalNote{% endblock %}
+{% block content %}
+<header class="page-header recovery-page-header">
+  <div>
+    <p class="eyebrow">Telegram 운영 안전 경계</p>
+    <h1>부분 발송 복구</h1>
+    <p class="page-subtitle">감사 기록으로 증명된 상태와 <span class="recovery-semantic-group" data-recovery-semantic-group="true">다음 한 단계만 확인합니다.</span></p>
+  </div>
+  <div class="recovery-safety-mark" role="status">
+    <span>호출 상한</span>
+    <strong>승인 1회당 최대 1회</strong>
+  </div>
+</header>
+
+<section class="recovery-risk-banner" aria-labelledby="duplicate-risk-title">
+  <strong id="duplicate-risk-title">중복 발송 위험 · 한 번의 Telegram 호출</strong>
+  <p>확인 버튼은 남은 suffix 전체 문맥을 검토한 뒤, 아직 보내지 않은 가장 낮은 <span class="recovery-semantic-group" data-recovery-semantic-group="true">part 하나만 승인합니다.</span></p>
+</section>
+
+{% if not controls_enabled %}
+<section class="locked-notice" role="status" data-recovery-mode="PREFEATURE_READ_ONLY" data-recovery-readonly="true">
+  기능 적용 전 조회 전용 상태입니다. <span class="recovery-semantic-group" data-recovery-semantic-group="true">복구 조작은 노출되지 않습니다.</span>
+</section>
+{% endif %}
+
+<section class="recovery-workbench" aria-labelledby="recovery-cases-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="recovery-cases-title">복구 사례</h2>
+      <p>문서가 스크롤을 소유하며 좁은 화면에서는 <span class="recovery-semantic-group" data-recovery-semantic-group="true">한 열로 재배치됩니다.</span></p>
+    </div>
+    <span>{{ cases|length }}건</span>
+  </div>
+  <nav class="recovery-case-list" aria-label="Telegram 복구 사례">
+    {% for case in cases %}
+    <a class="recovery-case-row" href="/operations/telegram-recovery-console/{{ case.case_id }}" data-state="{{ case.state_code }}">
+      <span class="recovery-case-identity">
+        <strong>{{ case.case_id }}</strong>
+        <small>알려진 발송 ID {{ case.known_message_ids|length }}개</small>
+      </span>
+      <span class="recovery-state recovery-state-{{ case.state.tone }}">
+        <span class="recovery-state-mark" aria-hidden="true"></span>{{ case.state.label }}
+      </span>
+      <span class="row-action">상세 보기</span>
+    </a>
+    {% else %}
+    <div class="empty-state"><strong>복구 사례가 없습니다.</strong><p>감사 가능한 사례가 생기면 여기에 표시됩니다.</p></div>
+    {% endfor %}
+  </nav>
+</section>
+{% endblock %}

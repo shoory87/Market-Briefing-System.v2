@@ -36,6 +36,7 @@ include = ["market_briefing*"]
 [tool.setuptools.package-data]
 market_briefing = [
     "dashboard_static/*.css",
+    "dashboard_static/*.js",
     "dashboard_static/*.svg",
     "dashboard_templates/*.html",
     "publication_static/*.css",

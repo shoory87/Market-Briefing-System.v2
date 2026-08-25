@@ -7,6 +7,11 @@ from .dashboard_operations_deployment_models import (
 from .dashboard_operations_iam_scripts import (
     build_operations_iam_enable_script,
     build_operations_safety_restore_script,
+    build_telegram_recovery_iam_enable_script,
+)
+from .dashboard_telegram_recovery_deployment_models import (
+    TelegramRecoveryDeploymentContext,
+    TelegramRecoveryDeploymentScripts,
 )
 
 
@@ -35,6 +40,38 @@ def build_operations_scripts(
     )
 
 
+def build_telegram_recovery_scripts(
+    context: TelegramRecoveryDeploymentContext,
+) -> TelegramRecoveryDeploymentScripts:
+    """Compose the separated review and mutation recovery artifacts."""
+    from .dashboard_telegram_recovery_deployment_scripts import (
+        build_recovery_deployment_enable_script,
+        build_recovery_rollback_script,
+        build_recovery_secret_bindings_script,
+    )
+    from .dashboard_telegram_recovery_review_scripts import (
+        build_recovery_inspect_script,
+        build_recovery_verify_script,
+    )
+    from .dashboard_telegram_recovery_rollout_scripts import (
+        build_recovery_activation_script,
+        build_recovery_post_enable_verify_script,
+        build_recovery_pre_enable_verify_script,
+    )
+
+    return TelegramRecoveryDeploymentScripts(
+        inspect=build_recovery_inspect_script(context),
+        iam_enable=build_telegram_recovery_iam_enable_script(context),
+        secret_bindings=build_recovery_secret_bindings_script(context),
+        prepare=build_recovery_deployment_enable_script(context),
+        pre_enable_verify=build_recovery_pre_enable_verify_script(context),
+        activate=build_recovery_activation_script(context),
+        core_verify=build_recovery_verify_script(context),
+        post_enable_verify=build_recovery_post_enable_verify_script(context),
+        rollback=build_recovery_rollback_script(context),
+    )
+
+
 def _header(title: str, context: DashboardOperationsScriptContext) -> list[str]:
     return [
         "$ErrorActionPreference = 'Stop'",
@@ -51,7 +88,7 @@ def _header(title: str, context: DashboardOperationsScriptContext) -> list[str]:
             '"$RuntimeServiceAccount@$Project.iam.gserviceaccount.com"'
         ),
         "$OperatorRole = 'marketBriefing.dashboardOperator'",
-        "$OperatorRoleName = \"projects/$Project/roles/$OperatorRole\"",
+        '$OperatorRoleName = "projects/$Project/roles/$OperatorRole"',
         "",
     ]
 
@@ -81,7 +118,7 @@ def _precheck(context: DashboardOperationsScriptContext) -> str:
                 "{ throw 'Expected 9 schedulers' }"
             ),
             (
-                "gcloud storage buckets describe \"gs://$ArtifactBucket\" "
+                'gcloud storage buckets describe "gs://$ArtifactBucket" '
                 "--project $Project --quiet | Out-Null"
             ),
             "if ($LASTEXITCODE -ne 0) { throw 'Artifact bucket lookup failed' }",
@@ -127,8 +164,7 @@ def _image_update(context: DashboardOperationsScriptContext) -> str:
                 "--region $Region --image $DigestImage"
             ),
             "if ($LASTEXITCODE -ne 0) { throw 'Image-only update failed' }",
-            "Write-Output \"Image-only update accepted: $DigestImage\"",
+            'Write-Output "Image-only update accepted: $DigestImage"',
             "",
         ]
     )
-
